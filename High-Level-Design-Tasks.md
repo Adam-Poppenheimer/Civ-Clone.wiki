@@ -1,6 +1,4 @@
-# High-Level design tasks
-
-## Critical
+# Critical
 1. Cities
 1. The Map
 1. Units
@@ -8,7 +6,7 @@
 1. War and Combat
 1. AI
 
-## Important
+# Important
 1. Technology
 1. Tile Improvements
 1. Map Generation
@@ -16,7 +14,7 @@
 1. Victory
 1. Resources
 
-## Desirable
+# Desirable
 1. Social Policies
 1. Trade
 1. Archaeology
