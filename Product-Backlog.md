@@ -13,7 +13,8 @@
 1. Cities can have buildings that can affect its people, the city, or the civilization the city is a part of.
 1. Buildings and terrain can both offer places for people to work.
 1. Cities with enough culture will expand their borders, giving them more territory from which they can extract resources.
-1. Cities can produce buildings and units with production.
+1. Cities can produce buildings with production.
+1. Cities can produce units with production.
 
 ## The Map
 1. The map consists of a rectangular hexagonal grid of varying sizes.
