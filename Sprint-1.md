@@ -69,6 +69,9 @@ The game will be produced in Unity 3D 5.6, with Visual Studio 2015 as an IDE. Ve
      people on them, which might take some doing. But even then, I can always store the HexCoords of the slot. It 
      shouldn't be too difficult. I just need to do it.
 1. The sheer amount of units and buildings and their possible complexity will require a robust, data-driven unit and building definition system, which could complicate things substantially.
+   * I can abstract the complexity of this system from other modules by creating a class that assigns changes to various 
+     gameplay elements (cities, units, civilizations) with the call of a method. That way, as buildings and units become 
+     more and more complex, I can extend those systems without substantially affecting how cities go about their business.
 
 # Review
 
