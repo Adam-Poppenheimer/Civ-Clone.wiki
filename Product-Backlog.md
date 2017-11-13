@@ -2,7 +2,8 @@
 1. The game consists of some number of players who each control a civilization.
 1. Every civilization has some number of units and cities available to them.
 1. Players can only control units and cities that belong to their civilization.
-1. The game consists of rounds. Each round gives each player a single turn. Player turns are resolved one at a time.
+1. The game consists of rounds. Each round gives each player a single turn.
+1. Player turns are resolved one at a time.
 
 ## Cities
 1. Players can select cities to view details about them.
