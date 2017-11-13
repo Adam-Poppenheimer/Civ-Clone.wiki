@@ -22,7 +22,8 @@
 1. Wonders
 1. Espionage
 1. Religion
-1. Civilizations
+1. Civilization Types
+1. Barbarians
 
 
 
