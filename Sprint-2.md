@@ -26,8 +26,30 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
 # Risks and Mitigations
 
 1. I don't have a clear way of mocking UI objects like Text, Button, Slider, or Dropdown, which might make it more difficult to unit test my UI properly.
-   * 
-1. 
+   * I might not need to mock these objects. Instead, I can configure and inject them in the same way I've been injecting 
+     other dependencies up to this point. I can use Zenject's InjectOptional attribute on all of the serializing fields 
+     (things I expect to configure in the editor) to facilitate injection at test time without requiring it at runtime.
+     I can keep instantiation to a minimum by using SetUpFixture instead of SetUp, and then test the properties of these 
+     objects more directly. It's not ideal, but I probably don't need as much complicated mocking behavior for things like 
+     Text, since most method calls to that class result in fairly simple state changes.
+1. My current namespace structure feels messy and doesn't facilitate codebase navigation. And if the codebase is already hard to navigate at this stage, it's likely to become unmanageable as the project progresses.
+   * I'll spend some time at the outset of the Sprint reorganizing my namespaces to make it easier to navigate to specific 
+     classes. At the very least I'll need to split City up into more sub-namespaces, or else remove those namespaces from 
+     City altogether and place them directly under Assets.
+1. The codebase has a bunch of missing unit tests, which means that I'm not adequately ensuring the necessary behavior of my modules and am thus building on shaky scaffolds.
+   * After reorganizing the namespaces I can go back in and fix any of the missing unit tests. That'll be a substantial 
+     task for the UI, given that it has almost no tests to speak of, but it's a reasonable price to pay for regression 
+     testing and a guarantee of functionality.
+1. My UI is currently split between Signals via Zenject/UniRx and my homebrewed state machine system, which means that I'm not organizing my code well under either paradigm. This threatens to turn my UI into spaghetti.
+   * I'll need to figure out how to create display closing signals so that I can detach my UI behavior more thoroughly 
+     from my simple state machines. I might actually consider using the state machine logic to fire DisplayOpen and 
+     DisplayClose signals. Alternatively, I could look for more elaborate UI solutions online, maybe some plugins that 
+     handle these tasks more thoroughly.
+1. I intentionally set aside player assignment of slots because I didn't have a clear way of implementing it. Adding it in now might substantially increase the complexity of PersonDistributionLogic, or else take up a considerable chunk of development time.
+1. Some of my classes have very complex networks of dependencies, which might indicate an overly-coupled architecture that'll cause me problems down the line.
+1. Direct input from the player (mouse and keyboard events and the like) is currently coupled to the Input module, which will make classes that rely on such input difficult to test.
+1. I'm not sure how to make good use of branches, nor do I have a strong committing discipline. Both of these things might inhibit my ability to use version control in a collaborative context and will make the repository less clean.
+1. Percentage-based modifiers to yields and productivity will add a lot of complexity that might bloat or couple my code in undesirable ways.
 
 # Review
 
