@@ -4,21 +4,21 @@
 1. Players can only control units and cities that belong to their civilization.
 1. The game consists of rounds. Each round gives each player a single turn.
 1. Player turns are resolved one at a time.
+1. All code, including UI code, is thoroughly unit-tested and documented.
+1. Designers can create maps in the Scene view and easily save them to a persistent format.
+1. The codebase should be clean and well-organized enough for presentation to prospective employers.
 
 ## Cities
 1. Players can select cities to view details about them.
 1. Cities have people that consume food and gather resources, which players can assign to various slots or leave unemployed.
 1. Cities will automatically assign their people to slots if left to their own devices.
 1. Cities generate resources every turn, either for their civilization or themselves.
-1. Cities with enough food will grow, producing more people.
-1. Cities can have buildings that can affect its people, the city, or the civilization the city is a part of.
-1. Buildings and terrain can both offer places for people to work.
-1. Cities with enough culture will expand their borders, giving them more territory from which they can extract resources.
+1. Cities can construct buildings that affect people, cities, and civilizations.
 1. Cities can produce buildings with production.
 1. Cities can produce units with production.
+1. Players can purchase tiles with gold in order to speed up expansion.
 
 ## The Map
-1. The map consists of a rectangular hexagonal grid of varying sizes.
 1. The map consists of terrain types (grasslands, plains, desert, tundra, ice, shallow water, and deep water) that modify the game.
 1. The map consists of terrain features(forests, jungles) that lie on top of the terrain and modify the game.
 1. The map consists of terrain shapes (flat, hills, mountains) that determine the shape of the given terrain and modify the game.
@@ -27,6 +27,7 @@
 1. Different terrain features inhibit or forbid the movement of certain types of units.
 1. The terrain types, shapes, and features of the map are visually reflected so that there is no ambiguity between them.
 1. Different hexes produce different resources based on their terrain types, shapes, and features.
+1. Players can quickly and easily figure out the yield of a given tile from either the world map or the city selection display.
 
 ## Units
 1. Units are capable of moving about the map, given certain terrain restrictions.
