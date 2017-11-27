@@ -75,8 +75,16 @@ The game will be produced in Unity 3D 5.6, with Visual Studio 2015 as an IDE. Ve
 
 # Review
 
+I managed to get a lot of the basic behaviors of a city down. Cities grow, expand, distribute people to the various slots they have access to, and can construct buildings. I have a functioning UI and a lot of unit tests on the simulation side of things. There are, however, bugs with my implementation. Cities don't appear to distribute workers as one would expect. There are some missing unit tests in the simulation and a lot of missing tests in the UI. The notion of a civilization doesn't currently exist, nor is there any way to modify a city's production in a percentage-based manner. There are turns and a hexagonal grid, and the yield of a tile is dependent on its terrain type, shape, and features. There's no clear way to determine which tiles yield which resources, either in the city view or the default view. There might also be problems with the current UI implementation, since UI logic is currently distributed between message-based UI through Zenject and UniRx and my own lackluster state machine model.
+
 # Retrospective
 
 ## What went well?
+* I managed to address most of the core behavior necessary for cities to function, and did so in a focused and prioritized way.
+* I made considerable use of third-party tools (Zenject, Moq, UniRx towards the end) to improve my development process, rather than building my own lackluster tools.
+* I managed to properly mock dependencies and modularize my simulation code to a degree I don't think I've achieved to this point. This has made my codebase a lot easier to maintain, since modifying one field on one interface no longer necessitates the modification of several mocks. It's also allowed me to fiddle with implementations in one module without affecting the validity of tests in others.
 
 ## What could be improved?
+* I've not adequately unit-tested my UI, nor did I have a clear plan for doing so during development. Given how much logic will end up in the UI, I need to come up with a better plan for regression testing it.
+* I've been struggling somewhat with the new full-GitHub project management. The projects I've been creating have not been particularly useful, nor have my issues been particularly well-defined. I need to figure out how to use the tools GitHub provides to better organize my project.
+* I've been misusing Git as a version control system. Rather than splitting off branches for my major tasks, I've just been committing to Master. While this is fine for a personal project, it'll be unacceptable in a collaborative environment. I need to get better about splitting branches off for each Sprint, and maybe even for each Issue. I also need to more rigorously make commits that resolve specific issues and reference the issues they're supposed to solve. I might even consider adding pull requests to my workflow, though that seems unnecessary for now.
