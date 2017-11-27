@@ -25,7 +25,7 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
 
 # Risks and Mitigations
 
-1.
+1. I don't have a clear way of mocking UI objects like Text, Button, Slider, or Dropdown, which might make it more difficult to unit test my UI properly.
    * 
 1. 
 
