@@ -46,10 +46,44 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      DisplayClose signals. Alternatively, I could look for more elaborate UI solutions online, maybe some plugins that 
      handle these tasks more thoroughly.
 1. I intentionally set aside player assignment of slots because I didn't have a clear way of implementing it. Adding it in now might substantially increase the complexity of PersonDistributionLogic, or else take up a considerable chunk of development time.
+   * There is a reason I separated City's logic out into pieces like this. PersonDistributionLogic can afford to get 
+     complex as long as it provides a fairly simple interface for City to use. The real thing I need to avoid is making 
+     other modules more complex in order to facilitate PersonDistributionLogic. If the complexity is self-contained then 
+     it won't affect the rest of the codebase much. Better still would be to figure out what I'm actually looking for and 
+     think clearly and carefully about how to get it. I suspect I'll come up with a good solution if I approach the 
+     problem sensibly.
 1. Some of my classes have very complex networks of dependencies, which might indicate an overly-coupled architecture that'll cause me problems down the line.
+   * Perhaps after namespaces and before unit tests, I should take a look at my dependencies and see if there are any ways 
+     I can minimize them. I suspect there are modules that are too complex for their own good. If that's not possible, I 
+     should consider consolidating dependencies into classes so I can push them around the codebase easier. But that 
+     doesn't help the underlying problem of connectivity. I could try creating facades for some of my more coupled classes 
+     to use. That way, those classes are dependent on only a single class, and the large number of dependencies appears in 
+     a fairly simple context. We'll see if a good opportunity for facades presents itself.
 1. Direct input from the player (mouse and keyboard events and the like) is currently coupled to the Input module, which will make classes that rely on such input difficult to test.
+   * I can address this by pushing all UI events into the Signal/Observable pattern Zenject and UniRx provide. That way, 
+     individual classes consume signal streams rather than coupling themselves to Input and axis names. In order to make 
+     that work, I'll need to figure out how to fire events in my unit tests. That might be as simple as calling the 
+     standard implementation (since the implementation for a signal is supposed to be empty anyhow). I'm sure I can come 
+     up with something more sophisticated if need be.
 1. I'm not sure how to make good use of branches, nor do I have a strong committing discipline. Both of these things might inhibit my ability to use version control in a collaborative context and will make the repository less clean.
+   * I can start by using a few simple rules. For starters, every sprint should be its own branch that gets pulled off of 
+     Master at the beginning of the sprint and pushed back onto Master at its end. Every issue can have its own branch 
+     forked off of the sprint branch, possibly with multiple commits, that gets merged back into the sprint branch when 
+     it's resolved. We'll see how that goes.
 1. Percentage-based modifiers to yields and productivity will add a lot of complexity that might bloat or couple my code in undesirable ways.
+   * I do believe that either Zenject or UniRx have an ObservableField class that does exactly what I was attempting to do 
+     in MerchantRepublics. Alternatively, I can offload this complexity to my various logic classes. For instance, let's 
+     say we implement a workshop building that increases production yield in a city by 10%. City doesn't need to care 
+     about this module if it's pulling its total yield from ResourceGenerationLogic. ResourceGenerationLogic can concern 
+     itself with modifiers by calling into something like CityModifierLogic.GetModifier("Production Yield"). 
+     CityModifierLogic, then, can figure out what the various production modifiers are, possibly caching the results and 
+     whatnot. That ought to suit my needs just fine.
+1. It is incredibly inconvenient to configure much of anything, given that configuration classes and their ScriptableObject implementations are scattered throughout the codebase.
+   * I should probably consolidate my configuration code into a much smaller number of much larger objects. I might 
+     consider gathering all of the City config files into a single, larger file, and do the same with maps. That way, 
+     configuration is still organized but not as split into pieces. If I want to add more organization to this, I can use 
+     editor scripts to subsection the inspector by the specific module the configuration variable is used by. But that's 
+     muddy for fields used by multiple modules, so I'll probably avoid doing that.
 
 # Review
 
