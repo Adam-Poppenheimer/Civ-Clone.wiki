@@ -7,6 +7,7 @@
 1. All code, including UI code, is thoroughly unit-tested and documented.
 1. Designers can create maps in the Scene view and easily save them to a persistent format.
 1. The codebase should be clean and well-organized enough for presentation to prospective employers.
+1. The tiles possessed by a particular civilization are visually represented on the map.
 
 ## Cities
 1. Players can select cities to view details about them.
