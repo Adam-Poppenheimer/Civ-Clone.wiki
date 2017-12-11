@@ -1,4 +1,5 @@
 # Product Backlog Tasks
+1. Cities can produce units with production.
 1. Units are capable of moving about the map, given certain terrain restrictions.
 1. Units can move a certain distance each turn, modified by difficult terrain.
 1. There are a few categories of units (land, land auxiliary, naval, naval auxiliary, embarked). These categories affect what sorts of terrain units can occupy.
@@ -14,16 +15,22 @@
 # Basic Design
 
 ## Story
+Still the premise of the original game, and still not a priority.
 
 ## Mechanics
+Civilizations now have units. Units can be created via construction projects in cities. Once created, units can be moved about the map, subject to movement costs and terrain restrictions. They have various abilities that can be used. For now, there should exist only three units: a Settler, a Worker, and a Warrior. The Settler is capable of founding new cities. The Warrior has combat strength but not necessarily the ability to fight. The worker can create improvements. Improvements can be constructed on tiles subject to certain restrictions. They can improve the yield of a given tile or add additional properties to it. For now, there are four improvements: farms, mines, roads, and fortresses.
 
 ## Aesthetics
+Still utilitarian. Still not a priority.
 
 ## Technology
-
+The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version control and project management is facilitated by GitHub. The project includes Zenject, NUnit, Moq, and UniRx as plugins.
 
 # Risks and Mitigations
-
+1. The way in which I've implemented construction projects might make it difficult to add unit production projects, or else might make such an addition a messy affair.
+1. I might end up getting distracted by infrastructure and unit testing tasks and lose sight of mechanical development.
+1. The sheer number of units that the game will one day need will require defining these units in data. This might not mesh well with the code requirements of certain abilities (like constructing improvements) and could cause problems for the definition of complex units (like workers).
+1. I don't have a way for players to visualize the shape or features on a given terrain, which makes it harder to figure out what the map actually looks like. That'll only be exacerbated by adding improvements. The lack of visual feedback on the world map will become a bigger and bigger issue as I add new things that need to be reckoned with.
 
 # Review
 
