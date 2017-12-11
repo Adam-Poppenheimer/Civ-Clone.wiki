@@ -4,7 +4,7 @@
 1. Units can move a certain distance each turn, modified by difficult terrain.
 1. There are a few categories of units (land, land auxiliary, naval, naval auxiliary, embarked). These categories affect what sorts of terrain units can occupy.
 1. A given hex can only have one unit of a particular category on it.
-1. Units have some number of abilities they can use when selected to affect some change upon the game state.
+1. Units have some number of abilities they can use when selected to effect some change upon the game state.
 1. Abilities may or may not cost movement points to activate.
 1. Abilities may or may not enable or disable other abilities.
 1. Players can use Workers to construct tile improvements on tiles, changing their yield and possibly adding other effects.
@@ -31,6 +31,11 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
 1. I might end up getting distracted by infrastructure and unit testing tasks and lose sight of mechanical development.
 1. The sheer number of units that the game will one day need will require defining these units in data. This might not mesh well with the code requirements of certain abilities (like constructing improvements) and could cause problems for the definition of complex units (like workers).
 1. I don't have a way for players to visualize the shape or features on a given terrain, which makes it harder to figure out what the map actually looks like. That'll only be exacerbated by adding improvements. The lack of visual feedback on the world map will become a bigger and bigger issue as I add new things that need to be reckoned with.
+1. Adding improvements could the game could end up adding more coupling issues that make certain modules, like ResourceGenerationLogic, too intertwined with other parts of the codebase.
+1. Adding units, with all of their logical complexity, risks coupling IMapTile and IMapHexGrid too tightly to other sections of the codebase.
+1. All of this additional behavior might generate so many classes that it becomes difficult to navigate or reason about the codebase as a whole.
+1. As is tradition, my UI architecture might be either too brittle or to inexpressive to adequately handle the unit panel.
+1. 
 
 # Review
 
