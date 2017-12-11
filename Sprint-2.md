@@ -91,6 +91,14 @@ I've pretty thoroughly reinforced the mechanics developed in Sprint 1. Players c
 # Retrospective
 
 ## What went well?
-1. 
+1. I addressed every risk I identified at the beginning of the sprint, resolving most of the problems I'd identified.
+1. My unit tests are becoming more maintainable and more sophisticated. I've started creating more utility methods to make it easier to create tests. And I've begun using test cases to more rigorously check my work.
+1. I managed to resolve every issue of substantial consequence to the program. There were a few issues left at the end of the sprint, but none of them were very important.
+1. I've finally managed to establish a decent paradigm for UI. I'm using Unity's animation system as a purely logical state machine. That state machine sends requests to the actual displays, which are completely decoupled from the state machine itself. Individual states are implemented as classes, and transitions into a given state are handled by a separate class. I think this model is finally something clean and extensible, which means I might have largely resolved the UI woes I've been having since Merchant Republics.
 
 ## What could be improved?
+1. This sprint didn't focus nearly as much on player activity as it should've. That is the point of this exercise, after all. I need to make sure that future sprints don't focus so much on building out tests and infrastructure. I should always be building this things in tandem with and to the needs of gameplay.
+1. My unit tests are still of mixed quality, and some of them are of dubious value. I need to make sure that every single test is running on test cases, ideally fed in from another file that can be added to without much difficulty. I also need to determine what behavior is worth testing and what behavior is too unimportant to spend time confirming (if such behavior even exists).
+1. I don't think this sprint prioritized very well at the macro level. A lot of the tasks I assigned to this sprint were probably not the most important issues. For instance, manual assignment of people to slots is not nearly as important as units existing in the game. I should consider putting more work into my Product Backlog, not only adding more tasks but prioritizing it so that I'm only ever focusing on the most important things.
+1. There was a lot of task difficulty mis-estimation, especially at the beginning of the project. When initiating the sprint, I didn't spend very much time thinking about how long things were going to take, which shows in the quality of my task estimations. I should spend more time reasoning about how long particular tasks might take.
+
