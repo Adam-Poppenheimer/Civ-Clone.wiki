@@ -36,7 +36,7 @@
 1. There are a few categories of units (land, land auxiliary, naval, naval auxiliary, embarked). These categories affect what sorts of terrain units can occupy.
 1. A given hex can only have one unit of a particular category on it.
 1. Units of different civilizations that are hostile can attack each-other, dealing damage and possibly destroying each-other.
-1. Units have health and strength, which both determine their combat effectiveness.
+1. Some units have health and strength, which both determine their combat effectiveness. Other units have only health, and have no combat effectiveness.
 1. Units have some number of abilities they can use when selected to affect some change upon the game state.
 1. Abilities may or may not cost movement points, or require that there are movement points left to activate.
 1. Abilities may or may not enable or disable other abilities.
