@@ -40,12 +40,44 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      exactly my modules need before I begin implementing them. The important thing is to avoid the desire to re-architect. 
      So I need to not redesign the UI again and avoid refactoring classes that I don't already need to change.
 1. The sheer number of units that the game will one day need will require defining these units in data. This might not mesh well with the code requirements of certain abilities (like constructing improvements) and could cause problems for the definition of complex units (like workers).
+   * There are certain actions that I'll need to define in code. Creating improvements, for instance, will need to have 
+     code associated with it. What I can do is define a number of actions that unit abilities will need to invoke and then 
+     define actions in terms of those abilities. For instance, I can create some improvement-building logic that can 
+     construct a given improvement at the location of a given unit. Then, I can provide that logic a tag and refer to the 
+     tag in my ability-defining data structure. That structure might also contain some arguments to be passed into 
+     whatever ability is being called. I can then construct something of an interpreter to read the tags in my ability 
+     definitions and call the right methods on the right arguments. We'll see how that works out.
 1. I don't have a way for players to visualize the shape or features on a given terrain, which makes it harder to figure out what the map actually looks like. That'll only be exacerbated by adding improvements. The lack of visual feedback on the world map will become a bigger and bigger issue as I add new things that need to be reckoned with.
+   * Fairly early on, probably after I've gotten unit production and movement down, I'll need to address this problem. I 
+     could probably represent terrain features with icons placed in UI elements over the tile they lie on. For elevation, 
+     I could temporarily perturb the shape or position of my hex tiles, making the ones with hills taller. These are 
+     stopgap measures to be sure, as the real solution is an intelligently generated terrain mesh. But it should be enough 
+     to help me understand what's going on.
 1. Adding improvements could the game could end up adding more coupling issues that make certain modules, like ResourceGenerationLogic, too intertwined with other parts of the codebase.
+   * The solution to coupled modules is decoupling, I suppose. One option to reduce ResourceGenerationLogic's complexity 
+     is to separate base tile yield into a separate class, say TileYieldLogic, which is coupled to improvements. Or I 
+     could accept a coupling between some ImprovementYieldLogic and ResourceGenerationLogic. It's probably not too arduous 
+     a connection.
 1. Adding units, with all of their logical complexity, risks coupling IMapTile and IMapHexGrid too tightly to other sections of the codebase.
+   * While this is a possibility, I doubt it'll happen. I'm already planning to define unit occupation and movement 
+     through Logic and Canon classes rather than the addition of fields and methods to GameMap classes. 
+     GetShortestPathBetween already accepts a Func<IMapTile, int> to determine terrain costs, so I don't foresee a lot of 
+     coupling to either IMapHexGrid or IMapTile if I keep up my current trend of separating everything out into external 
+     classes and maintain the Humble Object pattern.
 1. All of this additional behavior might generate so many classes that it becomes difficult to navigate or reason about the codebase as a whole.
+   * Navigation will be a matter of intelligent namespace and directory structure. High-level reasoning is a different 
+     matter. The point of decoupling things seems to be to reduce the amount of high-level reasoning that needs to be done 
+     by focusing only on local pieces of the codebase. But knowing which classes perform which tasks will be very 
+     important. Documentation will help considerably, though even that might not be enough if there are many thousands of 
+     classes. But if there's that many classes, that probably means that there's a ton of things in the game. Even 
+     declarative statements about the game might be too complex to easily grasp at that point. So maybe it's a fool's 
+     errand to try.
 1. As is tradition, my UI architecture might be either too brittle or to inexpressive to adequately handle the unit panel.
+   * If I find myself struggling with the architecture of the UI again, I can establish a stop-gap measure to get around 
+     its weaknesses and address whatever problems might arise in another sprint. For now, I need to focus on adding more 
+     mechanical content to the game. That's the focus of this sprint, and I'm damn well going to stick to it.
 1. I might've severely overestimated or underestimated the amount of work that these backlog objects represent, which means that this sprint might have too many or not enough tasks to complete.
+   * I'll need to spend more time estimating the duration of tasks. I should give justification for why I think a task will take a certain amount of time and then try to present counterpoints to my argument. Hopefully a good dialectic will bring me closer to the truth. If I end up overestimating and it looks like I'm going to finish the sprint early, I can always add unit combat as a task, or address documentation tasks. If I underestimate and can't finish all of my desired tasks, then prioritization should ensure that I've focused on the most important things first and will automatically mitigate this risk.
 
 # Review
 
