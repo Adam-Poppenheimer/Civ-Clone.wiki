@@ -53,7 +53,7 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      I could temporarily perturb the shape or position of my hex tiles, making the ones with hills taller. These are 
      stopgap measures to be sure, as the real solution is an intelligently generated terrain mesh. But it should be enough 
      to help me understand what's going on.
-1. Adding improvements could the game could end up adding more coupling issues that make certain modules, like ResourceGenerationLogic, too intertwined with other parts of the codebase.
+1. Adding improvements to the game could end up adding more coupling issues that make certain modules, like ResourceGenerationLogic, too intertwined with other parts of the codebase.
    * The solution to coupled modules is decoupling, I suppose. One option to reduce ResourceGenerationLogic's complexity 
      is to separate base tile yield into a separate class, say TileYieldLogic, which is coupled to improvements. Or I 
      could accept a coupling between some ImprovementYieldLogic and ResourceGenerationLogic. It's probably not too arduous 
@@ -72,7 +72,7 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      classes. But if there's that many classes, that probably means that there's a ton of things in the game. Even 
      declarative statements about the game might be too complex to easily grasp at that point. So maybe it's a fool's 
      errand to try.
-1. As is tradition, my UI architecture might be either too brittle or to inexpressive to adequately handle the unit panel.
+1. As is tradition, my UI architecture might be either too brittle or too inexpressive to adequately handle the unit panel.
    * If I find myself struggling with the architecture of the UI again, I can establish a stop-gap measure to get around 
      its weaknesses and address whatever problems might arise in another sprint. For now, I need to focus on adding more 
      mechanical content to the game. That's the focus of this sprint, and I'm damn well going to stick to it.
