@@ -40,6 +40,7 @@
 1. Units have some number of abilities they can use when selected to affect some change upon the game state.
 1. Abilities may or may not cost movement points to activate.
 1. Abilities may or may not enable or disable other abilities.
+1. Units refresh their movement points at the beginning of every turn.
 
 ## Production
 
