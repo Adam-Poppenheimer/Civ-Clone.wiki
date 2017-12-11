@@ -37,6 +37,9 @@
 1. A given hex can only have one unit of a particular category on it.
 1. Units of different civilizations that are hostile can attack each-other, dealing damage and possibly destroying each-other.
 1. Units have health and strength, which both determine their combat effectiveness.
+1. Units have some number of abilities they can use when selected to affect some change upon the game state.
+1. Abilities may or may not cost movement points, or require that there are movement points left to activate.
+1. Abilities may or may not enable or disable other abilities.
 
 ## Production
 
@@ -47,31 +50,48 @@
 1.
 ## Technology
 1.
+
 ## Tile Improvements
-1.
+1. Players can use Workers to construct tile improvements on tiles, changing their yield and possibly adding other effects.
+1. Improvements can only be constructed on certain tiles under certain conditions.
+1. Each tile can have only a single improvement.
+1. Improvements can be removed by replacing them with different improvements.
+
 ## Map Generation
 1.
+
 ## Diplomacy
 1.
+
 ## Victory
 1.
-## Resources
+
+## Luxury, Strategic, and Bonus Resources
 1.
+
 ## Social Policies
 1.
+
 ## Trade
 1.
+
 ## Archaeology
 1.
+
 ## City States
 1.
+
 ## Wonders
 1.
+
 ## Espionage
 1.
+
 ## Religion
 1.
+
 ## Civilizations
 1.
+
 ## Barbarians
 1.
