@@ -86,9 +86,11 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      muddy for fields used by multiple modules, so I'll probably avoid doing that.
 
 # Review
+I've pretty thoroughly reinforced the mechanics developed in Sprint 1. Players can now manually assign and lock slots, though they're incapable of manually assigning unemployed people. The UI mostly refreshes correctly, though there are still some issues with setting new production projects. But these tasks represented a relatively small amount of the work. The majority of my work came down to building out test suite. I now have most of the UI in the game under tests, though some of them are of dubious quality. I've done other organization and refactoring tasks that have put my codebase into a pretty solid state (to the best of my knowledge, at least).
 
 # Retrospective
 
 ## What went well?
+1. 
 
 ## What could be improved?
