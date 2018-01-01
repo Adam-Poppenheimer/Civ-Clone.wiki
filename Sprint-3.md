@@ -85,5 +85,9 @@ I've managed to build a functioning game that satisfies (at least to some degree
 # Retrospective
 
 ## What went well?
+   1. I addressed all but a handful of small and ultimately unimportant issues.
 
 ## What could be improved?
+   1. The issues I defined failed to address one or two of the product backlog items I'd flagged. This happened because I stopped using my product backlog to inform my issues. I might consider building a habit of returning to the goals of the sprint from time to time to make sure I'm still on task.
+   1. I didn't adequately test the existing build, which means there's some features present in the build that seem functional but haven't been proven as such. I either need to extend my review period to include thorough testing of the things I've built or else incorporate requirements testing at the end of each of my sprints.
+   1. I ended up cutting this sprint short because I ran out of relevant issues to address. I'd imagine the proximity of Christmas didn't help things, either. I need to define enough meaningful tasks to keep me busy throughout the entire sprint. This will mean checking my issue scoring against the total number of pomodoros in the sprint. That way I can go back and add more tasks if the sprint seems underburdened.
