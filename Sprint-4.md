@@ -26,10 +26,50 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
 
 # Risk and Mitigations
 1. I've never worked with terrains in Unity, which means I've no idea how easy or difficult working through this is going to be.
-1. I've never done procedural mesh generation or texture. While I have some ideas of how I might do what I need to do, it's entirely possible I'll find myself in way over my head.
+   * There are a few things I can do to make this problem easier. One is to do research on how terrains are used. Another 
+     is to do some experimentation ahead of time to get some idea how this is all supposed to work. This might be a task 
+     separate from the codebase entirely. Maybe I should spend some time in a fresh project trying to perform basic 
+     operations on terrains at runtime. Once I've done that, I can return to my issues and more accurately estimate how 
+     long things will take.
+1. I've never done procedural mesh or texture generation. While I have some ideas of how I might do what I need to do, it's entirely possible I'll find myself in way over my head.
+   * Unity's Terrain system might have texture generation built into it from the start. But given that the mesh generation 
+     I'm doing is in a fairly limited scope, there's things I can do to get decent partial results without too much 
+     difficulty. One is to apply a standard heightmap to every tile of a particular shape and terrain type. That'll work 
+     fine for hills and mountains, though it might be a problem for water tiles, since their shape depends on the terrain 
+     around them. With partial solutions in tow, I can then try more sophisticated things without worrying about ending up 
+     empty-handed. I can also do some research ahead of time on how to procedurally generate terrains like this, which'll 
+     at least give me some ideas. 
 1. Generating a random map is going to require a lot of design work, which I'm not particularly well-equipped to test and iterate upon.
+   * How much sophistication I add to this system depends largely on how much time I have left after displaying the 
+     terrain. I can start with prefabricated starting locations for each civilization surrounded by interstitial terrain. 
+     It's unlikely I'll want anything more sophisticated than that for now, unless I've got a lot of time left over. If I 
+     do, I can do some research on how the original designers generated their maps for guidance, or how similar games 
+     manage their world generation. Worst case scenario, my attempt will give me a much better idea of the complexity of 
+     this task, which'll help me ask more intelligent questions later on down the line.
 1. Generating a random map might require a lot of complicated algorithms, or knowledge that I don't currently possess.
+   * The easiest way to solve this problem is to learn what's already known. I shouldn't try to derive this information 
+     from first principles. I should look for industry standards and existing designs, cloning what'll work for me and 
+     iterating whatever else I require.
 1. While I've got a plan for serializing sessions of play as they stand, such a system might be very brittle to any changes in the codebase. If I don't build the serialization logic in an extensible way, I'll have to constantly go back and fiddle with it whenever I change something. And I don't have a clear plan for making serialization extensible.
+   * One way of making serialization extensible is to delegate some of the logic to the object being serialized. For 
+     instance, adding a SerializeToMap() method to City means that City is responsible for managing its own serialization. 
+     But that seems very, very messy given my current architecture, where a lot of the properties I'd like to serialize 
+     are not managed by city (Civilization ownership, for instance). Another is to create a CitySerializer class that 
+     knows how to store the data of a particular City persistently. That way, if I ever change a class in Cities I'll only 
+     need to modify CitySerializer. I'll also need to make sure not to store only the bare minimum amount of information 
+     required to regenerate various objects. Units, for instance, should store the names of their templates rather than 
+     the statistics of those templates. They should be regenerated from a template of the same name, possibly with default 
+     behavior when such a template doesn't exist. That way data can change somewhat without affecting the serialization 
+     system.
+1. Map generation will be a complex affair, and I can only speak to some aspects of it now. If I don't set up my map generating system in a modular way, so that I can add and remove individual logical components, then I'll end up with a rat's nest of logic that's impossible to maintain.
+   * I've been thinking about a way of generating maps that divides the world into a number of sub-regions, and keeps on 
+     dividing those sub-regions into smaller sub-regions until the system reaches some atomically-sized element that it 
+     can build with. Those sub-regions might be a reasonable way of programmatically dividing the problem, as well. I can 
+     leave the sub-regions very simple to begin with and elaborate upon them (possibly with nested sub-regions) as 
+     development advances. That might keep complexity down and facilitate extension later on.
+1. Displaying water on the map might pose a particular challenge. I can't render it with a terrain matrix alone, and I'm not sure how well Unity's water system will work for my purposes.
+1. There's all sorts of detail that should be present in the final product that aren't a priority at this time. If I lose myself in getting every little thing to look perfect, I could waste weeks or months of development time while other, more important issues languish.
+1. While I know how to use LineRenderer to draw effective 2D lines, it's not clear to me how I'll represent the culture boundaries of various cities when I've got a 3D map viewed from a non-orthogonal angle. It'll be even more complicated to draw that line if it needs to conform to the terrain.
 1. 
 
 # Review
