@@ -76,6 +76,12 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      design maps, and the ability to see what's going on. If I focus on the practical aspects especially of communicating 
      data visually, I should be able to avoid polishing things unnecessarily.
 1. While I know how to use LineRenderer to draw effective 2D lines, it's not clear to me how I'll represent the culture boundaries of various cities when I've got a 3D map viewed from a non-orthogonal angle. It'll be even more complicated to draw that line if it needs to conform to the terrain.
+   * LineRenderer might cover this case automatically. It does permit 3D lines, but unfortunately seems to draw 
+     billboards, which won't work for my needs. I could give in an purchase a line-drawing solution (I think I've seen 
+     Vectrosity bouncing around the web) that might help my cause. Figuring out the positions on the terrain map to draw 
+     the cultural boundaries will require figuring out the elevation of various points between hex vertices. I can reduce 
+     that to figuring out intervening points on a line, and then use logic I built in Blobgistics to highlight coherent 
+     regions of culture. I'll need to do some research before I commit to a plan.
 
 
 # Review
