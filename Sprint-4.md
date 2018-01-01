@@ -68,9 +68,15 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
      leave the sub-regions very simple to begin with and elaborate upon them (possibly with nested sub-regions) as 
      development advances. That might keep complexity down and facilitate extension later on.
 1. Displaying water on the map might pose a particular challenge. I can't render it with a terrain matrix alone, and I'm not sure how well Unity's water system will work for my purposes.
+   * I can begin by resorting to a tried-and-true method. If I create a single plane of water, then all I need to do to 
+     carve out lakes and oceans is to lower the elevation of particular parts of the map so they drop below that plane. 
+     That shouldn't be too difficult, as long as I can figure out how to carve out tiles properly.
 1. There's all sorts of detail that should be present in the final product that aren't a priority at this time. If I lose myself in getting every little thing to look perfect, I could waste weeks or months of development time while other, more important issues languish.
+   * I'll need to keep in mind why I'm doing this task now and not later. I need two things quite badly: the ability to 
+     design maps, and the ability to see what's going on. If I focus on the practical aspects especially of communicating 
+     data visually, I should be able to avoid polishing things unnecessarily.
 1. While I know how to use LineRenderer to draw effective 2D lines, it's not clear to me how I'll represent the culture boundaries of various cities when I've got a 3D map viewed from a non-orthogonal angle. It'll be even more complicated to draw that line if it needs to conform to the terrain.
-1. 
+
 
 # Review
 
