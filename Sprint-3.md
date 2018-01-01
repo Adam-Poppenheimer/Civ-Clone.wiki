@@ -42,7 +42,7 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
 1. The sheer number of units that the game will one day need will require defining these units in data. This might not mesh well with the code requirements of certain abilities (like constructing improvements) and could cause problems for the definition of complex units (like workers).
    * There are certain actions that I'll need to define in code. Creating improvements, for instance, will need to have 
      code associated with it. What I can do is define a number of actions that unit abilities will need to invoke and then 
-     define actions in terms of those abilities. For instance, I can create some improvement-building logic that can 
+     define abilities in terms of those action. For instance, I can create some improvement-building logic that can 
      construct a given improvement at the location of a given unit. Then, I can provide that logic a tag and refer to the 
      tag in my ability-defining data structure. That structure might also contain some arguments to be passed into 
      whatever ability is being called. I can then construct something of an interpreter to read the tags in my ability 
@@ -80,7 +80,7 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
    * I'll need to spend more time estimating the duration of tasks. I should give justification for why I think a task will take a certain amount of time and then try to present counterpoints to my argument. Hopefully a good dialectic will bring me closer to the truth. If I end up overestimating and it looks like I'm going to finish the sprint early, I can always add unit combat as a task, or address documentation tasks. If I underestimate and can't finish all of my desired tasks, then prioritization should ensure that I've focused on the most important things first and will automatically mitigate this risk.
 
 # Review
-
+I've managed to build a functioning game that satisfies (at least to some degree) most of the product backlog items. I've not adequately tested some aspects of the game, but I did get unit production, movement, and ability use working. Improvements seem to function, as well. Improvements cannot currently be removed, and they only modify yield (as there's not much else for them to change). There's some ad-hoc code in the Build Improvement ability that consumes movement points, but no formal structure for setting movement consumption when defining the ability itself.
 
 # Retrospective
 
