@@ -1,4 +1,4 @@
-#Likely Next Steps
+# Likely Next Steps
 1. War and Combat
    * Get multiple civilizations going (modifiable in the editor).
    * Implement melee combat.
@@ -19,7 +19,7 @@
    * Render culture boundaries.
    * Better-looking cities.
 
-#What I Expect in a Finished Product
+# What I Expect in a Finished Product
 
 ## Critical
 1. Cities
