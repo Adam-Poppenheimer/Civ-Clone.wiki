@@ -27,11 +27,45 @@
 
 #Risks and Mitigations
 1. As I add more and more complexity to the game, there's a good chance that my more impacted Canon and Logic classes will begin to bloat into unmanageable dimensions, which'll hurt development.
+   * For some of the more complex classes, it might be time to switch to the Chain of Responsibility pattern, or something 
+     similar to it. There's something to be said about passing queries (like CanPlaceUnitAtLocation) to a series of 
+     smaller classes that check for specific things (terrain restrictions, units that are already there, foreign cities). 
+     I might even be able to reuse some of those smaller classes in multiple contexts. I should look for an opportunity to 
+     do that, but it's paramount that I don't start refactoring my classes until it's necessary. I've been down that road 
+     before.
 1. Making the tech tree look good might be quite difficult, and I don't have a clear plan for performing that task.
+   * I can use a ScrollRect to get a large, scrollable space, which should resolve the issue of navigating the tech tree. 
+     I think Civilization defines the location that technologies appear in the tech tree on the technology itself, so I 
+     can add that to my Technology data structure to orient techs in space. I don't need to worry about icons for now (nor 
+     will they be difficult to implement) so that just leaves drawing lines between techs to represent prerequisite 
+     relationships. I just did a bit of research, and apparently Unity doesn't support 2D line-drawing out of the box. 
+     However, there's a project called Unity UI Extensions that might have the line-drawing I'm looking for. I can check 
+     it out, and if that doesn't work I can look for another solution. Worst case, I can use GL.Lines as a rough first 
+     draft.
 1. While I have ideas for rendering culture boundaries, I might find my understanding of the hex map I'm using is insufficient to do what I need to do.
-1. HexGridChunk is already massive to the point of being unwieldy. Adding even more code to it like I plan could exacerbate the problem and turn the class into some very unpleasant to deal with.
+   * I still have bookmarks to the tutorial, so I can always go back and read it. All I need to do is build a shader that 
+     renders a single color and whose alpha transitions from zero (at the inside of the inner hex, maybe?) to one (at the 
+     outer edge of the hex). I know this sort of outward-facing UV gradient was used for the water texture. I'll need to 
+     add a new mesh for culture and modify the way those UVs are calculated (use ownership rather than elevation). I'm 
+     pretty sure I know how to do that, and if I get stuck I know where the relevant information is. It shouldn't be too 
+     arduous.
+1. HexGridChunk is already massive to the point of being unwieldy. Adding even more code to it like I plan could exacerbate the problem and turn the class into something very unpleasant to deal with.
+   * I don't have a clear way of separating HexGridChunk into pieces, since so much of it seems interrelated. I can try to 
+     break it up into a handful of classes (maybe elevation, water, and roads?) to reduce the size of the code, though 
+     it's not clear that this will help anything. I could resolve the issue by adding a lot of comments to the code to 
+     make it easier to understand. Or I could simply leave it as it is and address the problem only if it becomes an 
+     issue. It's not clear that separation is going to help me much here, since everything'll be tightly coupled anyways 
+     and almost none of it is public.
 1. I've never done anything like fog of war, and I don't have a good plan for implementing it.
+   * Luckily for me, there's a fog of war section on the Hex Map Guide that I can work through which should help me deal 
+     with the basics. If that doesn't work, I can search for other solutions. Fog of war is such a common gameplay element 
+     that there must be tons of information on how to implement it. I would be shocked if I couldn't find another helpful 
+     guide.
 1. I might spend far too much time building unit tests and not enough time actually building the game, which could slow progress substantially.
+   * I'll avoid tests for any UI elements and anything related to the geometry of the map. I don't think those are useful 
+     anyhow. It still seems prudent to have tests for gameplay logic, though I can structure my classes to make them 
+     easier to test. Side effects, for instance, seem like they add a lot of complexity and messiness. I can try to keep 
+     my classes stateless whenever possible.
 1. I might not have budgeted enough tasks and might run into the same lack of things to do that I have in the past.
    * I went back to my task list and added a few more things to do. If I run into this problem again, hopefully I'll be 
      able to come up with more things to do, though that's not gone brilliantly in the past. One thing I could try is a 
