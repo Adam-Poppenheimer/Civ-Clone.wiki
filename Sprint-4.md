@@ -92,5 +92,10 @@ I've not iterated on the appearance of cities at all, nor have I started renderi
 # Retrospective
 
 ## What went well?
+1. I went through the Hex Map Guide way faster than I expected. The game looks much better than I thought it would after 2 weeks of work.
+1. The new elevation-centric model for map design has filled my head with all sorts of ideas about what this game might become. I'm probably going to start pulling away from cloning Civilization 5 and head towards my own design, which has me excited to advance the project.
+1. I've learned a pretty solid amount about procedural meshes, geometry, shaders, and animated textures. I'm much more aware of the importance of UV coordinates and how to apply noise intelligently to the game using Perlin Noise and Hash Maps. I even have some better ideas about how to reason with geometry by making sure that all new values are derived from existing, mathematically salient ones.
+1. I've found an excellent resource for extending my knowledge about all sorts of game programming concepts. I'll almost certainly return to the Hex Map Guide to help flesh some more things out, and will likely peruse the other tutorials (especially those on graphical concepts) that Catlike Coding has produced.
+1. My UI system is proving reasonably extensible. The Animation system's support for sub-machines and graphical representation of transitions is giving me enough control to do what I need it to.
 
 ## What could be improved?
