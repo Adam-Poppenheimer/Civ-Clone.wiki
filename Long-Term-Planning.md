@@ -42,6 +42,9 @@
 1. Social Policies
 1. Trade
 1. Civilization Types
+1. Bridges
+1. Tunnels
+1. Canals
 
 
 
