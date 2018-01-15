@@ -85,6 +85,9 @@ The game is built with Unity 3D 5.6, with Visual Studio 2015 as an IDE. Version 
 
 
 # Review
+With substantial assistance from Catlike Coding's Hex Map Guide, I've made considerable progress. My map now looks like a map, with different terrains, forests, elevation, water, rivers, and roads, not to mention a full map editor so I can actually build maps. I've integrated the code from the guide into my codebase fairly completely and everything seems to be in working order. Units are now pathfinding around submerged tiles, up slopes, and through forests correctly. I don't have map serialization working and I didn't even begin on map generation, but overall things are going quite well.
+
+I've not iterated on the appearance of cities at all, nor have I started rendering cultural boundaries, though I have ideas for both of these things (with techniques I've learned from the guide). I also need to start using real textures instead of flat colors to render my map, though that'll have to come later.
 
 # Retrospective
 
