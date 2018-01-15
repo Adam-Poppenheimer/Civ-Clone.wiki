@@ -8,7 +8,6 @@
    * Figure out LOS and how terrain blocks things.
    * Implement fog-of-war.
 1. Cities
-   * Let buildings provide percentage changes to yields.
    * Let buildings provide production modifiers to particular project types.
    * Tooltips describing what buildings do (maybe provide descriptions).
 1. Technology
