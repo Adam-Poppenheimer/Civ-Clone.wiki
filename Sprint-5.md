@@ -3,6 +3,7 @@
    * Get multiple civilizations going (modifiable in the editor).
    * Implement melee combat.
    * Implement ranged combat.
+   * Implement city combat and capturing cities.
    * Handle unit destruction.
 1. Units
    * Figure out LOS and how terrain blocks things.
