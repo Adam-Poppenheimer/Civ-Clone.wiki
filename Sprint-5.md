@@ -74,7 +74,7 @@
      if it becomes an issue.
 
 # Review
-
+I managed to add combat, technology, and visible cultural boundaries to the game. I've substantially improved the UI and have made it a lot easier to figure out what's going on. There's now city capturing, more diverse improvements, and more opportunity to change the appearance of various important elements. However, my changes seem to have introduced several exception-throwing bugs that are getting in the way of things. I still haven't created a strong separation between the civilization the player controls and other, foreign civilizations. And though I've got a class for handling line-of-sight, it's not been tested in integration yet. I've also intentionally started to reduce the amount of the codebase that's under unit tests, as it's not clear if they're worth the effort of building them in many cases.
 
 # Retrospective
 
