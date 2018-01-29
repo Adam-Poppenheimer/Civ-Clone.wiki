@@ -1,23 +1,27 @@
 # Likely Next Steps
-1. War and Combat
-   * Get multiple civilizations going (modifiable in the editor).
-   * Implement melee combat.
-   * Implement ranged combat.
-   * Handle unit destruction.
-1. Units
-   * Figure out LOS and how terrain blocks things.
-   * Implement fog-of-war.
-1. Cities
-   * Let buildings provide percentage changes to yields.
-   * Let buildings provide production modifiers to particular project types.
-   * Tooltips describing what buildings do (maybe provides descriptions).
-1. Technology
-   * Get a reasonable and configurable UI working.
-   * Add research as a resource and let civilizations research techs.
-   * Use technologies to change unit permissions, improvement permissions, and yields.
+1. The Map
+   * Implement line-of-sight and fog of war.
 1. Aesthetics
-   * Render culture boundaries.
-   * Better-looking cities.
+   * Add terrain textures to the game.
+1. Cities
+   * Add happiness, which modifies the number of productive workers available.
+   * Add health, which modifies the amount of food generated.
+1. Resources
+   * Add bonus resources that increase the yield of tiles, permit certain improvements, and provide health.
+   * Add strategic resources that are required for the production and maintenance of certain units.
+   * Add luxury resources that increase the yield of tiles, permit certain improvements, and provide happiness.
+1. Improvements
+   * Reintroduce gradual construction of improvements.
+   * Add the construction of roads.
+1. Diplomacy
+   * Add resource trading, facilitated by roads.
+   * Add the ability to trade cities and gold.
+   * Add war and peace declarations, 
+1. General
+   * Formalize the difference between civilizations (the player can only see and control units belonging to them, can only 
+     attack units and cities belonging to civilizations they're at war with).
+   * Add serialization and deserialization of maps.
+   * Divide rounds into turns, where each turn lets a specific player take actions.
 
 # What I Expect in a Finished Product
 
@@ -29,6 +33,7 @@
 1. War and Combat
 1. AI
 1. Aesthetics
+1. UI/UX
 
 ## Important
 1. Technology
