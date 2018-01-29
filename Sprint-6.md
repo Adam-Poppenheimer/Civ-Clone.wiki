@@ -48,10 +48,33 @@
      abilities, advance the project while the worker's attached, and then detach it if the worker ever moves. I could use 
      an intermediate Canon class to handle the connection and signals to break it.
 1. I've not worked a lot with texture code before. Adding blended textures, therefore, might prove challenging to understand even with the guide I've been using.
+   * I'll have to work through things carefully, making sure that I understand what's happening before moving on. If I 
+     start getting confused I can always look for other educational sources. I've got to imagine texture blending is a 
+     pretty common topic. I doubt I'll have a hard time finding more resources on it.
 1. Formalizing civilization differences and changing the structure of the turn will require major changes to systems absolutely core to the game. There's a good chance that it'll lead to enormous problems if my architecture has flaws and I'm not careful.
+   * I designed turn execution the way I did for precisely this reason. That's why City isn't coupled to turn 
+     incrementation, and why TurnExecuter is a separate class. I don't expect a lot of problems to ripple out from this 
+     decision, though it's entirely possible that I introduce bugs in the turn-changing itself. I can solve that through 
+     very thorough and careful regression testing and test-driven development. As long as I don't leave anything 
+     unspecified I should be able to build something acceptable.
 1. If I don't build carefully enough, I'll end up passing half-baked solutions into the next sprint, which'll either eat up development time or continue to propagate and keep causing problems.
-1. A lot of the goals I've flagged involve small additions to a lot of subsystems. That might make it difficult to determine what effects something like, say, on-map resources has on the codebase, which could make such things difficult to reason about.
+   * I'll devote the entirety of the last Friday to searching for and fixing bugs, as well as resolving the build. There 
+     will be no feature-development on that day specifically so that I can catch and resolve problems. I can add new 
+     features if there's any time left I'll probably need to do that retroactively for Sprint 5, as well, so I'll slot in 
+     a few early tasks for quashing bugs before I move on to Sprint 6 features.
+1. Some of the goals I've flagged involve small additions to a lot of subsystems. That might make it difficult to determine what effects something like, say, on-map resources has on the codebase, which could make such things difficult to reason about.
+   * This might call for the Decorator pattern. I might keep resource-related changes to project validity, improvement 
+     validity, happiness, and food inside a MapResources namespace and inject them into various Logic and Canon classes. 
+     Doing so could require a major refactor of those classes that might not be worth my time, especially if the new 
+     classes only contain a few lines of code. I could also do a half-measure: leave everything as it is and use Decorator 
+     for all the new stuff.
 1. Line of sight and fog of war are things I've never implemented. Though I have a useful guide for both concepts, if I don't understand how they work I'll be left with a system I don't understand and cannot change.
+   * This is another well-walked path for which there are bound to be other guides. I can work carefully through what I 
+     have and make sure that I understand things before moving on.
+1. I don't have a clear way of visually representing bonus, strategic, and luxury resources on the world map.
+   * FeatureManager is the obvious candidate for this, but I'm not particularly fond of that class, nor the way it gets 
+     called. I should remove all cell adornment logic from HexGridChunk and put it into FeatureManager, and then decide 
+     how to add things like trees, buildings, and resources there.
 
 # Review
 
