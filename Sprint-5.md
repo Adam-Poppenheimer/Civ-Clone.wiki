@@ -25,7 +25,7 @@
 1. Resources
    * Add bonus resources and associate them with certain improvements.
 
-#Risks and Mitigations
+# Risks and Mitigations
 1. As I add more and more complexity to the game, there's a good chance that my more impacted Canon and Logic classes will begin to bloat into unmanageable dimensions, which'll hurt development.
    * For some of the more complex classes, it might be time to switch to the Chain of Responsibility pattern, or something 
      similar to it. There's something to be said about passing queries (like CanPlaceUnitAtLocation) to a series of 
