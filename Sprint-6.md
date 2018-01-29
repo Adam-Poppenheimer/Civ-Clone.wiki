@@ -25,8 +25,28 @@
 
 # Risks and Mitigations
 1. Map serialization will have to change every time I add a new element to the game that needs to be recorded. If I'm not careful, that'll force me to redesign serialization every time I make a small change to the game, which would waste a lot of time.
+   * While the Hex Map guide I've found has a section on serialization, I'll probably avoid using it. I've made good use 
+     of DataContractSerializer to perform version-friendly serialization, and I'll probably use that here, as well. I'll 
+     have to separate serialization into its own set of classes and do whatever I can to avoid version changing problems. 
+     That'll mean things like storing technologies, unit templates, and building templates by name rather than by their 
+     properties. And I'll have to come up with solutions to empty fields. Luckily I'm already using the Factory pattern 
+     extensively, and my architecture's designed to make it relatively easy to rebuild a map from fairly simple data. 
+     Still, I need to be careful and unit test things thoroughly.
 1. Fully-featured diplomacy will require computer opponents to make decisions about what deals to make and accept. That'll require AI, which is something I'm not ready to develop.
+   * I can simplify this by changing what I'm after. This version of the game can aim for hot-seat multiplayer only, which 
+     allows me to avoid AI. I'll need some way of sending, receiving, and handling deal accepts and rejects for that to 
+     work, but I won't need to fiddle with the AI. While I'm at it, I should make sure that whatever I use to send off 
+     diplomatic offers can be easily consumed by future AI code, so that the diplomacy screen doesn't need to couple 
+     itself to the AI.
 1. I removed timed construction of improvements because my ability execution system was wonky. That hasn't changed, and if I try to build more complexity into that system it could lead to all sorts of problems.
+   * My Ongoing Ability paradigm was confusing, and the logic I used for partially-completed improvements was not 
+     brilliant. I can simplify this by adding an intermediate object, something like ImprovementProject, that handles the 
+     creation of improvements much like ProductionProject does for units and buildings. That project can be the sole 
+     result of a Build Improvement ability. I can provide a new ability that lets a worker add work to an 
+     ImprovementProject and have an ImprovementProject progress itself if a worker ends its turn at the project with 
+     movement to spare. I could also attach the worker to the project when it uses either of its improvement-building 
+     abilities, advance the project while the worker's attached, and then detach it if the worker ever moves. I could use 
+     an intermediate Canon class to handle the connection and signals to break it.
 1. I've not worked a lot with texture code before. Adding blended textures, therefore, might prove challenging to understand even with the guide I've been using.
 1. Formalizing civilization differences and changing the structure of the turn will require major changes to systems absolutely core to the game. There's a good chance that it'll lead to enormous problems if my architecture has flaws and I'm not careful.
 1. If I don't build carefully enough, I'll end up passing half-baked solutions into the next sprint, which'll either eat up development time or continue to propagate and keep causing problems.
