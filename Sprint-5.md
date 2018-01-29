@@ -79,8 +79,15 @@ I managed to add combat, technology, and visible cultural boundaries to the game
 # Retrospective
 
 ## What went well?
-1. 
+1. I accomplished the majority of the goals for this sprint.
+1. I've made a fairly stable and user-friendly combat system that should serve me for quite some time.
+1. I successfully worked through the geometry and shader code necessary to make cultural boundaries work.
+1. I had pretty good task prioritization. All of the critical issues were resolved before all of the important ones, which were resolved before anything desirable came into play.
 
 ## What could be improved?
-1. 
+1. I've introduced a bunch of bugs into the codebase that I'll need to spend some time stomping out, which'll waste time in Sprint 6. I should consider blocking off time at the end of the sprint to search for and resolve bugs (maybe Friday on the second week?) so that I force myself to search for and address problems with my implementation before moving on.
+1. I intentionally stepped away from Test-Driven Development during this sprint and I have no idea if it was a smart choice. On the one hand, not having to build tests for all of my UI sped development up considerably, as did ignoring the trivial methods of simulation classes. On the other, maybe the large number of bugs in the codebase are a direct result of less unit testing. I need some objective way of analyzing the value of unit tests so that I can wrap my head around their place in software development. But for the life of me I can't think of a better way than going without for a while.
+1. HexGridChunk has ballooned to unmanageable proportions. It's over 1200 lines of code, which is far, far too much. I need to spend some time separating it into individual chunks, maybe with a base class for commonly-needed methods, so that it's easier to understand.
+1. My codebase remains largely undocumented, save for my commitment to descriptive naming. This remains a slowly-exacerbating issue given how enormously boring it is to do such documentation. I need to start devoting a few low-priority pomodoros every sprint to wearing down the documentation backlog. I should also figure out what documentation is important so I can focus only on what matters. That'll probably involve creating a list of important-to-document things.
+
 
