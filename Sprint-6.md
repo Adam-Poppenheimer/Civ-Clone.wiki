@@ -77,9 +77,17 @@
      how to add things like trees, buildings, and resources there.
 
 # Review
+I managed to get terrain textures and fog of war working per the instructions of the guide. Fog of war in particular required a number of alterations to fit the needs of my codebase. It doesn't handle units in a brilliant manner, but it does obscure pretty much all elements of the map properly. I substantially improved the turn system of the game and effectively added hot-seat multiplayer. I've added health and happiness as game concepts, though I've not built a good way of displaying them. And I added the notion of specialty resources, which exist in nodes spread across the world and operate as bonus, luxury, and strategic resources do in Civ 5. I'm not convinced that my specialty resource implementation is very good, and I'd imagine there are plenty of bugs in the codebase.
 
+This sprint was interrupted severely by sudden exhaustion, an extended break I forced myself to take, and a reconfiguration of my schedule. Thus it failed to achieve its less critical goals, particularly diplomacy and map serialization.
 
 # Retrospective
 ## What went well?
+1. I managed a mostly correct implementation of fog of war, something I've never done and turned out to be simpler than I'd imagined. I followed a guide to do it, mind you, but I at least understood the guide well enough to extend its functionality and apply it properly to my codebase.
+1. The game is now in some state of playable. The addition of hotseat-like multiplayer means that it can be a form of competition now.
 
 ## What could be improved?
+1. I don't have clear direction for this project anymore. It's not clear what I want to do with it, which makes it impossible to know what I need to do. I need to spend an extended period of time (maybe several days) figuring out what I expect from this project and what I want it to become, so that I can have clear goal in mind upon which to build these sprints. The whole point of this project was to clone Civ 5 and thus have an unlimited stream of dedicated tasks, but I feel like it's diverged from that point. It's no longer clear how much of Civ 5 I should clone before I consider the project resolved. Nor is it clear that cloning remains the goal.
+1. The break I underwent was intensely disruptive. I don't think it makes sense to divide sprints in time like that. I should have reconnoitered at the beginning of the week with a new sprint and a new focus for my efforts. Picking up what I had dropped and continuing as if nothing had happened left me with a bunch of tasks to do that didn't seem of any significance.
+1. I've been developing a bunch of mechanics without establishing much of the content that uses them. I think I need to spend some time fleshing out the content of the game, establishing buildings, units, technologies, improvements, and resources that make use of the systems I've designed. That'll make it a lot easier to reason about what I've got and what I need.
+1. I think playtesting has become an issue I need to address again. Despite my intentions, I need to figure out if the game's a reasonable experience for players. Even if I'm only testing the UX of the game, I need playtesting. I guess there was no meaningful way of avoiding it.
