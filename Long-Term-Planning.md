@@ -4,6 +4,7 @@
 1. The Map
    * Better line-of-sight calculations.
    * Better trees with more sensible distribution.
+   * Better terrain textures.
 1. Cities
    * An indication of the health and happiness of a particular city.
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
