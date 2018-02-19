@@ -14,6 +14,8 @@
    * All the non-unique buildings in the base game up to the Medieval era.
    * The ability to raze cities when capturing them.
    * City name generation.
+   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
+     area.
 1. Resources
    * Models for various specialty resources.
    * Icons for various specialty resources.
