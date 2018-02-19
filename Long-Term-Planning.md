@@ -1,29 +1,43 @@
 # Likely Next Steps
-1. The Map
-   * Implement line-of-sight and fog of war.
-1. Aesthetics
-   * Add terrain textures to the game.
-1. Cities
-   * Add happiness, which modifies the number of productive workers available.
-   * Add health, which modifies the amount of food generated.
-1. Resources
-   * Add bonus resources that increase the yield of tiles, permit certain improvements, and provide health.
-   * Add strategic resources that are required for the production and maintenance of certain units.
-   * Add luxury resources that increase the yield of tiles, permit certain improvements, and provide happiness.
-1. Improvements
-   * Reintroduce gradual construction of improvements.
-   * Add the construction of roads.
-1. Diplomacy
-   * Add resource trading, facilitated by roads.
-   * Add the ability to trade cities and gold.
-   * Add war and peace declarations, 
-1. General
-   * Formalize the difference between civilizations (the player can only see and control units belonging to them, can only 
-     attack units and cities belonging to civilizations they're at war with).
-   * Add serialization and deserialization of maps.
-   * Divide rounds into turns, where each turn lets a specific player take actions.
 
 # What I Expect in a Finished Product
+1. The Map
+   * Better line-of-sight calculations.
+   * Better trees with more sensible distribution.
+   * 
+1. Cities
+   * An indication of the health and happiness of a particular city.
+   * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
+     calculated.
+   * Less obtrusive city summary panels.
+1. Resources
+   * Models and icons for various specialty resources.
+   * Modified appearance when a resource is being extracted by an improvement.
+1. Improvements
+   * The gradual construction of improvements.
+   * Construction of roads.
+   * Models for improvements that look like what they are.
+   * Some sensible way of displaying farms.
+1. Diplomacy
+   * Resource trading, facilitated by roads.
+   * The ability to trade cities and gold.
+   * War and peace declarations.
+1. General
+   * Serialization and deserialization of maps.
+   * Saving and loading, plus an appropriate title screen.
+   * Options that give players control over certain behavior.
+   * More obvious and formal exchange of turns.
+   * Victory conditions.
+   * Icons for various yield types.
+   * Background music.
+   * Sounds for interacting with the UI.
+   * Turn-changing sounds.
+1. Units
+   * Appropriate models for the various units.
+   * Icons for each unit type.
+   * Gradual movement of units.
+   * Walking, attacking, working, and dying animations.
+   * Walking attacking, working, and dying audio.
 
 ## Critical
 1. Cities
