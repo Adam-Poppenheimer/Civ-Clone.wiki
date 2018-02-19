@@ -42,6 +42,7 @@
    * Walking attacking, working, and dying audio.
    * All the non-unique units in the base game up to the Medieval era.
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
+   * Experience and promotions.
 1. General
    * Serialization and deserialization of maps.
    * Saving and loading, plus an appropriate title screen.
