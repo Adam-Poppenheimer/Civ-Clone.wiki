@@ -14,15 +14,19 @@
    * The ability to raze cities when capturing them.
    * City name generation.
 1. Resources
-   * Models and icons for various specialty resources.
+   * Models for various specialty resources.
+   * Icons for various specialty resources.
    * Modified appearance when a resource is being extracted by an improvement.
    * All the resources in the base game up to the Medieval era.
+   * Removal of resource distribution to cities, so that health and happiness are only calculated by the presence of some 
+     resource.
 1. Improvements
    * The gradual construction of improvements.
    * Construction of roads.
    * Models for improvements that look like what they are.
    * Some sensible way of displaying farms.
    * All the non-unique improvements in the base game up to the Medieval era.
+   * Icons for various improvement types.
 1. Diplomacy
    * Resource trading, facilitated by roads.
    * The ability to trade cities and gold.
