@@ -15,6 +15,7 @@
 1. All the resources in the base game up to the Medieval era.
 1. All the non-unique improvements in the base game up to the Medieval era.
 1. All the non-unique units in the base game up to the Medieval era.
+1. All the technologies in the base game up to the Medieval era.
 1. Better terrain textures.
 
 # Risk and Mitigations
