@@ -41,7 +41,10 @@
    * All the non-unique units in the base game up to the Medieval era.
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
    * Experience and promotions.
+   * The ability to fortify.
+   * The ability to pillage.
 1. General
+   * The display of icons and images for resources, yields, buildings, units, improvements, abilities, and technologies.
    * A few preset maps one can play on.
    * Some passable form of map generation.
    * Options that give players control over certain behavior.
