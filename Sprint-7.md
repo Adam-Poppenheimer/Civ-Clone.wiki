@@ -58,5 +58,8 @@ I've added a lot of infrastructural aspects to the game. I've figured out how to
 ## What went well?
 1. I managed to get serialization and deserialization working fairly well, and in a way that seems reasonably extensible. Using DataContractSerializer and a bunch of decoupled composer/decomposer classes seems to have put persistence in a good place.
 1. The architecture for my UI continues to work fairly well. It was pretty simple to build out a considerable number of screens and UI transitions, and to attach new behavior to state changes. I even managed to decouple my state machine from a lot of the display logic I'm using to switch between game modes and save/load maps. So it looks like UI isn't going to give me as much trouble in the future as it has in the past.
+1. I managed to add reasonable first drafts of both hills and mountains to my map triangulation logic. That suggests to me that I understand the code I worked through enough to make considerable modifications to it, which means I've internalized its lessons.
+1. My use of the Factory pattern was quite useful for serialization and deserialization. Composing all of the initialization logic and keeping track of all living instances of a class in a single place made it much easier to destroy and rebuild everything.
+1. I managed to successfully modify the way roads are defined and displayed to more closely match the way Civilization 5 works, which implies I also understand how that section of the codebase works.
 
 ## What could be improved?
