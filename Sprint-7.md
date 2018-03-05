@@ -51,11 +51,12 @@
      show that I can build games, and those victory conditions aren't a necessary part of that.
 
 # Review
-
+I've added a lot of infrastructural aspects to the game. I've figured out how to save and load maps effectively, and in the process dealt with a bunch of object destruction issues. The UI of the game is much more formalized, with a title screen and distinct play and map editing modes. And I've reintroduced terrain shapes into the game, both from a mechanical and an aesthetic standpoint. The simulation also contains a full complement of improvements and resources, though there are still only placeholder graphics representing these objects. The existing program still hasn't been built yet, which remains an issue. And there seem to be considerable bugs in the project that need to be worked out. I also don't have a clear asset acquisition strategy.
 
 # Retrospective
 
 ## What went well?
-
+1. I managed to get serialization and deserialization working fairly well, and in a way that seems reasonably extensible. Using DataContractSerializer and a bunch of decoupled composer/decomposer classes seems to have put persistence in a good place.
+1. The architecture for my UI continues to work fairly well. It was pretty simple to build out a considerable number of screens and UI transitions, and to attach new behavior to state changes. I even managed to decouple my state machine from a lot of the display logic I'm using to switch between game modes and save/load maps. So it looks like UI isn't going to give me as much trouble in the future as it has in the past.
 
 ## What could be improved?
