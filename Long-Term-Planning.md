@@ -17,6 +17,7 @@
    * City name generation.
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
+   * The removal of health from the game.
 1. Resources
    * Models for various specialty resources.
    * Icons for various specialty resources.
