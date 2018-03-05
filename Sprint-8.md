@@ -4,7 +4,7 @@
 1. All the non-unique units in the base game up to the Medieval era.
 1. The display of icons and images for resources, yields, buildings, units, improvements, abilities, and technologies.
 1. Removal of resource distribution to cities, so that happiness is only calculated by the presence of some resource.
-1. An indication of the happiness of a particular city.
+1. Global happiness and its proper display.
 1. The gradual construction of improvements.
 1. Better line-of-sight calculations.
 1. The removal of health from the game.
