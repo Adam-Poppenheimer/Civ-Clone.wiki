@@ -31,10 +31,16 @@
      on line of sight that should be useful starting points. I've already demonstrated to myself that I can modify the 
      code the guide has provided me, so I'll almost certainly be able to repurpose the LOS code.
 1. Gradual construction of improvements remains a messy consideration with unusual UI considerations that could lead to a bunch of buggy state-synchronizing code if I'm not careful.
-   * 
+   * I bet a state machine centered around either improvements or some ImprovementProject object might make this simpler. 
+     I could keep track of whether a worker is actively working on it, and decrement some TurnsLeft counter every time a 
+     round ends while in that state. I could do a similar thing to keep track of whether a worker is currently building an 
+     improvement or not. Then all I have to do is check the current states of two state machines and change a number. 
+     Transitions might be a bit fiddly, but I can use the same patterns I've been using up to this point to consolidate 
+     the logic into a single location. That might help.
 1. There are a lot of places where I'd want to use icons of various types. There's a very good chance that I'll forget a bunch of applications that might get buried as the scope of the game expands.
-   *
-1. 
+   * Once I've established the general idea of icons and how to display them, I can just flag bugs for missing icons as 
+     they appear. As long as I can figure out how to place icons in-line with text (which is probably part of this task) 
+     then I can just fill things in as needed. I'll have to make my icon display class relatively context-free, however.
 
 # Review
 
