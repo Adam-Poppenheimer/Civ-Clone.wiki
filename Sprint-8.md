@@ -47,7 +47,15 @@
 # Retrospective
 
 ## What went well?
-1.
+1. I resolved almost every issue I opened.
+1. My architecture proved fairly good at handling extension and the addition of new mechanics. I ended up adding a ton of smaller behaviors quickly and without changing the architecture in any substantial way.
+1. TextMesh Pro proved to be a very valuable tool. Though there are still some issues with my use of it that I'll need to resolve, it has been enormously useful for injecting sprites into text in a sensible manner. That plugin ought to make future UI design a lot easier.
+1. I managed to fix my UI without much difficulty. It turns out my understanding of Unity's UI system is sufficient to make things responsive to screen size.
+1. I've brought the simulation and content of the game much closer to the source material. While I still need to address the considerable problem of missing assets, I've got all the units up to the Medieval era in the game. And I'm very close to adding all the buildings, as well.
+1. 
 
 ## What could be improved?
-1. 
+1. I did not devote time on the last day of the Sprint to either building the project or hunting for and fixing bugs. As such, I don't have a huge amount of certainty in the correctness of my solution. It turns out that I was quite tired by the end of the sprint, which made it difficult to enforce any work beyond the issues I'd set before me. Since this tunnel-vision will likely remain a problem in the foreseeable future, I'm going to try and reverse things. Before I initialize Sprint 9, I'm going to spend some time running through the program in search of bugs and broken unit tests, so that I can address those problems at the beginning of the next sprint. I guess it doesn't matter if tasks overflow, so long as I'm fixing what's broken.
+1. I don't think I prioritized this sprint very well. I had no tasks of desirable importance, yet I'm not convinced that all of my important tasks were all that important. Did I really need to implement rough terrain penalties at this stage in development, especially when I don't have basic functions like diplomacy and victory in the game? I did this because I wanted to get unit implementation out of the way, but I don't think that was the smartest plan. I should return to tasks more fundamental to the design itself. Though how I might keep myself from doing something like this in the future remains to be seen.
+1. I don't think I tested my implementations thoroughly enough. I considered greenlit unit tests as an indication that the issue is done, but I haven't seen how a lot of the code I've written works in the fully-integrated environment. I need to stop considering issues resolved when their tests are greenlit and force myself to look at how the implementation plays out in the game itself before calling it done.
+1. I don't have a good solution for sprite atlasing or for integrating new icons and images into the game. Unity's sprite atlasing system doesn't seem to give direct access to the atlases it generates, and my current solution for getting sprites into TextMesh Pro is fiddly and inefficient. I'll need to figure out how to automate that process so it's easier to drop new icons into the game.
