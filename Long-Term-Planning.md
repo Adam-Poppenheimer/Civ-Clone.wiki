@@ -2,6 +2,11 @@
 1. All the non-unique buildings in the base game up to the Medieval era.
 1. All technologies up to the Medieval era.
 1. War and peace declarations.
+1. A diplomacy system.
+1. The ability to trade cities and gold.
+1. The ability to exchange resources and gold per turn.
+1. Gradual construction of improvements.
+1. Experience and promotions.
 
 # What I Expect in a Finished Product
 1. The Map
