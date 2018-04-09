@@ -41,9 +41,17 @@
      ResourceAssignmentLogic or some ongoing trade manager (that listens to ResourceUnassigned events, say).
 
 # Review
+I managed to address every issue except gradual construction of improvements, promotions, and experience. I did not build the program, nor did I engage in a period of debugging at the end of the sprint. I now have a fairly effective diplomacy system, with gold, trading, city trading, and the notion of war and peace, as well as a utilitarian UI. I've added the desired technologies and units to the game, plus a bunch of specialized behavior the original simulation wasn't covering (like civil-service's bonus to food production or certain buildings requiring adjacency to water). And I've improved the way in which line-of-sight and  cell yields are calculated
 
 # Retrospective
 
 ## What went well?
+1. My diplomacy system turned out to be a lot easier than I'd expected. My use of a Command-like pattern, coupled with gradual building through something akin to Composite, has made sending, receiving, rejecting, and executing deals fairly straightforward. I'll still need to figure out active deals, but that should be fairly straightforward.
+1. I've made my yield generation logic a lot cleaner by separating out individual components (cell yield, building yield, and whatnot). I've also managed to remove some unproductive state synchronization on WorkerSlot.
+1. I've removed most of the invocations to DestroyImmediate from my codebase. In addition to removing a severe bug with Animator that was causing the program to crash, my runtime now clears itself considerably faster.
+1. I've successfully established a lot more of the content I'll need for my final product.
+1. Resource visibility was easier than I thought it was. Controlling feature appearance through FeatureManager made this task a lot easier than it would be otherwise. In fact, I might use a similar technique when it comes to showing or hiding units.
 
 ## What could be improved?
+1. Some of my classes (particularly BuildingValidityLogic) seem like they're becoming unwieldy. I might consider refactoring them into more comprehensible pieces so that the codebase is easier to work with and understand.
+1. Some of my Template classes have gained a lot of members. If this becomes I problem, I might consider replacing a lot of those properties with a GetProperty() method or a series of GetType classes (GetInt, GetString, GetResourceSummary). Doing so will decrease the size and increase the flexibility of my Template interfaces at the cost of compile-time error-checking. It's at least something to consider.
