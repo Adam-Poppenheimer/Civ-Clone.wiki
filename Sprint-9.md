@@ -51,7 +51,10 @@ I managed to address every issue except gradual construction of improvements, pr
 1. I've removed most of the invocations to DestroyImmediate from my codebase. In addition to removing a severe bug with Animator that was causing the program to crash, my runtime now clears itself considerably faster.
 1. I've successfully established a lot more of the content I'll need for my final product.
 1. Resource visibility was easier than I thought it was. Controlling feature appearance through FeatureManager made this task a lot easier than it would be otherwise. In fact, I might use a similar technique when it comes to showing or hiding units.
+1. Having to deal with and rebuild my old unit tests has shown me how much I've improved in building test fixtures, and how important it is to have an intelligent plan for implementing them. 
 
 ## What could be improved?
 1. Some of my classes (particularly BuildingValidityLogic) seem like they're becoming unwieldy. I might consider refactoring them into more comprehensible pieces so that the codebase is easier to work with and understand.
 1. Some of my Template classes have gained a lot of members. If this becomes I problem, I might consider replacing a lot of those properties with a GetProperty() method or a series of GetType classes (GetInt, GetString, GetResourceSummary). Doing so will decrease the size and increase the flexibility of my Template interfaces at the cost of compile-time error-checking. It's at least something to consider.
+1. I continue to find it very difficult to make myself extensively build and debug what I've made. I'm usually so ready to be done with my work by the end of the sprint that I don't have the patience to do even ad-hoc QA. I'll need to find some intelligent way of holding myself to that requirement, or else find a way to test the code that's easier for me to stick to.
+1. The UI I built for my diplomacy sub-system is functional but neither intuitive nor attractive. I'll definitely need to improve it substantially in the near future.
