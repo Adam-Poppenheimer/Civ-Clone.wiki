@@ -32,11 +32,16 @@
      there are other solutions I can find online.
 
 # Review
+I managed to add promotions, the gradual construction of improvements, the gradual movement of units, and the majority of resource trading, though organizational mistakes have made it unclear how complete resource trading is or whether it was ready for deployment. I've also resolved a number of irritating bugs, though it's becoming clear that my codebase has lots more issues that need to be resolved. 
 
 # Retrospective
 
 ## What went well?
-1.
+1. I've finally resolved the gradual construction of improvements, and in a way that seems fairly robust.
+1. Gradual movement of units turned out to be easier than I'd feared, even though my requirements were substantially different than what the guide offered. I got a reasonable first approximation up without much difficulty.
+1. I came up with a fairly effective solution for the civilization connection problem that makes good use of existing code. It's not clear how performant it is at the moment, but for now it's a fairly clean solution to the problem.
+1. 
 
 ## What could be improved?
-1. 
+1. My estimations for task difficulty were waaay off this sprint. Resource trading and the promotion system both required much, much more time than I expected because I failed to account for sub-components and was trying very hard to be fancy. In the future, I should try to break down my issues into smaller components to get a sense of their scale. If I find a bunch of component issues, I should consider splitting those off into separate tasks or substantially increase the score I give to the issue.
+1. My simulation is complex enough 
