@@ -31,9 +31,18 @@
      make sure that my private data is serializable. That'll allow me to consolidate serialization concerns in a single 
      place, which should help things.
 1. Given the amount of UI or UI-adjacent code and its lack of test coverage, it could be difficult to ensure correct solutions of a lot of the errors I'm facing. It might also be difficult to ensure that the errors never come up again, given the lack of regression tests.
-   * 
+   * If I encounter a bunch of UI or UI-adjacent code that seems like it might have problems, I can always refactor it and 
+     add tests to some or all of what remains to ensure correctness. I don't need to be dogmatic about avoiding UI tests. 
+     I could also reconsider my earlier stance forbidding UI tests, though I'm hesitant to do so given the problems I was 
+     encountering. Even if I reverse that decision, however, I don't think it's worth proactively adding test fixtures to 
+     every UI element. I can add them as they become necessary or useful, but retroactive tests won't be nearly as useful 
+     as proactive ones.
 1. While playmode tests and Zenject's IntegrationTestFixture should help things considerably, my architecture's reliance on mediators and logic separation could make setting up tests time-consuming, thus decreasing their usefulness.
-   * 
+   * I can start by focusing on the most important sections of the codebase, or the ones most likely to break. That should 
+     help the cost-benefit analysis even if I can't figure out a fast way to set up tests. Choosing good pieces of the 
+     integration to test'll be useful. And I should avoid creating integration tests that overlap with existing unit 
+     tests, if such structures arise. At the moment, I've no idea how my architecture will fare in the face of integration 
+     testing. Only way to know is to try.
 
 # Review
 
