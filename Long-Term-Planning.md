@@ -1,13 +1,6 @@
 # Likely Next Steps
-1. The gradual construction of improvements.
-1. Resource trading, facilitated by roads.
-1. A visual indicator of the current happiness/unhappiness of the active civilization.
-1. Gradual movement of units.
-1. Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
-1. Experience.
-1. promotions.
-1. The ability to fortify.
-1. The ability to pillage.
+   * A map editor that can set the game into almost any state the simulation could.
+   * Console tools to help test and debug the simulation.
 
 # What I Expect in a Finished Product
 1. The Map
@@ -28,7 +21,6 @@
    * Icons for various specialty resources.
    * Modified appearance when a resource is being extracted by an improvement.
 1. Improvements
-   * The gradual construction of improvements.
    * Models for improvements that look like what they are.
    * Some sensible way of displaying farms.
    * Icons for various improvement types.
@@ -37,17 +29,14 @@
 1. Units
    * Appropriate models for the various units.
    * Icons for each unit type.
-   * Gradual movement of units.
    * Walking, attacking, working, and dying animations.
    * Walking attacking, working, and dying audio.
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
    * Experience.
-   * promotions.
    * The ability to fortify.
    * The ability to pillage.
 1. Civilizations
    * The destruction of civilizations that have no cities or settlers left.
-   * A visual indicator of the current happiness/unhappiness of the active civilization.
 1. Technologies
    * 
 1. Wonders
@@ -65,6 +54,8 @@
    * Background music.
    * Sounds for interacting with the UI.
    * Turn-changing sounds.
+   * A map editor that can set the game into almost any state the simulation could.
+   * Console tools to help test and debug the simulation.
 
 
 
