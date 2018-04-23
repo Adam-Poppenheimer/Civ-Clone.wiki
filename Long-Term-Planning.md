@@ -1,6 +1,7 @@
 # Likely Next Steps
    * A map editor that can set the game into almost any state the simulation could.
    * Console tools to help test and debug the simulation.
+   * Resource trading, facilitated by roads.
 
 # What I Expect in a Finished Product
 1. The Map
