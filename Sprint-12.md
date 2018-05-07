@@ -29,7 +29,7 @@
      same values. I can then check for the existence of rivers in three of the six hex directions for the purposes of 
      building the mesh. For drawing rivers in the map editor, I can search for the nearest edge and either add or remove 
      rivers from that edge. That should be a reasonable first pass.
-1. Many of the social policies up to the medieval era require pieces of the game I've not and might never implement, which decrease the value of their implementation.
+1. Many of the social policies up to the medieval era require pieces of the game I've not and might never implement, which decreases the value of implementing social policies.
    * I can set social policies as a lower-priority task, since they're not critical to the core experience of Civ 5. And 
      even if I can't implement all of the policies in Civ 5, I can at least set up the UI, the system for adopting and 
      unadopting trees and individual policies, and whatnot. I can also set up how policy trees are defined, how policy 
