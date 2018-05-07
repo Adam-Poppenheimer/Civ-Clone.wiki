@@ -13,8 +13,8 @@
      proven works or on code that's actively broken, and then create integration tests to handle specific cases that I 
      encounter.
 1. I've struggled in the past with adequately testing the full scope of my project, since I usually don't have a complete grasp on everything that could go wrong. Proceeding without a clear plan for figuring out requirements and finding errors could end with me wasting hours doing inefficient ad-hoc testing.
-   * Playtesting would be a smart way of addressing this, though that remains a psychologically difficult thing to 
-     request. I suppose I could figure out some use-cases and try to build acceptance tests (or some similar formal 
+   * Playtesting would be a smart way of addressing this, though that remains a difficult thing to gain access to. I 
+     suppose I could figure out some use-cases and try to build acceptance tests (or some similar formal 
      process). That might help me reason about what I need the game to do. And as I find errors I can add new acceptance 
      tests to cover it. Formalizing the tests (even if only in writing) will help me keep track of what I need to be 
      doing.
@@ -45,12 +45,19 @@
      testing. Only way to know is to try.
 
 # Review
-
+I've resolved a very large number of bugs and improved the map editor considerably, though there's still much to be done in both arenas. I've also added a bunch of regression testing to the MapManagement namespace that's given me greater confidence in the correctness of my code and also revealed a few bugs with my implementation. Unfortunately, the changes I've made seem to have broken map saving and loading, which makes it hard to see what other problems may have arisen.
 
 # Retrospective
 
 ## What went well?
-1. 
+1. I resolved every issue in the sprint, including all of the desirable tasks.
+1. The codebase is now in a much more stable and robust condition. A lot of problems that I've been having for weeks have been resolved, and I'm much more confident in my code's correctness.
+1. My map editor is now a lot easier to work with, especially when it comes to improvements.
 
 ## What could be improved?
-1. 
+1. Though the majority of my risks and mitigations involved integration testing, I did very little of it. This is likely to make my solutions ephemeral and has most likely left the codebase with all sorts of invisible problems. I need to start driving bugfixing with the tests necessary to prove that the bug has been resolved, so that I know whether my solution has been undone.
+1. Given the difficulty of testing coroutines, I should consider finding another way of performing asynchronous operations like unit movement or runtime clearing. Otherwise it'll be difficult to confirm that these processes work.
+1. There are several UI classes whose scope, organization, and number of dependencies makes it very difficult to figure out what's going on. DefaultUnitState in particular feels like a pile of spaghetti for reasons I don't entirely understand. This poor organization is starting to cost me. I should spend some time studying DefaultUnitState so I can figure out what about it feels so wrong, what aspects of its design are causing me problems, and then use that information to create smarter UI in the future.
+1. I think the Responder-suffixed classes I've periodically used might be bad design. At the very least they don't have meaningful names that describe what they do. It's also possible that they're stealing responsibilities from the classes that should be managing them. I should review the Responder classes, making sure that either their existence is justified or that their responsibilities are given to the correct class. UnitResponder and CityPossessionResponder are particularly suspect cases.
+1. The Cities namespace is unwieldy. Its sub-namespaces have turned out to be of no utility. I should flatten that hierarchy so that all the classes in Cities.Growth, Cities.Production, and whatnot are directly under Cities. I might apply a similar logic to Units.
+1. My factories are only partially under unit tests, which makes them susceptible to bugs and problems. I should update my factory test fixtures so that they adequately test the behavior they're trying to implement.
