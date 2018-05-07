@@ -5,6 +5,7 @@
    * Unit maintenance.
    * The notion of fresh water.
    * The notion of shallow and deep water.
+   * Rivers that run along the edges of cells.
    * Elevation and water that more closely resembles the base game.
    * The ability to spend culture on social policies.
 
