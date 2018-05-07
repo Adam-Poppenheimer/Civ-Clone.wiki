@@ -6,6 +6,7 @@
    * The notion of fresh water.
    * The notion of shallow and deep water.
    * Elevation and water that more closely resembles the base game.
+   * The ability to spend culture on social policies.
 
 # What I Expect in a Finished Product
 1. The Map
