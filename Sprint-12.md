@@ -24,12 +24,23 @@
      making them easier to find and resolve. As long as I build things out in stages and carefully consider all the edge 
      cases (using the original guide as a starting point) I should be able to avoid most latent visual glitches.
 1. Making rivers run along the edges of cells might make it difficult to define where rivers appear, since they cannot be as trivially associated with a particular cell as before.
-   * 
+   * I can repurpose RiverCanon so that it checks for the presence of rivers based on a cell and a direction. It'll be up 
+     to RiverCanon to make sure HasRiver(cell, direction) and HasRiver(neighborInDirection, oppositeDirection) have the 
+     same values. I can then check for the existence of rivers in three of the six hex directions for the purposes of 
+     building the mesh. For drawing rivers in the map editor, I can search for the nearest edge and either add or remove 
+     rivers from that edge. That should be a reasonable first pass.
 1. Many of the social policies up to the medieval era require pieces of the game I've not and might never implement, which decrease the value of their implementation.
-   * 
+   * I can set social policies as a lower-priority task, since they're not critical to the core experience of Civ 5. And 
+     even if I can't implement all of the policies in Civ 5, I can at least set up the UI, the system for adopting and 
+     unadopting trees and individual policies, and whatnot. I can also set up how policy trees are defined, how policy 
+     costs are calculated, and how the trees are displayed. Specific policy implementations can be deferred until later.
 1. While I've become more aware of the places in my codebase likely to cause problems, going into the innumerable classes with incomplete test coverage and adding automated tests would take an enormous amount of time. But the ad-hoc testing I've been using to find bugs thus far will become less and less effective at finding problems as the obvious and close-to-startup problems disappear. Thus I don't have a good way of ensuring code quality for classes not already under tests.
-   * 
-1. 
+   * The most complex and least well-designed classes are the ones most likely to cause problems. Classes with lots of 
+     dependencies might have issues at higher rates, as well. One possible way of finding problems is to interrogate the 
+     largest and messiest classes, separating them into pieces or maybe even adding test fixtures for them. That might be 
+     a good way of prioritizing which classes get tests, which could help make that activity more productive. Thinking 
+     about acceptance tests and user-driven tests might be helpful in this regard, as well. Building sample executions of 
+     the program will at least give me instructions I can follow to test important use cases.
 
 # Review
 
