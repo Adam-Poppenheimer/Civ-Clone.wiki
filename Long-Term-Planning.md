@@ -1,23 +1,18 @@
-# Likely Next Steps
-   * Experience and promotion trees.
+# Likely next steps
+   * Rivers that run along the edges of cells.
    * The ability to fortify.
    * The ability to pillage.
    * Unit maintenance.
-   * The notion of fresh water.
-   * The notion of shallow and deep water.
-   * Rivers that run along the edges of cells.
-   * Elevation and water that more closely resembles the base game.
-   * The ability to spend culture on social policies.
+   * Better terrain textures.
+   * Better trees with more sensible distribution.
+   * The ability to raze cities when capturing them.
 
 # What I Expect in a Finished Product
 1. The Map
    * Better trees with more sensible distribution.
    * Better terrain textures.
    * A smooth terrain with natural-looking hills and mountains.
-   * The notion of shallow and deep water.
    * Rivers that run along the edges of cells.
-   * The notion of fresh water.
-   * Elevation and water that more closely resembles the base game.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
@@ -43,7 +38,6 @@
    * Walking, attacking, working, and dying animations.
    * Walking attacking, working, and dying audio.
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
-   * Experience and promotion trees.
    * The ability to fortify.
    * The ability to pillage.
    * Unit maintenance.
