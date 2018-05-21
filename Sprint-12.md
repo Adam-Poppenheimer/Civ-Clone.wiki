@@ -43,11 +43,19 @@
      the program will at least give me instructions I can follow to test important use cases.
 
 # Review
+I made substantial improvements and additions to units during this sprint. I've got a more-or-less functional implementation of unit experience and promotions and have added most of the promotions I expect to be in the game. I've also formalized and expanded unit healing and resolved a few bugs.
+
+Beyond units, I've begun conforming the map of the game to more closely resemble Civ 5. I removed manual control over elevation and added shallow water, deep water, and fresh water as terrain types. Elevation changes are now driven entirely by terrain and shape, which means the map is more or less based on a flat plane. I began but did not finish modifying rivers so that they appear along the edges of cells rather than through their centers. River modifications will have to be deferred to another sprint.
 
 # Retrospective
 
 ## What went well?
-1. 
+1. I've put units and promotions in a much better state. The mechanical aspects of units are nearly complete and are reasonably well-covered by tests.
+1. I worked my way to a pretty reasonable solution for promotions that's well-organized, sufficiently expressive, and straightforward to test and extend.
+1. I've made slow but still noteworthy progress on redesigning rivers. At the very least I'm able to wrap my head around the geometry at play.
+1. After struggling considerably with river-carving, I managed to pull myself out of a disorganized state, analyze the problem in a more rigorous way, and get myself making progress again.
 
 ## What could be improved?
-1. 
+1. I think I've improperly prioritized development of units. It's not clear that I should've implemented, say, Indirect Fire or Charge given all of the other more important things that the current implementation lacks. I need to get a better sense of task priority so that I'm always focusing on what needs to get done.
+1. I spent a lot of time trying to solve the river-carving problem in a fairly ad-hoc manner, which ended up producing poor results. I need to remember to analyze and reduce complex problems before me into their constituent pieces and make sure I know what problems need to be solved before I start solving them.
+1. Given how much I'm struggling with HexGridChunk and map mesh triangulation, I should make sure that I thoroughly comment all of the river-generating code I'm making right now. Otherwise I'll have no idea what's going on if I ever need to work with this code again.
