@@ -12,7 +12,7 @@
      code separation, and the usage of interfaces rather than implementations, then there shouldn't be a lot of potential 
      to break geometry. At the very least I can start with those changes and see how they flesh out, moving onto more 
      complex changes only once I've resolved the easier ones. That way, even if I completely destroy my code I can always 
-     revert and walk away with something useful. Breaking it up into stages will be important here.
+     revert and walk away with something useful. Breaking my work into stages will be important here.
 1. In the past, I've wasted enormous amounts of time re-architecting code for no reason. If I'm not careful, I might fall into that rabbit hole again and waste hours doing nothing of any consequence.
    * I can mitigate this problem with task prioritization. I can start by working on the known big culprits: HexGridChunk 
      and RiverTriangulator. Re-architecting, commenting, and streamlining these classes can be a task of Critical 
