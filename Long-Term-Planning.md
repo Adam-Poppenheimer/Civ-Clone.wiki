@@ -4,6 +4,7 @@
    * Sensible limitations on river flow and placement.
    * The notion of fresh water, provided by lakes and rivers.
    * Regression tests and sensible architecture for the HexMap namespace.
+   * Better trees with more sensible distribution.
 
 # What I Expect in a Finished Product
 1. The Map
