@@ -22,12 +22,12 @@
      and no bugs appear.
 1. While I do see value in some sort of unit testing or regression testing for HexGridChunk and RiverTriangulator, it's not clear to me what tests have value and what tests don't. That might make it hard to create productive test fixtures.
    * I can think back to the struggles I was just experiencing. One of the more vexing challenges I had was figuring out 
-     where my conditional code was pushing particular cases. There were several times where I had made false assumptions 
-     about where the code was going, or where I was simply staring at and modifying the wrong block of code. Knowing 
-     exactly how these classes call into HexGridMeshBuilder might be useful, since that's the primary side-effect of both 
-     these classes. I can also create smaller helper classes (perhaps that take into account one or two cases) and make 
-     RiverTriangulator's primary responsibility properly calling methods in these helper classes. I can then decide on a 
-     case-by-case basis whether building tests for those helper classes is worth it.
+     where my conditional code was working. Whether a particular case was necessary, possible, impossible, or executed by 
+     a particular set of cells was often unclear, and I spent a lot of time not understanding how my cases were and were 
+     not being used. Knowing exactly how these classes call into HexGridMeshBuilder might also be useful, since that's the 
+     primary side-effect of both these classes. I can also create smaller helper classes (perhaps that take into account 
+     one or two cases) and make RiverTriangulator's primary responsibility properly calling methods in these helper 
+     classes. I can then decide on a case-by-case basis whether building tests for those helper classes is worth it.
 1. Though I can't be certain with my level of expertise, I think it'll be basically impossible to generate estuary effects with a single triangle. And I know it's impossible to form sensible river flow for my confluences with a single triangle using any methods I know of. Especially for confluences, that makes it unclear how I'll get a reasonable effect.
    * I can handle estuaries by stealing some triangles from the adjacent edges. I should be able to get a trapezoidal- 
      shaped collection of triangles similar to what the original code used for non-edge rivers. Confluences might take an 
