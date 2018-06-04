@@ -29,8 +29,25 @@
      RiverTriangulator's primary responsibility properly calling methods in these helper classes. I can then decide on a 
      case-by-case basis whether building tests for those helper classes is worth it.
 1. Though I can't be certain with my level of expertise, I think it'll be basically impossible to generate estuary effects with a single triangle. And I know it's impossible to form sensible river flow for my confluences with a single triangle using any methods I know of. Especially for confluences, that makes it unclear how I'll get a reasonable effect.
+   * I can handle estuaries by stealing some triangles from the adjacent edges. I should be able to get a trapezoidal- 
+     shaped collection of triangles similar to what the original code used for non-edge rivers. Confluences might take an 
+     entirely new approach, perhaps similar to estuaries. I can try creating a pair of triangles when there are no 
+     waterfalls. That might look acceptable if the math works out. Waterfalls will add more complexity, since I can't 
+     easily match the flow of the waterfall to the flow of the other rivers. I might be able to solve this with particle 
+     effects, maybe creating a cloud of mist around the confluence. Or I could create a generically noisy water pattern 
+     that merges into the rivers. At the very least, I can modify the color of the confluence triangle to more closely 
+     match the color of the river. That'll help make it less noticeable that the rivers don't flow properly.
 1. It's not clear what classes in HexMap should receive test fixtures. Surely RiverTriangulator and HexGridChunk need attention. But does FeatureManager? How about HexCellShaderData? More tests will give me more confidence, but could also waste time.
+   * I can apply test fixtures as I apply refactors, and tie them to the same prioritization. That way I'm always 
+     concerning myself with the most important tests on the most important classes that are in need of attention.
 1. Right now, elevation perturbations can cause river surfaces to appear above the surface of the water. This is fine when rivers are draining into open water, but much less sensible when those rivers are being fed from it. Synchronizing these elevations, plus differing elevations between different river segments, in the general case could lead to a bulky if-then nightmare that's hard to think about and maintain.
+   * There are a few ways I could solve this. Reducing or eliminating the perturbation would make it less noticeable. I 
+     could also set a river elevation that's standard across all cells. Doing so would eliminate waterfalls and cause 
+     problems with hills and mountains, but those could be resolved by reducing the height of such features. I could also 
+     add additional conditions to RiverCanon and forbid any river that would flow substantially uphill. Small uphill 
+     slopes aren't noticeable most of the time, so I only need to worry about waterfalls. I'd need to change the way 
+     rivers flow into and out of open water to accomplish that, however. I could also force rivers to only flow out of 
+     Lakes and increase their water level so that river surfaces will lie at or below the level of their sources.
 
 
 # Review
