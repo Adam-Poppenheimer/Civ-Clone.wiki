@@ -22,17 +22,17 @@
      and no bugs appear.
 1. While I do see value in some sort of unit testing or regression testing for HexGridChunk and RiverTriangulator, it's not clear to me what tests have value and what tests don't. That might make it hard to create productive test fixtures.
    * I can think back to the struggles I was just experiencing. One of the more vexing challenges I had was figuring out 
-     where my conditional code was working. Whether a particular case was necessary, possible, impossible, or executed by 
-     a particular set of cells was often unclear, and I spent a lot of time not understanding how my cases were and were 
-     not being used. Knowing exactly how these classes call into HexGridMeshBuilder might also be useful, since that's the 
-     primary side-effect of both these classes. I can also create smaller helper classes (perhaps that take into account 
+     where my case selection code was working. Whether a particular case was necessary, possible, impossible, or executed 
+     by a particular set of cells was often unclear, to the point where I'd spend an hour staring at the wrong code. 
+     Knowing exactly how these classes call into HexGridMeshBuilder might also be useful, since that's the 
+     primary side-effect of both these classes. I can create smaller helper classes (perhaps that take into account 
      one or two cases) and make RiverTriangulator's primary responsibility properly calling methods in these helper 
      classes. I can then decide on a case-by-case basis whether building tests for those helper classes is worth it.
-1. Though I can't be certain with my level of expertise, I think it'll be basically impossible to generate estuary effects with a single triangle. And I know it's impossible to form sensible river flow for my confluences with a single triangle using any methods I know of. Especially for confluences, that makes it unclear how I'll get a reasonable effect.
+1. Though I can't be certain with my level of expertise, I think it'll be impossible to generate estuary effects with a single triangle. And I know it's impossible to form sensible river flow for my confluences with a single triangle using any methods I know of. Especially for confluences, that makes it unclear how I'll get a reasonable effect.
    * I can handle estuaries by stealing some triangles from the adjacent edges. I should be able to get a trapezoidal- 
      shaped collection of triangles similar to what the original code used for non-edge rivers. Confluences might take an 
-     entirely new approach, perhaps similar to estuaries. I can try creating a pair of triangles when there are no 
-     waterfalls. That might look acceptable if the math works out. Waterfalls will add more complexity, since I can't 
+     entirely new approach, perhaps similar to estuaries. For them, I can try creating two triangles for the non-waterfall 
+     case. That might look acceptable if the math works out. Waterfalls will add more complexity, since I can't 
      easily match the flow of the waterfall to the flow of the other rivers. I might be able to solve this with particle 
      effects, maybe creating a cloud of mist around the confluence. Or I could create a generically noisy water pattern 
      that merges into the rivers. At the very least, I can modify the color of the confluence triangle to more closely 
@@ -43,10 +43,11 @@
 1. Right now, elevation perturbations can cause river surfaces to appear above the surface of the water. This is fine when rivers are draining into open water, but much less sensible when those rivers are being fed from it. Synchronizing these elevations, plus differing elevations between different river segments, in the general case could lead to a bulky if-then nightmare that's hard to think about and maintain.
    * There are a few ways I could solve this. Reducing or eliminating the perturbation would make it less noticeable. I 
      could also set a river elevation that's standard across all cells. Doing so would eliminate waterfalls and cause 
-     problems with hills and mountains, but those could be resolved by reducing the height of such features. I could also 
-     add additional conditions to RiverCanon and forbid any river that would flow substantially uphill. Small uphill 
-     slopes aren't noticeable most of the time, so I only need to worry about waterfalls. I'd need to change the way 
-     rivers flow into and out of open water to accomplish that, however. I could also force rivers to only flow out of 
+     problems with hills and mountains, but those could be resolved by reducing the height of such features. Or I could 
+     have two possible elevations for rivers, which would preserve waterfalls while also making things a lot simpler. I 
+     could add additional conditions to RiverCanon and forbid any river that would flow substantially uphill. Small uphill 
+     slopes aren't noticeable most of the time, so it's possible I could ignore everything but waterfalls in most cases, 
+     especially if I'm willing to fiddle around with my config.I could also force rivers to only flow out of 
      Lakes and increase their water level so that river surfaces will lie at or below the level of their sources.
 
 
