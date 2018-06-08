@@ -63,6 +63,8 @@
    * Background music.
    * Sounds for interacting with the UI.
    * Turn-changing sounds.
+   * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
+     immediately invalidated when small changes are made.
 1. Map Editor and Development
    * A better way of setting the techs a civ has discovered.
    * Better response to the changing shape of the terrain mesh.
