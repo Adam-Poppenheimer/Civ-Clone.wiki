@@ -1,10 +1,5 @@
 # Likely next steps
-   * Sensible estuaries for rivers when they make contact with standing water.
-   * Sensible behavior for river confluences.
-   * Sensible limitations on river flow and placement.
-   * The notion of fresh water, provided by lakes and rivers.
-   * Regression tests and sensible architecture for the HexMap namespace.
-   * Better trees with more sensible distribution.
+   * 
 
 # What I Expect in a Finished Product
 1. The Map
@@ -12,10 +7,6 @@
    * Better terrain textures.
    * A smooth terrain with natural-looking hills and mountains.
    * Sensible estuaries for rivers when they make contact with standing water.
-   * Sensible behavior for river confluences.
-   * Sensible limitations on river flow and placement.
-   * The notion of fresh water, provided by lakes and rivers.
-   * Regression tests and sensible architecture for the HexMap namespace.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
@@ -47,7 +38,7 @@
 1. Civilizations
    * The destruction of civilizations that have no cities or settlers left.
 1. Technologies
-   * A proper implementation of Civil Service that takes fresh water into account.
+   * 
 1. Wonders
    * All wonders up to the Medieval era.
 1. Social policies
