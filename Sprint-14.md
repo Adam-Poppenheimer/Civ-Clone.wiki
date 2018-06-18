@@ -52,11 +52,29 @@
 
 
 # Review
+Most of this sprint was spent focusing on visual improvements and organizing the HexMap namespace.
+
+For organization, I've separated my triangulation code into a number of sensible pieces, added some unit tests to check for at least some possible errors, and have resolved some bugs in the triangulation. I've also made my triangulation code more consistent, so that all classes triangulate the previous corner. It's not clear that I spent my time productively on these tasks.
+
+From a visual improvement standpoint, I completed road triangulation. Roads now handle hills properly, so that roads now appear over every cell type that can take them. The only thing I'm missing from Civ 5 is bridges, which isn't implemented mechanically either. I've added visual representation of jungles, so that players can now see jungles and distinguish them from forests. I've established a bunch of new restrictions on river placement to make invalid river flow less common.
+
+I made a number of changes to how the map is painted, which has had mixed results. It's a lot harder to paint invalid shape/terrain/feature combinations, or to accidentally paint multiple types of features at once. I attempted to improve river drawing as well, though that system is still fiddly and unintuitive.
+
+I modified FeatureManager so that it adds a much greater number of much smaller features, and also handles city, resource, tree, and improvement features much better. This has led to severe performance problems when large numbers of features are present, which I'll have to address in a future sprint.
+
+I've finally come up with a decent solution for river confluences, as well. Rivers now join and split in sensible ways. I forgot to check to see if waterfalls look sensible, which I'll definitely have to deal with in a future sprint.
+
+I ended up performing a lot less unit testing than I'd expected, and generally struggled with testing my triangulation code. It remains unclear what code coverage would be useful here and what would be unproductive. I suspect I'll continue to grapple with that in the coming weeks.
 
 # Retrospective
 
 ## What went well?
-1. 
+1. I came up with a pretty reasonable solution for river confluences, and did so by reasoning mathematically about the problem rather than taking wild guesses and stumbling upon a proper solution. And I managed to fit behavior on a single triangle.
+1. My triangulation code is now so much easier to look at and reason about. The fact that everything is separated into individual classes that have clear responsibilities means it's much easier to find the code that performs a particular activity. And the fact that things are organized and consistent makes it easier to reason about what's going on.
+1. Roads ended up being surprisingly simple. I had expected roads to give me a lot of problems, but it turns out I understand the triangulation code well enough that I could apply the logic of roads to my modified use cases without much trouble.
+1. I've substantially improved the way features are drawn and how that whole system is organized, which makes the map look a lot better. The game's scale now resembles Civ 5's scale a lot more closely.
 
 ## What could be improved?
-1. 
+1. It's not entirely clear to me how useful HexGridMeshBuilder is as a class. Many of its methods have large enough argument lists that they don't reduce the line count of code that uses them. I worry that this class might obscure what a particular method is trying to accomplish. However, I also don't think it's worthwhile to go back and redo that section of the code. I should remain skeptical of that class but resist the urge to change it.
+1. River drawing is still an unintuitive and unpleasant experience. I need to take another crack at that, since I know fiddly river drawing is going to cause me a lot of problems and a lot of frustration in the future.
+1. The feature system is now causing pretty severe performance problems that'll need to be addressed in any final product. The sheer number of features is causing a lot of render calls. I'll need to use some combination of chunk unloading, graphics optimization, camera placement, and any other techniques I can find or come up with to address this now-major issue.
