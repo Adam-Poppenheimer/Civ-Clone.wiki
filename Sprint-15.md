@@ -34,8 +34,19 @@
      with the terrain grid. I don't need to worry about continuous stretches of farmland, or farms along the edges of 
      cells, for the first pass. I can elaborate on it later.
 1. I'm not sure how I'm going to make marshes work. It's not clear if I should use a marsh texture, if I should have marsh-like features, if I should perturb the terrain mesh, or what.
-   * For some reason, I thought marsh
+   * It turns out marshes in Civ 5 aren't nearly as inundated with water as I'd expected. They don't seem to interact much 
+     with nearby coasts and lakes, so my solution probably doesn't need to either. I'll probably need some way of blending 
+     between the given terrain texture and some water texture, which should probably be shiny to make it look more like 
+     water. I can probably a texture blending logic similar to what I'm using to blend terrain types together. I'll need 
+     to blend it across the entirety of marshy cells, and I'll need to use some sort of sampling texture to select between 
+     the water texture and the terrain mesh, but I think the guide I've been using has a tutorial I can repurpose.
 1. Making hills and mountains look more rugged and natural might require either normal maps or a much more complicated triangulation. Given that I tried and failed to add such things before, it's not clear that I'll be able to apply such solutions now.
+   * Normal maps failed before because I wasn't welding my meshes properly. I can try using normal maps again once I've 
+     made the terrain smoother. I'll need to repurpose my pseudo-random sampling to make sure the normals don't just cause 
+     random noise. If that doesn't work, I know there are other, more sophisticated alternatives to bump mapping that I 
+     can try out. I should defer modification of the terrain mesh as a last resort, since doing so will make roads a lot 
+     harder to implement. I can always apply my bump mapping to my roads in the shader, but adding additional triangles 
+     will force me to rework road triangulation.
 
 # Review
 
