@@ -10,10 +10,31 @@
 
 # Risks and Mitigation
 1. The shaders for estuaries in the guide's original implementation were quite complex, and I found myself struggling with estuaries towards the end of last sprint. It's possible that I'll continue to struggle on estuaries and waste a lot of time.
-1. While I suspect welding my mesh will smooth out my terrain mesh, I won't know for sure until I've done if. And if welding doesn't work, I'll more or less be at a loss as to what I should do.
-1. My current implementation of culture is messy and inefficient. That could make modifying culture to adhere to rivers a lot more difficult.
+   * I think I've already managed the triangulation. I can rework the UVs by slowly building up each component of the 
+     estuaries one step at a time. Then, once I've got my WaterShore and River UVs working properly I can figure out how 
+     to combine them. It shouldn't be that hard. I think I was struggling at the end of Sprint 14 because I was tired and 
+     needed rest.
+1. While I suspect welding my mesh will smooth out my terrain mesh, I won't know for sure until I've done it. And if welding doesn't work, I'll more or less be at a loss as to what I should do.
+   * My current implementation doesn't look that bad, so even a complete lack of progress isn't that bad of a result. And 
+     I can't imagine what mesh welding would do except smooth my mesh out. I'm more worried that it'll smooth the mesh out 
+     too much and the whole map will stop looking like much of anything. If the welding doesn't work, at least I'll know 
+     for certain that my terrain shader isn't interpolating normals, which is a very specific problem that I should be 
+     able to find solutions for.
+1. My current implementation of culture is messy and inefficient. That could make modifying culture to adhere to rivers a lot more difficult. Not to mention that culture triangulation could get messy between river and non-river edges.
+   * I know what I need to do. I need to extend my culture triangulation to the midpoint of my cell connections. I'm 
+     already triangulating in both directions, so that won't be too hard. Much more complex will be where to pull the 
+     culture back to. I'll need to define another set of hex corners so that I can draw a culture gradient even when the 
+     whole connection has been taken up. It's also possible that I'm overthinking the rivers case. I could probably get 
+     away with letting my culture cut off rivers near connections. Civ 5 doesn't seem to terminate its culture at rivers, 
+     preferring to give the river entirely to one side or another. So I might be able to avoid fiddling with corner 
+     connections, which are by far the most complicated part of triangulation.
 1. It's not entirely clear how I might adhere farms to the terrain mesh, especially since farms in Civ 5 have somewhat complex visual behavior. Figuring out and implementing a policy could take an inordinate amount of time.
+   * Incremental changes are the name of the game here, I think. I can add a Farmland mesh that sits above the terrain and 
+     probably below roads. I can then draw a few rectangular patches of farmland in the middle of this mesh that align 
+     with the terrain grid. I don't need to worry about continuous stretches of farmland, or farms along the edges of 
+     cells, for the first pass. I can elaborate on it later.
 1. I'm not sure how I'm going to make marshes work. It's not clear if I should use a marsh texture, if I should have marsh-like features, if I should perturb the terrain mesh, or what.
+   * For some reason, I thought marsh
 1. Making hills and mountains look more rugged and natural might require either normal maps or a much more complicated triangulation. Given that I tried and failed to add such things before, it's not clear that I'll be able to apply such solutions now.
 
 # Review
