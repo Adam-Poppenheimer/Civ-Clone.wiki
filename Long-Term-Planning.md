@@ -1,5 +1,12 @@
 # Likely next steps
-   * 
+   * Sensible estuaries for rivers when they make contact with standing water.
+   * A reasonable visual profile for marshes that combines land and water.
+   * Better terrain textures.
+   * A smooth terrain with natural-looking hills and mountains.
+   * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
+   * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
+     immediately invalidated when small changes are made.
+   * Some sensible way of displaying farms.
 
 # What I Expect in a Finished Product
 1. The Map
@@ -7,6 +14,8 @@
    * Better terrain textures.
    * A smooth terrain with natural-looking hills and mountains.
    * Sensible estuaries for rivers when they make contact with standing water.
+   * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
+   * A reasonable visual profile for marshes that combines land and water.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
@@ -15,7 +24,7 @@
    * City name generation.
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
-   * The notion of intra-civ connections, which modify available resources and the effects of civics.
+   * The notion of a city being connected to its owner's capital, which can affect civics.
 1. Resources
    * Models for various specialty resources.
    * Icons for various specialty resources.
@@ -40,6 +49,8 @@
 1. Technologies
    * 
 1. Wonders
+   * The concept of world wonders.
+   * The concept of national wonders.
    * All wonders up to the Medieval era.
 1. Social policies
    * The ability to spend culture on social policies.
