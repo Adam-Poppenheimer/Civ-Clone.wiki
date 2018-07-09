@@ -1,21 +1,12 @@
 # Likely next steps
-   * Sensible estuaries for rivers when they make contact with standing water.
-   * A reasonable visual profile for marshes that combines land and water.
-   * Better terrain textures.
-   * A smooth terrain with natural-looking hills and mountains.
-   * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
-   * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
-     immediately invalidated when small changes are made.
+   * Some passable form of map generation.
    * Some sensible way of displaying farms.
 
 # What I Expect in a Finished Product
 1. The Map
    * Better trees with more sensible distribution.
-   * Better terrain textures.
-   * A smooth terrain with natural-looking hills and mountains.
-   * Sensible estuaries for rivers when they make contact with standing water.
+   * A smooth terrain with natural-looking hills, mountains, and river troughs.
    * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
-   * A reasonable visual profile for marshes that combines land and water.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
