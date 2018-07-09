@@ -49,9 +49,16 @@
      will force me to rework road triangulation.
 
 # Review
+I've made a lot of progress on better incorporating water into the visual profile of the game. Estuaries are working again and looking fine. I have an acceptable solution for marshes that took surprisingly little time to implement. River surfaces and especially river corners are looking a lot better. I've also fixed some visual glitches and finally put my terrain textures in a better place. Plains, tundra, snow, and mountains now finally look like what they should look like.
+
+I've made some progress on smoothing out my terrain mesh. It turns out this task will be an ordeal larger than I'd anticipated. I've figured out how to weld my mesh together, but that's just revealed shortcomings of my texture and visibility system. Welding was sufficient to smooth out the middle of the cells, but index and weighting inconsistencies make it either very difficult or impossible to weld vertices that lie between multiple cells. Right now I'm selectively welding the center of cells and tried to smooth river troughs, as well. If I want to smooth out the rest of the terrain surface, I'll need to come up with a completely different solution for associating cell data with vertices and fragments.
 
 # Retrospective
 
 ## What went well?
+1. I came up with a pretty decent solution for marshes surprisingly quickly. I managed to apply an altered version of my open water shader, a splat map, and an additional HexMesh to add splotches of water to the map. It even plays well with all of the other terrain features.
+1. I managed to get a fairly solid estuary solution that applies sensibly to corners. Even though it had a lot more complexity than the solution the hex map guide proposed, I was able to apply its lessons to my own case efficiently.
+1. Rivers are finally in a good place. They interact well with open water, hills, mountains, and each-other.
+1. I managed to present at least a reasonable solution to the river corner problem. I figured out how to animate my UVs in a curved fashion across a single triangle. I'm not confident that my solution is efficient, and I suspect I've still got some configuring to do to fix it, but I did manage to resolve a problem I once thought was beyond my capabilities.
 
 ## What could be improved?
