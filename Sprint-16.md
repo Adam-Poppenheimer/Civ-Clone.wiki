@@ -45,8 +45,19 @@ While generated maps attempt to follow the instructions provided by their config
 As expected, there are performance problems due to the number of trees. These problems do not currently make the game unplayable for most generated configurations, but they are an issue that needs addressing.
 
 # Retrospective
-1. 
 
 ## What went well?
+1. Despite my lack of experience with procedural map generation, things are going quite well. My custom solution is already producing interesting results in a (relatively) clean and organized way.
+1. Generating maps has given me a much better sense of how all my visual elements interact with each-other. It's helped to show me what is and is not working in ways that my own testing never could've.
+1. I have a clear understanding of the problems facing map generation and have lots of ideas for how to fix them.
+1. I'm more excited about the state of this project than I have been in months. Seeing all the work I've been doing, especially the graphical work, finally coming together into a cohesive thing has me in good spirits.
+1. Even just a week of programming has given me a pretty good start for a custom map generation system. It's fairly generalized, highly data-driven, and parts of it have pretty decent architecture even at this early stage in their development.
+1. Working on procedural map generation has piqued my interest in this field of study. I suspect this will not be the last time I attempt to generate worlds through code.
 
 ## What could be improved?
+1. I still haven't taken a thorough look at how Civ 5 does map generation. I really need to reinstall that game and study its products to inform my own implementation. I'm sure that'll be very enlightening.
+1. It's becoming clear that I need trees along cell edges, not just scattered throughout the middle of cells. That might require reworking feature placement.
+1. My current way of generating continent outlines and topologies is not brilliant. It's not efficient nor extensible, and it doesn't provide me the sort of control I'm looking for. I need to completely rework how continent shapes are determined and how oceans are declared.
+1. I need a better way of determining tundra and polar regions. The current system has the potential to severely degrade certain starting regions, especially when the continents are vertically-aligned.
+1. The continental subdivision I'm using will occasionally produce continents where the boundary region doesn't really separate the two starting regions. I need to change subdivision to make sure that boundary regions more consistently separate starting regions. If I want adjacent starting regions, I can set that as a policy elsewhere.
+1. I'm going to need to spend a lot more time fiddling with configuration values to make acceptably good regions.
