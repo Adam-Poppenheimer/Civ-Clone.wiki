@@ -1,12 +1,24 @@
 # Likely next steps
-   * Some passable form of map generation.
-   * Some sensible way of displaying farms.
+   * 
 
 # What I Expect in a Finished Product
 1. The Map
    * Better trees with more sensible distribution.
    * A smooth terrain with natural-looking hills, mountains, and river troughs.
    * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
+   * Procedural generation of maps.
+   * A data-driven way of defining map templates, in the same way continent and region templates exist now.
+   * A continents map generator, where players are scattered across 2 or 3 continents.
+   * A small continents map generator, where players are scattered in pairs across some number of small continents.
+   * A Pangaea map generator, where all players are on a single large continent.
+   * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
+   * Procedural distribution of rivers and fresh water.
+   * The notion of oases, which are essentially small lake cells that only appear on deserts.
+   * Procedural distribution of strategic, luxury, and bonus resources.
+   * Statistical balancing of starting locations, so that every starting location has approximately equal amounts of 
+     resources and yields available to them.
+   * Procedural placement of the starting units of civilizations in ideal first-city locations.
+   * The notion of ocean regions, which include things like small and large islands and small archipelagos.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
@@ -47,8 +59,6 @@
    * The ability to spend culture on social policies.
    * All social policies up to the Medieval era.
 1. General
-   * A few preset maps one can play on.
-   * Some passable form of map generation.
    * An Options menu with useful options.
    * More obvious and formal exchange of turns.
    * Victory conditions.
