@@ -23,7 +23,7 @@
      food and gold but more production. Or there might be some starting regions with more yield but fewer specialty 
      resources to trade. But I should defer that until starting location sameness becomes a problem, which it might never.
 1. Map generation is currently in a somewhat messy and half-formed state. If I'm not careful, I could end up creating a rat's nest of code that's hard to extend or maintain.
-   * I already have a pattern for region and continent generation that I can apply to map generation as a whole.
+   * I already have a pattern for region and continent generation that I can apply to map generation as a whole. I know I've had problems figuring out what my weight and filter functions should consider. I'll need to spend some time standardizing those. The most important thing will be spending some time early on cleaning things up. I'll need to attend to that continuously every time I add something new
 1. I ran into many problems with river generation during my first attempt, many of which made it difficult to ensure the existence of sane rivers. I don't have a clear plan for resolving the problems I encountered.
 1. While I can imagine how to create a map template for small and large continents, it's not clear how I'll make a template that can handle things like archipelagos.
 1. It's not clear to me how I'll detect good starting locations once I have a map region, which could make it difficult to ensure balanced starts.
