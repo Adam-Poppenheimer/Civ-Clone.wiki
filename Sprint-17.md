@@ -23,11 +23,26 @@
      food and gold but more production. Or there might be some starting regions with more yield but fewer specialty 
      resources to trade. But I should defer that until starting location sameness becomes a problem, which it might never.
 1. Map generation is currently in a somewhat messy and half-formed state. If I'm not careful, I could end up creating a rat's nest of code that's hard to extend or maintain.
-   * I already have a pattern for region and continent generation that I can apply to map generation as a whole. I know I've had problems figuring out what my weight and filter functions should consider. I'll need to spend some time standardizing those. The most important thing will be spending some time early on cleaning things up. I'll need to attend to that continuously every time I add something new
+   * I already have a pattern for region and continent generation that I can apply to map generation as a whole. I know 
+     I've had problems figuring out what my weight and filter functions should consider. I'll need to spend some time 
+     standardizing those. The most important thing will be spending some time early on cleaning things up. I'll need to 
+     attend to that continuously every time I add something new. I should try to add comments and unit tests wherever 
+     useful so I know how to work with these classes in the future.
 1. I ran into many problems with river generation during my first attempt, many of which made it difficult to ensure the existence of sane rivers. I don't have a clear plan for resolving the problems I encountered.
+   * One thing I might try is building the river backwards. If I start with its outflow aligned with the sea and then draw 
+     the river backwards until it reaches some valid starting location, I could probably prevent rivers from running into 
+     a bunch of hills and stopping. I might need to do something fancy to choose particular edges along which to run, or 
+     to split/combine rivers when that's a desirable thing to do. I might be able to repurpose some of my river code to 
+     make that work.
 1. While I can imagine how to create a map template for small and large continents, it's not clear how I'll make a template that can handle things like archipelagos.
-1. It's not clear to me how I'll detect good starting locations once I have a map region, which could make it difficult to ensure balanced starts.
-
+   * Right now, all of my sub-continental regions attempt to create a more or less solid block of land. For archipelagos, 
+     I could have my "continents" instead attempt to generate large amounts of water and scattered islands. I could then 
+     reduce the sizes of the larger, deeper oceans between my island clumps, or maybe eliminate them altogether. That's at 
+     least something I could attempt. I could probably make the islands snakier by having my weight function ignore 
+     distance from the seed and increase weight if the next neighbor is adjacent to land cells. There's stuff I can try, 
+     at least.
+1. It's not clear to me how I'll detect good settler locations once I have a map region, which could make it difficult to ensure balanced starts.
+   * The easiest way around this would be to simply choose a region where the settler starts and then build resources, rivers, and yields around it. That way I don't have to go searching for a good place and I can guarantee that the starting settler will always start somewhere good.
 
 # Review
 
