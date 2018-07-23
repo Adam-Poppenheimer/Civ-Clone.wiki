@@ -36,7 +36,7 @@
 # Review
 I spent the first half of the sprint implementing the map-generating solution presented by the Hex Map Guide that I've been using. This involved creating a semi-realistic topology, water cycle, and temperature simulation. After implementing that, it became clear that it didn't give me enough control and didn't produce results good for the mechanics of the game. I then proceeded to build something completely different.
 
-The rest of the sprint was experimentation. My main priority became control. I wanted to create a system that could be configured to produce very precise results, for instance by insuring a certain percentage of the land of a region consists of grassland. I have a somewhat generalized region and continent generation system that achieves those goals to some degree. Map generation itself is brittle.
+The rest of the sprint was experimentation. My main priority became control. I wanted to create a system that could be configured to produce very precise results, for instance by insuring a certain percentage of a starting location be grassland. I have a somewhat generalized region and continent generation system that achieves those goals to some degree. Map generation itself is brittle and needs work.
 
 Currently, users can generate maps that consist of four small continents, each intended to have two players. These continents consist of a pair of starting regions with a boundary region between them. Continents pseudo-randomly generate ratios of various terrains, shapes, and vegetation based on a number of configurable policies. Map generation does not currently include rivers, resources, or starting unit placement. There is a single template for starting locations and three for boundary locations, which continent generation randomly selects between. Generation doesn't correctly apply fresh or shallow water and has no policies for assigning these terrains.
 
@@ -45,6 +45,7 @@ While generated maps attempt to follow the instructions provided by their config
 As expected, there are performance problems due to the number of trees. These problems do not currently make the game unplayable for most generated configurations, but they are an issue that needs addressing.
 
 # Retrospective
+1. 
 
 ## What went well?
 
