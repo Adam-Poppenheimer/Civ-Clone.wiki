@@ -60,7 +60,14 @@ During that time, I ran into lots of problems with resource saturation. I common
 # Retrospective
 
 ## What went well?
-1. 
+1. I managed to convert my river-carving solution from last sprint into my new map generation system without much difficulty. It turns out it was decoupled enough from that solution that I could move it around without trouble.
+1. Luxury resource distribution is working very well. I've got a good way of ensuring resource diversity across the entire map, of creating good distributions across a particular region, and of controlling node numbers and resource types.
+1. I finally resolved the SpecialtyResource/Resource naming problem. They're now called MapResources and Yield, which should help disambiguate those two distinct concepts.
+1. My map generator is finally starting to produce results that look like Civ 5 maps, which means that all my work is finally starting to come together into something resembling a presentable project.
+1. Map balancing went smoother than I'd feared. While I don't think I've a brilliant set of balancing strategies, the fact that I've gotten my starting regions to balance at all without destroying their appearance (most of the time) feels like an accomplishment.
+1. I think the architecture of my map generation system is set up well for modification. I could completely rework how continental contours are generated and how regions are carved from the map without affecting any of my region generation code. Yield estimation and scoring, while both things that need work, are separated enough from the rest of the codebase that I can make improvements to them without interfering with anything else.
+1. I have a much better idea of what map generation needs to do, of what problems I'm facing, of specific solutions that I need to implement and specific things I need to keep in mind. Off the top of my head I can think of about a dozen small, specific, self-contained improvements I could make to this system.
+1. Addressing a specific need in the codebase, I've made the logic I use to calculate cell yield a lot less coupled and a lot more flexible. Figuring out yields through a collection of stateless classes has made current estimation of yields a lot easier. It's also made it much easier to change the system in the future.
 
 ## What could be improved?
 1. 
