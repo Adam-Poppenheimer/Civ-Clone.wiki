@@ -45,7 +45,17 @@
    * The easiest way around this would be to simply choose a region where the settler starts and then build resources, rivers, and yields around it. That way I don't have to go searching for a good place and I can guarantee that the starting settler will always start somewhere good.
 
 # Review
+I started by building a template-based system for generating maps. Maps are currently divided into continents, each of which is divided into some number of regions. There are templates for maps, continents, and regions, all of which allow for a considerable amount of configuration. It's now possible to substantially alter the way in which the map is generated without modifying the codebase itself. It remains to be seen whether this organizational hierarchy is useful for generating maps.
 
+After reorganizing map generation, I reintroduced procedural generation of rivers. My current implementation often produces fairly decent results, though there are a number of problems. Rivers will occasionally not reach a valid endpoint, and will more rarely flow uphill (probably due to bugs in RiverCanon). The random assignment of river start and endpoints means that rivers will occasionally cluster together, producing results that are sensible but weird-looking. Very rarely a river will loop around to the body of water that supplied it.
+
+Beyond the sanity of the rivers carved, starting regions have a hard time ensuring a consistent number of rivered cells. It seems as if some starting regions have a much higher concentration of cells with access to fresh water, which substantially modifies the balance of regions.
+
+I then moved onto resource placement. I began by adding placement restrictions and weights to my various resource types to make sure that resources were placed on sensible cells. I then tried to get a reasonable distribution of luxury resources, since those are the most important. I eventually arrived at a solution similar to what Civ 5 seems to use. Regions can have up to 4 types of luxury resources in various quantities, which the generator tries to spread across the width and breadth of the region.
+
+After figuring out luxuries, I decided to lump in statistical balancing of regions and the placement of bonus resources together and address them both at once. I spent the rest of the sprint trying out a number of solutions for creating balanced starting regions. This induced a change to the simulation code I used to calculate yields. I spent quite a bit of time figuring out what it meant to balance a region, of how I would detect imbalance, and of solutions for increasing or decreasing the value of a region.
+
+During that time, I ran into lots of problems with resource saturation. I commonly found that my regions either had very few bonus resources or far, far too many. It seems that the configuration options I've created are very sensitive. Even small changes to things like score per cell can radically alter resource distribution. I slowly made my way towards something sensible, though the current implementation is not stellar. 
 
 # Retrospective
 
