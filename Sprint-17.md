@@ -76,4 +76,3 @@ During that time, I ran into lots of problems with resource saturation. I common
 1. I haven't incorporated strategic resources into map generation, mostly because I view neither horses nor iron to be particularly important resources and thus don't prioritize their distribution. Regardless, I need to start distributing strategic resources as if their placement were very important. In general they're a meaningful part of the game, so I need to incorporate them better.
 1. Bonus resources still have a tendency to clutter regions. I need to keep working towards a better resource distribution system, preferably one I have more control over.
 1. Map generation is getting complex enough that I'm starting to forget important implementation details. I need to start commenting this section of the codebase better so I don't need to remember how everything works.
-1. 
