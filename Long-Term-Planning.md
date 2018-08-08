@@ -1,4 +1,10 @@
 # Likely next steps
+   * A continents map generator, where players are scattered across 2 or 3 continents.
+   * The notion of oases, which are essentially small lake cells that only appear on deserts.
+   * The notion of flood plains, which appear along rivers that run through deserts.
+   * Procedural distribution of strategic resources.
+   * Procedural placement of the starting units of civilizations in ideal first-city locations.
+   * The notion of ocean regions, which include things like small and large islands and small archipelagos.
 
 # What I Expect in a Finished Product
 1. The Map
