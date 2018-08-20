@@ -40,6 +40,21 @@
      generation code I can probably avoid this issue. Though it remains to be seen if this'll even be a problem.
 
 # Review
+This sprint has substantially improved upon map generation and added several important map elements to the game. A lot of the old problems of map generation have been resolved, though there are a few pernicious issues remaining.
+
+I managed to integrate strategic resources into map generation without very much difficulty. It turns out I was overthinking what they needed to do.
+
+I spend a decent chunk of time adding flood plains to the game. My difficulty estimate for this task was fairly accurate. I ended up adding an additional hex mesh and layered flood plains on top of cells. There was some non-trivial triangulation cases to consider, but overall I think it's produced quite a decent result. Flood plains look decent and stand out on the map, just as they should. They function acceptably in the simulation and in map generation, though I don't like the way CellModificationLogic handles them right now.
+
+I also added oases to the game, which required me to re-introduce the idea of cell features. That forced a lot of changes to the simulation that I dealt with without much difficulty. It seems that my architecture and my test fixtures are amenable to modifications, as was the intent. Visually representing oases (at least in a simple manner) turned out to be fairly easy. I repurposed my flood plains mesh and added a simple polygonal structure in the center of affected desert cells, reusing water logic but with much mellower waves. Right now oases aren't incorporated into map generation, but they are fully functional.
+
+Perhaps the most substantial change I made was a complete overhaul of how maps and continents are formed. Instead of having four continents, one in each corner, continents and player starting regions now appear somewhat randomly across the space. I'm also using an approximation of Voronoi Diagrams and Lloyd's Algorithm to divide the map into groups of cells from which I sample. This has added a lot more variety to map generation and continent contours and has allowed me to clean up the map generation process. There are no longer boundary regions or per-continent generation a la ContinentGenerator, and I no longer have configurable map regions. This system produces much better results than the old paradigm, and I'm quite pleased with what it's creating.
+
+During my map generation overhaul, I ended up removing what little biome determination there was. I began to establish different starting region templates as a way of adding climatic variety to the map but ended up leaving it in a half-finished state. map generation does not currently produce desert, tundra, or snow, nor do different regions of the map behave particularly differently. I'll definitely need to add some notion of biomes (through both moisture and temperature) soon.
+
+After overhauling continent generation, I spent some time trying to improve rivers. I managed to decrease my river saturation issues, making regions containing lots of rivers rarer. I fixed a few bugs that caused rivers to trail off without draining into a body of water. And I helped reduce the variance of rivered cells between different regions operating under the same template, though I was not able to guarantee a specific range of rivered cells.
+
+The last task I attended to was starting unit placement, for which I provided a decent first-approximation that'll need to be replaced with something more controllable. Probably I need to change the way a civ's home territory is generated so that I can more carefully guarantee good starting locations and don't have to scan the entire region looking for something acceptable.
 
 # Retrospective
 
@@ -47,4 +62,4 @@
 1. 
 
 ## What could be improved?
-1. 
+1. I should probably try to consolidate my Water and Oasis shaders into a single shader with a configurable wave strength. There's no reason to have that much duplicate code.
