@@ -59,7 +59,17 @@ The last task I attended to was starting unit placement, for which I provided a 
 # Retrospective
 
 ## What went well?
-1. 
+1. I've substantially improved the way in which continents are generated. Continents now have much better contours, are much more natural and varied, and are generated in a much cleaner manner than they were before.
+1. I managed to create a pretty good solution for flood plains without much difficulty, one that'll probably stand until the final product.
+1. My separation of region generation from more general map and continent generation proved very useful. I managed to completely change the way continents were generated without changing region generation much at all.
+1. I've added several important tools that'll be necessary to make deserts function, and helped move my clone of Civ 5 forward in the process.
+1. I managed to quickly improve the efficiency of starting unit placement by carefully caching results, to the point where it stopped paralyzing map generation.
+1. I resolved several important bugs that've been interfering with map generation for a while, I'd imagine.
 
 ## What could be improved?
 1. I should probably try to consolidate my Water and Oasis shaders into a single shader with a configurable wave strength. There's no reason to have that much duplicate code.
+1. I'm still having problems with resource saturation. The map generator continues to produce areas of the map with an absurd saturation of resources. I'll need to add more techniques for balancing maps and work harder to improve and apply my existing solutions.
+1. Map generation is now completely without biome selection. I'll need to add some way of choosing between different biomes in order to add variety to my maps.
+1. I'm still not fond of how my map generation code is organized. My attempts to add ocean biomes revealed some problems with how data transfers between classes that I found quite vexing to deal with. I'll probably need to take another pass or two at how all of this is structured (especially MapRegion) before I've got something clean and workable.
+1. I need more control over home region generation for my civilizations. While I can now effectively build continent and home region contours, what occurs within a particular region remains unstable. I should probably subdivide home regions into smaller units (starting city, secondary core, hinterlands, etc) so that I can more carefully balance yields, determine biomes, and place the starting settler.
+1. I had work discipline problems the last two days of this sprint, at least partly because the small number of remaining tasks removed my motivation to keep working. I should try overstuffing the next sprint with issues to make sure that I never feel like I'm getting close to completion and thus never feel the urge to slack off.
