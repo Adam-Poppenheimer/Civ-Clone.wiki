@@ -1,19 +1,21 @@
 # Likely next steps
-   * A continents map generator, where players are scattered across 2 or 3 continents.
-   * The notion of oases, which are essentially small lake cells that only appear on deserts.
-   * The notion of flood plains, which appear along rivers that run through deserts.
-   * Procedural distribution of strategic resources.
-   * Procedural placement of the starting units of civilizations in ideal first-city locations.
+   * Carefully divided civ home regions with clear starting city locations, core territory, and hinterlands.
+   * Resource distribution that balances different civ home regions without oversaturating regions with bonus resources, 
+     lakes, or rivers.
+   * Different biomes that provide considerable mechanical and visual variety for different places on the map.
+   * A Pangaea map generator, where all players are on a single large continent.
+   * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
    * The notion of ocean regions, which include things like small and large islands and small archipelagos.
+   * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
 
 # What I Expect in a Finished Product
 1. The Map
-   * A continents map generator, where players are scattered across 2 or 3 continents.
+   * Carefully divided civ home regions with clear starting city locations, core territory, and hinterlands.
+   * Resource distribution that balances different civ home regions without oversaturating regions with bonus resources, 
+     lakes, or rivers.
+   * Different biomes that provide considerable mechanical and visual variety for different places on the map.
    * A Pangaea map generator, where all players are on a single large continent.
    * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
-   * The notion of oases, which are essentially small lake cells that only appear on deserts.
-   * The notion of flood plains, which appear along rivers that run through deserts.
-   * Procedural distribution of strategic resources.
    * Procedural placement of the starting units of civilizations in ideal first-city locations.
    * The notion of ocean regions, which include things like small and large islands and small archipelagos.
    * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
