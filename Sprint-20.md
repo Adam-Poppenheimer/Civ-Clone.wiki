@@ -11,11 +11,39 @@
 
 # Risks and Mitigation
 1. I've already expended a lot of thought on region balancing. While I've found a decent number of ways to increase a region's score, I've found very few tolerable ways of decreasing it. It's entirely possible that there aren't adequate solutions for balancing regions, which might make it very difficult to balance the map as a whole.
-   * There's a couple of things I can do to resolve this issue. One is to improve the way scoring works. Right now, I'm scoring based on the hypothetical maximum yield of a particular cell assuming all technologies have been researched. I might consider modifying score by considering the yield of a cell at different ages and then taking all of them into account. That'll decrease the value of rivers and fresh water, since fresh water is only useful after Civil Service has been researched. Balancing across an entire homeland @@@@@
+   * There's a couple of things I can do to resolve this issue. One is to improve the way scoring works. Right now, I'm 
+     scoring based on the hypothetical maximum yield of a particular cell assuming all technologies have been researched. 
+     I might consider modifying score by considering the yield of a cell at different ages and then taking all of them 
+     into account. That'll decrease the value of rivers and fresh water, since fresh water is only useful after Civil 
+     Service has been researched. Balancing across an entire homeland might help resolve disparities, as well. If a 
+     homeland contains low-score and high-score regions, they might balance each-other out. I might also consider being 
+     more tolerant of imbalances. Increasing the range of per-cell scores a region/homeland can have might be the way to 
+     go, though that feels like something of a cop-out. 
 1. The way in which I create continents is unpredictable enough that there's no clear solution for interjecting oceans, especially not if I want to ensure deep-water separation between regions of the map.
+   * I still think my original plan for creating ocean separation will at least help ensure the presence of two 
+     continents. I'm sure it'll be a lot more complicated than I'm thinking now. Another thing I can try is to create a 
+     sort of dividing line of open ocean across the entire map. That's a pretty heavy-handed way of guaranteeing continent 
+     separation, but it might work where a more nuanced solution fails.
 1. Map generation has not been tested on multiple map types yet. It's entirely possible that the solution I've come up with will be woefully inadequate for pangaea and archipelago maps.
+   * I'm not particularly worried about pangaea. The current configuration periodically produces pangaea continents and 
+     they look fine. I'll need to add some way of bringing civ starting locations closer to the center of the map to 
+     guarantee that continents connect to each-other, but that shouldn't be too difficult. And I bet I can make 
+     archipelagoes work by creating a PercentOfHomelandThatIsWater field and then also pulling in coastal cells during 
+     homeland creation. Or I could relax the adjacency requirements during homeland creation so that homelands are not 
+     contiguous blocks of land cells. I've got options that are fairly easy to try and don't disrupt the rest of map 
+     generation. Except possibly resource distribution. I might want to change resource weights so they're more aware of 
+     the cells in a particular region. That'll help resource distribution select ocean resources more often on 
+     archipelagoes and left often on pangaeas.
 1. It's not entirely clear to me what a balanced map ought to look like, nor how exactly balance plays into the experience of the game. And I can't exactly use rigorous playtesting to figure any of that out.
+   * I could look more deeply for design insight on Civ 5. A post-mortem or an analysis by some of the developers would be 
+     the best case scenario. More realistically I can take a look at Civ 5's map generation and see how it tries to 
+     balance regions. It might be that I'm overthinking things, or that I'm valuing certain things too highly. Maybe food 
+     and production aren't as valuable as I think they are. Maybe balance isn't as important to Civ 5 as I've been 
+     assuming. Maybe I'm overvaluing fresh water. Looking at generated maps might give me some insight, though I won't be 
+     holding my breath waiting for it.
 1. It's not clear to me how extensive island generation system should be. Right now islands don't look particularly good, but it's not clear to me that they're particularly important or that a 3-cell island will ever look particularly compelling.
+   * Islands are a very low-priority part of map generation. The standard continents map doesn't even produce small 
+     islands every time. There's not a lot of sense in worrying about it much until I've addressed every other issue.
 
 # Review
 
