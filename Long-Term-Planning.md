@@ -2,7 +2,6 @@
    * Resource distribution that balances civ homelands without oversaturating or undersaturating regions with bonus 
      resources.
    * The ability to enforce continent separation in the Continents map template.
-     lakes, or rivers.
    * A Pangaea map generator, where all players are on a single large continent.
    * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
    * The notion of ocean regions, which include things like small and large islands and small archipelagos.
@@ -15,7 +14,6 @@
    * Resource distribution that balances civ homelands without oversaturating or undersaturating regions with bonus 
      resources.
    * The ability to enforce continent separation in the Continents map template.
-     lakes, or rivers.
    * A Pangaea map generator, where all players are on a single large continent.
    * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
    * The notion of ocean regions, which include things like small and large islands and small archipelagos.
