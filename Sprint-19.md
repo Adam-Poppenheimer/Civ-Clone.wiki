@@ -92,7 +92,13 @@ I spent the rest of the sprint resolving bugs and trying to address problems wit
 1. I came up with a pretty reasonable solution for temperature and moisture that produces fairly good results.
 1. I managed to get a pretty solid collection of biomes, distributed in a fairly sensible way across the map.
 1. I've substantially improved the organization of my map generation system.
-1. Switching rivers from a per-region affair to a per-homeland affair proved incredibly easy. That system was decoupled enough from region generation that I barely needed to change anything,
+1. Switching rivers from a per-region affair to a per-homeland affair proved incredibly easy. That system was decoupled enough from region generation that I barely needed to change anything.
+1. I think I've finally got an organizational structure in MapGeneration that'll work in the long-run. The idea of regions and homelands seems solid, and the way in which I'm consuming MapSections and converting them into homelands and ocean regions seems fine.
+1. It turns out RegionGenerator can handle regions with lots of water just fine. It is a more robust system than I'd feared.
+1. I developed a fairly consistent way of creating starting locations with certain luxury resources and between-settler separations. That problem was resolved more easily than I'd expected.
+1. I managed to get a decent first-approximation of islands and archipelagoes without much difficulty.
 
 ## What could be improved?
-1. 
+1. Tundra regions seem a bit large a lot of the time. I might want to decrease the size of the arctic bands around the poles.
+1. I don't have a clear way of enforcing the existence of multiple continents, nor do I have much control over the precise contours or geography of any particular map. I need to add more tools for creating oceans, for determining how homelands relate to each-other, and for changing the way homelands are carved out of the map.
+1. Balancing the map is proving a very difficult task. I probably need to change the way balancing occurs in order to address the problem. Balancing at the level of the homeland, for instance, might help average out low-score and high-score regions that a civ might have access to. I might also need to drive map generation more by region balance than the requirements of biomes and topologies. Either way, there's much work to be done to balance the maps appropriately.
