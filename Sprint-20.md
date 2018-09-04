@@ -11,6 +11,7 @@
 
 # Risks and Mitigation
 1. I've already expended a lot of thought on region balancing. While I've found a decent number of ways to increase a region's score, I've found very few tolerable ways of decreasing it. It's entirely possible that there aren't adequate solutions for balancing regions, which might make it very difficult to balance the map as a whole.
+   * There's a couple of things I can do to resolve this issue. One is to improve the way scoring works. Right now, I'm scoring based on the hypothetical maximum yield of a particular cell assuming all technologies have been researched. I might consider modifying score by considering the yield of a cell at different ages and then taking all of them into account. That'll decrease the value of rivers and fresh water, since fresh water is only useful after Civil Service has been researched. Balancing across an entire homeland @@@@@
 1. The way in which I create continents is unpredictable enough that there's no clear solution for interjecting oceans, especially not if I want to ensure deep-water separation between regions of the map.
 1. Map generation has not been tested on multiple map types yet. It's entirely possible that the solution I've come up with will be woefully inadequate for pangaea and archipelago maps.
 1. It's not entirely clear to me what a balanced map ought to look like, nor how exactly balance plays into the experience of the game. And I can't exactly use rigorous playtesting to figure any of that out.
