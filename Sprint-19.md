@@ -72,11 +72,27 @@
      since I'll have less I need to be worrying about at any particular time.
 
 # Review
+I began the sprint by trying to clean up the MapGeneration namespace. Among other things, I established the notion of a Civ Homeland, which is a collection of regions loosely associated with a particular civilization. This cleanup helped clarify the purpose of a MapRegion and generally made the namespace easier to parse.
+
+After cleaning things up, I started digging into the question of biomes, which seemed the most important issue. At first I addressed particular biomes I thought I might need in isolation (building a desert biome, a jungle biome, a mountainous biome, etc). But this plan had its shortcomings. There wasn't really an issue's worth of work to be done for any particular biome, and the majority of the difficulty of biomes came from their relationships with each-other.
+
+Eventually I started addressing biome creation in a more holistic fashion. I separated my region template into three pieces: the biome (which defines terrain, vegetation, and rivers, and influences balance strategies and resources), the topology (which defines shape and influences balance strategies and resources) and the resources (which defines min food, min production, and average cell score requirements). I then created a number of biomes, a handful of topologies, and a pair of resources templates which could be mixed and matched with each-other.
+
+It took a while to get biomes to work as intended. I ended up breaking luxury distribution and score balancing and had to fix it. During that period I began to weight resources through both my biomes and my topologies, figuring that different regions of the map should have different resource compositions. I also needed to change the way region generation occurred. My original model had assumed fairly large regions, but the more I developed my biome system the more need I had for fairly small regions. I thus removed terrain seeding/crawling from RegionGeneration and replaced it with something simpler.
+
+The new homeland concept got a few responsibilities. They're now responsible for luxury distribution, which gave me a bit of trouble. I also switched river generation from a per-region affair to a per-homeland one, since smaller regions tended to promote smaller rivers in the old paradigm.
+
+Homelands themselves were designed to make starting settler placement easier. I defined a StartingRegion within my homeland, which is the region in which a civ's starting settler will be located. It took a while to get starting regions in a good state, but I did eventually turn them into a fairly consistent and reliable structure. That greatly simplified the process of starting settler placement. All I needed to do was apply my best-location code to a single (and much smaller) region that has stronger guarantees of the sorts of properties I want.
+
+I spent the rest of the sprint resolving bugs and trying to address problems with region balancing. It turns out that the codebase (probably for a while now) has been producing lots of regions with per-cell scores far in excess of their configured maximums. Reducing region score without destroying the features of a particular region is proving quite difficult and will require a lot more work in the future.
 
 # Retrospective 
 
 ## What went well?
-1. 
+1. I came up with a pretty reasonable solution for temperature and moisture that produces fairly good results.
+1. I managed to get a pretty solid collection of biomes, distributed in a fairly sensible way across the map.
+1. I've substantially improved the organization of my map generation system.
+1. Switching rivers from a per-region affair to a per-homeland affair proved incredibly easy. That system was decoupled enough from region generation that I barely needed to change anything,
 
 ## What could be improved?
 1. 
