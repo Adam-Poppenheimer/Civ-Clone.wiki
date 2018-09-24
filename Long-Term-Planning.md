@@ -9,12 +9,14 @@
    * Some sensible way of displaying farms.
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
+   * The notion of explored and unexplored cells, with the ability to suppress exploration for the map editor.
 
 # What I Expect in a Finished Product
 1. The Map
    * The ability to choose the map type you're playing on when starting a new game, plus configuration options for that 
      new game.
    * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
+   * The notion of explored and unexplored cells, with the ability to suppress exploration for the map editor.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
