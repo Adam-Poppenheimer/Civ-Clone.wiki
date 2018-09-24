@@ -30,14 +30,14 @@
      Alternatively I can spend some time searching for better solutions online. There might be helpful advice or useful 
      techniques I can repurpose to my own problem.
 1. It's not entirely clear to me how I'll visually represent cities. Vaguely building-looking blocks might be sufficient from a distance, but it's not clear how I'll assemble those blocks in a visually pleasing way.
-    I have some idea of how Civ 5 did cities. Apparently they arranged buildings in the center on a grid, and then 
-    arranged buildings on the outskirts radially. I could probably do something like that. I might have to deviate from my 
-    feature placement system a bit, or else repurpose it considerably, but that's not much of a loss. Feature placement 
-    isn't a very sophisticated part of the codebase and could probably use some improvements anyways.
+   * I have some idea of how Civ 5 did cities. Apparently they arranged buildings in the center on a grid, and then 
+     arranged buildings on the outskirts radially. I could probably do something like that. I might have to deviate from 
+     my feature placement system a bit, or else repurpose it considerably, but that's not much of a loss. Feature 
+     placement isn't a very sophisticated part of the codebase and could probably use some improvements anyways.
 1. I've never handled terrain discovery in a game before. That might make it difficult to reason about possible solutions.
-   The Hex Map Guide has a section on terrain exploration. I don't know how well I'll be able to apply its lessons to my 
-   codebase (especially given how much mine has changed) but it should help. At the least it'll give me some shaders I can 
-   make use of.
+   * The Hex Map Guide has a section on terrain exploration. I don't know how well I'll be able to apply its lessons to my 
+     codebase (especially given how much mine has changed) but it should help. At the least it'll give me some shaders I 
+     can make use of.
 
 # Review
 
