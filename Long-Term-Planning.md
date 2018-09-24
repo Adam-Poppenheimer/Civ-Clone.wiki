@@ -1,22 +1,19 @@
 # Likely next steps
-   * Resource distribution that balances civ homelands without oversaturating or undersaturating regions with bonus 
-     resources.
-   * The ability to enforce continent separation in the Continents map template.
-   * A Pangaea map generator, where all players are on a single large continent.
-   * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
-   * The notion of ocean regions, which include things like small and large islands and small archipelagos.
-   * Some sensible way of displaying farms.
+   * The ability to choose the map type you're playing on when starting a new game, plus configuration options for that 
+     new game.
+   * City name generation.
    * The ability to fortify.
    * The ability to pillage.
+   * Unit maintenance.
+   * Fog of war that can be suppressed in the map editor.
+   * Some sensible way of displaying farms.
+   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
+     area.
 
 # What I Expect in a Finished Product
 1. The Map
-   * Resource distribution that balances civ homelands without oversaturating or undersaturating regions with bonus 
-     resources.
-   * The ability to enforce continent separation in the Continents map template.
-   * A Pangaea map generator, where all players are on a single large continent.
-   * An archipelago map generator, where players are scattered in a tangled mass of small and large islands.
-   * The notion of ocean regions, which include things like small and large islands and small archipelagos.
+   * The ability to choose the map type you're playing on when starting a new game, plus configuration options for that 
+     new game.
    * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
