@@ -46,7 +46,11 @@
      islands every time. There's not a lot of sense in worrying about it much until I've addressed every other issue.
 
 # Review
+I began the sprint with a bunch of work on yield balancing. It turns out that my cell scoring and yield estimation code was filled with bugs that took some time to work out. I ended up properly accounting for vegetation clearing, reorganizing how cell yields are calculated, and adding the notion of technological ages to make the yield estimation more accurate. I also ended up putting YieldEstimator under unit tests, something I should've done a long time ago, I think.
 
+After yield estimation, I spent some time working through balance strategies. I changed balancing from a per-region to a per-homeland affair, added strategic resources as valid rebalancing tools, and fixed some issues with resource selection during balancing that made things a lot better.
+
+Next I tried to improve continent generation. I developed a simple but effective solution for ensuring continent separation in continental maps. I also added both a pangaea and an archipelago template. The Pangaea I managed by fiddling with the land percentages and adding center-seeking behavior when carving out homelands. Archipelagoes took more effort, but I managed to get a decent first approximation by allowing homeland growth to grab map sections not adjacent to the existing homeland. The current archipelago behavior generates some percentage of its land in a contiguous blob (forming large islands for each civ) and then scatters the rest more haphazardly to create smaller islands.
 
 # Retrospective
 
