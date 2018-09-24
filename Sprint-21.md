@@ -16,7 +16,7 @@
 1. Map generation is a fairly delicate affair relying on a bunch of configuration variable carefully balanced against each-other. If I give players the ability to manipulate those configuration variables in order to customize their experience, it's very likely to generate poor results.
 1. The nature of hills makes farmland tricky to implement. It's entirely possible that my existing triangulation strategies won't be of use getting farmland to appear on hills.
 1. It's not entirely clear to me how I'll visually represent cities. Vaguely building-looking blocks might be sufficient from a distance, but it's not clear how I'll assemble those blocks in a visually pleasing way.
-1. 
+1. I've never handled terrain discovery in a game before. That might make it difficult to reason about possible solutions.
 
 # Review
 
