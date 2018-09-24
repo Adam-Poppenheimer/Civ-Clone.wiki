@@ -59,5 +59,11 @@ I also started work on a farmland solution, since that's going to be an importan
 # Retrospective
 
 ## What went well?
+1. I came up with pretty reasonable solutions for archipelagoes and pangaeas that didn't force some substantial and elaborate modification to my map generation logic.
+1. I vastly improved yield estimation and resource balancing, to the point where different homelands might actually be balanced against each-other.
+1. I didn't try to create overly-elaborate solutions for archipelagoes and pangaeas. Instead I opted for pragmatic solutions based only on the immediate requirements of the problem, which made creating those map types a lot easier.
 
 ## What could be improved?
+1. I'm starting to run into the limitations of my current triangulation strategy. While there's no way I'm going to rebuild my terrain generation, I definitely should not use my current strategy in future projects.
+1. While I can't add useful unit tests for large chunks of my map generation logic, there are definitely some classes that ought to have them. I should endeavor to build out test fixtures for these classes.
+1. I need to come up with a completely new strategy for creating farmland. My current solution will never apply properly to hills. Ideally I would add some sort of terrain texture and use the Terrain shader I already have, though I have a hard time imagining how that'd work for terraced surfaces, or how I'd get it to create sharp boundaries.
