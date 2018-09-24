@@ -52,6 +52,10 @@ After yield estimation, I spent some time working through balance strategies. I 
 
 Next I tried to improve continent generation. I developed a simple but effective solution for ensuring continent separation in continental maps. I also added both a pangaea and an archipelago template. The Pangaea I managed by fiddling with the land percentages and adding center-seeking behavior when carving out homelands. Archipelagoes took more effort, but I managed to get a decent first approximation by allowing homeland growth to grab map sections not adjacent to the existing homeland. The current archipelago behavior generates some percentage of its land in a contiguous blob (forming large islands for each civ) and then scatters the rest more haphazardly to create smaller islands.
 
+I resolved some smaller problems with luxury distribution that were preventing many types of resources from appearing.
+
+I also started work on a farmland solution, since that's going to be an important component of the game's design. I ended up with a reasonable first approximation of farmland for flat terrain but couldn't figure out anything decent for hills. Exploring the farmlands issue has made me realize one of the limitations to my current map triangulation strategy and makes me rather want to change it.
+
 # Retrospective
 
 ## What went well?
