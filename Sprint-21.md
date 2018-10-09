@@ -16,7 +16,7 @@
    * My vision and fog-of-war system is based on the Hex Map Guide. I could probably return to that to see what I got 
      wrong. I have some suspicions that my vision system is poorly organized, so I might spend some time correcting its 
      problems before I try to do anything new with it. 
-1. Map generation is a fairly delicate affair relying on a bunch of configuration variable carefully balanced against each-other. If I give players the ability to manipulate those configuration variables in order to customize their experience, it's very likely to generate poor results.
+1. Map generation is a fairly delicate affair relying on a bunch of configuration variables carefully balanced against each-other. If I give players the ability to manipulate those configuration variables in order to customize their experience, it's very likely to generate poor results.
    * Probably what I'd need to do is create a set of pre-defined higher-level player options and then back those options 
      up with more specific configuration data. So I might have a "Resources" category with "Low," "Medium," and "High" as 
      options. Each of these would then represent a YieldAndResourcesTemplate configured at design time. The key is not to 
@@ -57,5 +57,13 @@ Lastly, I added in the generation of city names. I did this by creating a Civili
 # Retrospective
 
 ## What went well?
+1. The performance of map generation, while not perfect, is now in a much better place. It's practical to generate even the largest possible maps.
+1. While trying to improve performance, I several times caught myself going down unwise roads and aborted before I got too deep. A less-experienced me might've wasted hours pursuing fruitless paths.
+1. Unit placement and movement costs are now finally in a reasonable state. The responsibility is now encapsulated in a single class that isn't tied to the promotion system.
+1. I've substantially improved the organization and architecture of lots of pieces of my codebase. There are several important classes that are a lot cleaner and easier to reason about.
 
 ## What could be improved?
+1. Farmland remains a very difficult problem without a lot of clear solutions. I might need to devote an entire sprint of studying and experimentation to resolve the farmland conundrum. I'll also need to fight the temptation to completely rebuild map triangulation until it proves absolutely necessary.
+1. I don't think my work was particularly focused this sprint. I ended up missing a bunch of the goals and spent a lot of time working on architectural or organizational tasks instead. I need to more carefully focus my efforts next sprint so that I don't go off on tangents of dubious value.
+1. It's not clear to me that the issues I addressed in this sprint were the highest priority tasks the game needed resolved. City name generation, the removal of HexMetrics, and things like fortifying and pillaging don't feel as important as, say, exploration or the idea of social policies or wonders. I might need to think more carefully about which of my long-term goals are actually important and which are merely nice to have, so that I can always be working on the most important things that need to get done right now.
+1. While I was able to improve map generation performance substantially, I feel like my performance toolset is limited. That was particularly evident while trying to improve yield estimation. I might consider studying performance and algorithm efficiency in more detail so that I have more solutions I can deploy.
