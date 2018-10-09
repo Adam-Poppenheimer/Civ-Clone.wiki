@@ -40,6 +40,19 @@
      can make use of.
 
 # Review
+I began by incorporating map generation into the New Game panel, a task that took a bit longer than I'd expected. It's now possible to start a new game on a randomly generated map without having to go through the map editor. I also added some first approximations to various game options (like size, sea level, and player count).
+
+Next I spent perhaps too long removing HexMetrics, a static class with a bunch of static variables that really should've been incorporated into various inspector-friendly config files. Doing so required a fairly large number of fairly small changes.
+
+At some point I made another attempt at creating a better farmland solution. It didn't lead to anything useful and I ran out of ideas. Thus even though farmland visualization is a high-priority issue I ended up setting it aside to pursue other tasks I knew I could do.
+
+After that, I went to pursue some unit placement bugs I was having and stumbled into a very bad part of the codebase. The logic that handles unit placement, terrain costs, and movement was a tangled nest unpleasantly coupled to the Promotion system that was causing all sorts of problems. I opted to try and repair it and ended up spending about 3 full days consolidating UnitPositionCanon and UnitTerrainCostLogic and improving my promotion system so fewer classes had to couple themselves to it. Promotions now inform a series of Summary classes on units that things like movement and combat use to determine what's going on. In essence, both point at IUnit or its components rather than each-other. It's not clear how well-spent that time was.
+
+Next I spent some time working through visibility, another system with a lot of problems. I added a Visibility namespace with a VisibilityCanon class that determines which cells and resources are currently visible based on a number of configurable policies. MapEditor now has several options for visibility that are handled correctly. Improving that system also allowed me to stamp out a bunch of bugs, like resource node visibility being incorrect.
+
+After resolving visibility problems, I turned my attention to the performance of map generation. This was a fairly considerable task, though in ways it was both easier and harder than I had suspected. It turns out RiverGenerator was the big performance culprit, taking up a majority of the time spent generating maps. I was using an inefficient pathfinding algorithm and executing it on too large a dataset. Resolving both of those issues was straightforward and made things a lot better. Grid creation was slow as well, so I ended up switching HexCell from a MonoBehaviour to a normal c# class and substantially reduced the time it took to instantiate and destroy the cells in my grid.
+
+
 
 # Retrospective
 
