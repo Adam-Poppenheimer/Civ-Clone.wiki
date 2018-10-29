@@ -1,20 +1,16 @@
 # Likely next steps
-   * The ability to choose the map type you're playing on when starting a new game, plus configuration options for that 
-     new game.
-   * City name generation.
+   * The notion of explored and unexplored cells, with the ability to suppress exploration for the map editor.
+   * The ability to raze cities when capturing them.
    * The ability to fortify.
    * The ability to pillage.
    * Unit maintenance.
-   * Fog of war that can be suppressed in the map editor.
-   * Some sensible way of displaying farms.
-   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
-     area.
-   * The notion of explored and unexplored cells, with the ability to suppress exploration for the map editor.
+   * The destruction of civilizations that have no cities or settlers left.
+   * The concept of world wonders.
+   * The concept of national wonders.
+   * All wonders up to the Medieval era.
 
 # What I Expect in a Finished Product
 1. The Map
-   * The ability to choose the map type you're playing on when starting a new game, plus configuration options for that 
-     new game.
    * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
    * The notion of explored and unexplored cells, with the ability to suppress exploration for the map editor.
 1. Cities
@@ -22,7 +18,6 @@
      calculated.
    * Less obtrusive city summary panels.
    * The ability to raze cities when capturing them.
-   * City name generation.
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
    * The notion of a city being connected to its owner's capital, which can affect civics.
@@ -66,7 +61,6 @@
    * Turn-changing sounds.
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
-   * Fog of war that can be suppressed in the map editor.
 1. Map Editor and Development
    * A better way of setting the techs a civ has discovered.
    * Better response to the changing shape of the terrain mesh.
