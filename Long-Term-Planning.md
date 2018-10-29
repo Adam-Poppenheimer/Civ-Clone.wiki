@@ -42,6 +42,7 @@
    * Unit maintenance.
 1. Civilizations
    * The destruction of civilizations that have no cities or settlers left.
+   * Great People generation.
 1. Technologies
    * 
 1. Wonders
