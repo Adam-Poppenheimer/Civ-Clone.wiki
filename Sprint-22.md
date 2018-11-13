@@ -51,5 +51,8 @@ Finally, I added the ability for a civ to take free technologies, both from a si
 # Retrospective
 
 ## What went well?
+1. I got through the whole sprint, which included a substantial number of important changes and additions.
+1. My solution for setting techs and acquiring free techs is fairly clean. It'll make it a lot easier to set technologies of particular civs in the future, at least.
+1. 
 
 ## What could be improved?
