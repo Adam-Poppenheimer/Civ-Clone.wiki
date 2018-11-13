@@ -6,6 +6,8 @@
    * The notion of a city being connected to its owner's capital, which can affect civics.
    * Golden ages.
    * More obvious and formal exchange of turns.
+   * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
+     calculated.
 
 # What I Expect in a Finished Product
 1. The Map
