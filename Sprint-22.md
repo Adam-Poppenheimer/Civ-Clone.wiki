@@ -32,6 +32,21 @@
    * I've been creating and destroying civilizations for quite a while now whenever I enter and exit play mode. It's caused issues that I've mostly addressed. I don't know if it's leading to memory leak, but memory leak isn't a priority right now. I highly doubt this'll become much of a worry.
 
 # Review
+I began the Sprint trying to implement exploration by following the appropriate section of the Hex Map Guide I've been using throughout the project. While its solution was very helpful, it turned out my codebase had a lot of extra complexity that needed to be addressed separately. The shaders in particular took a long time to resolve. But I did manage to apply exploration to (to my knowledge) everything it ought to. I also ended up resolving some visibility bugs in rivers that had been around for quite some time.
+
+After exploration, I moved on to some important simulation tasks, namely razing cities and causing civs to lose the game. The implementation I built was an acceptable first pass, but neither of them are in the state they ought to be. Civ defeat, in particular, doesn't have any UI elements that indicate a civilization has just been destroyed.
+
+From there I addressed some miscellaneous but important issues. I spent some time figuring out to reposition the camera intelligently on game starts and new turns, which turned out to be much easier than I expected. I also knocked out unit maintenance and unit fortification, two issues that've been floating around for months that I've finally addressed.
+
+Following those miscellaneous tasks, I started in on national and world wonders. I started by reorganizing BuildingValidityLogic, splitting it into a bunch of smaller classes that check for specific conditions. Once I'd separated out my validity logic, I spent a bunch of time working through the complexities of when a particular player can construct a wonder and what happens when a wonder is constructed. That took a lot more time than I'd anticipated.
+
+After fleshing out the basics of wonders, I spent some time resolving bugs. I resolved some refreshing issues in production and city displays, fixed some instantiation and state machine errors with city combatants, and changed city summaries so that they, too, were sensitive to the exploration state of the civ. I also suppressed city summaries in the map editor and cleared unit pillaging of improvements, another old issue I wanted to clear out.
+
+I finished the sprint with a bunch of wonder implementation tasks. The framework I had built, after all, didn't include any particular implementations of national or world wonders. I started with the palace, which had a whole series of complications. That required an extension of building production, of capital city logic, and the addition of building destruction. Next I threw together some of the simpler national wonders, which required adding civ-wide building prereqs.
+
+Then I extended the promotion and building systems to let buildings provide global and local promotions to units, since that's something several wonders and buildings require.
+
+Finally, I added the ability for a civ to take free technologies, both from a simulation and a UI standpoint. I repurposed TechTreeDisplay so that it could be used not just for setting tech queues, but also for defining discovered techs (in the editor) and for choosing free techs (during play).
 
 # Retrospective
 
