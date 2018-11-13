@@ -52,7 +52,10 @@ Finally, I added the ability for a civ to take free technologies, both from a si
 
 ## What went well?
 1. I got through the whole sprint, which included a substantial number of important changes and additions.
-1. My solution for setting techs and acquiring free techs is fairly clean. It'll make it a lot easier to set technologies of particular civs in the future, at least.
-1. 
+1. My solution for setting techs and acquiring free techs is fairly clean. It'll make it a lot easier to set technologies of particular civs in the future.
+1. I've got a solid base upon which to build new wonders, and have a reasonable plan for dividing wonder implementation into sensible pieces.
+1. Despite the added complexities of my codebase, I managed to get exploration working fairly well and know how to apply it to other elements in the future.
 
 ## What could be improved?
+1. Civ defeat needs to be announced with much greater fanfare. Right now it just sort of happens, which can be a bit disorienting.
+1. I've got some ideas for resolving all the errors my program throws when I exit playmode, but applying them might require changing how runtime clearing occurs (I might need to use immediate destruction, for instance).
