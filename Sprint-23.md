@@ -30,12 +30,20 @@
 
 
 # Review
+I began the sprint by trying to address problems with starting a new game. Though I'd anticipated that issue being fairly simple, it turns out that I hadn't properly merged civilization templates into the Master branch. When I attempted to merge that old branch in, it caused a ton of merging errors that I had to meticulously pick apart. I ultimately settled for a half solution, one which guarantees that new games start without problems but which doesn't ensure that every civilization is unique.
 
+Next, I moved into great person generation. This task turned out to be far larger than I'd anticipated and should've been separated into a large collection of subtasks, maybe even given its own sprint. I spent a bunch of time working through the infrastructure, determining how great people are born and how they're costed, and then implementing the specific great people I wanted in the game. Ultimately I terminated this issue after ~3 days of work before it was completed. Instead I separated the least-critical components I had yet to implement into their own issues and moved on to more important things.
+
+After great people, I began working on the Tradition policy tree as a single issue. I managed to get most of the tradition tree done, establishing a number of classes to add functionality to social policies before I stopped working. I'm not convinced that the code I created for the Tradition tree is particularly robust, either.
+
+Some combination of Thanksgiving and extraneous life events burned away a lot of the productivity of this sprint. Even just the hours committed were far below what they should have been, and many of the hours that I did commit were done with a distracted and inefficient mind.
 
 # Retrospective
 
 ## What went well?
-1.
+1. I managed to add great people to the game without too much difficulty.
+1. My yield system proved robust enough that adding 4 new yield types (for each of the civilian great people) wasn't a difficult or tedious task.
 
 ## What could be improved?
-1.
+1. I did not anticipate the effect Thanksgiving would have on my ability to work. The fact that everyone around me was taking time off and spending time relaxing with their families created an impulse to relax stronger than I could resist. I should be more careful about scheduling work around the holidays and avoid getting my sprints anywhere near big holidays, since I'm unlikely to be very productive then.
+1. All of the major issues in this sprint were far, far too large. Their size and scope made it hard to focus, decreased the standards to which I was programming, and severely affected my morale. I need to take these social policy tasks and divide them up into much smaller pieces, one for each of the new mechanics or mechanical alterations I'll need. I should also have done that with great people.
