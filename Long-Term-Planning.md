@@ -53,6 +53,7 @@
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
    * Golden ages.
+   * The existence of barbarians, which wander around the map and attack things.
 1. Map Editor and Development
    * Better response to the changing shape of the terrain mesh.
 
