@@ -1,13 +1,9 @@
 # Likely next steps
-   * Great People generation.
+   * The Tradition policy tree.
+   * The Liberty policy tree.
+   * The Honor policy tree.
    * All wonders up to the Medieval era.
-   * The ability to spend culture on social policies.
-   * All social policies up to the Medieval era.
-   * The notion of a city being connected to its owner's capital, which can affect civics.
    * Golden ages.
-   * More obvious and formal exchange of turns.
-   * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
-     calculated.
 
 # What I Expect in a Finished Product
 1. The Map
@@ -36,14 +32,16 @@
    * Walking attacking, working, and dying audio.
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
 1. Civilizations
-   * Great People generation.
+   * 
 1. Technologies
    * 
 1. Wonders
    * All wonders up to the Medieval era.
 1. Social policies
    * The ability to spend culture on social policies.
-   * All social policies up to the Medieval era.
+   * The Tradition policy tree.
+   * The Liberty policy tree.
+   * The Honor policy tree.
 1. General
    * An Options menu with useful options.
    * More obvious and formal exchange of turns.
