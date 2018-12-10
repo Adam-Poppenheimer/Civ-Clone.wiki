@@ -1,9 +1,5 @@
 # Likely next steps
-   * The Tradition policy tree.
-   * The Liberty policy tree.
-   * The Honor policy tree.
-   * All wonders up to the Medieval era.
-   * Golden ages.
+   * 
 
 # What I Expect in a Finished Product
 1. The Map
@@ -38,8 +34,6 @@
 1. Wonders
    * All wonders up to the Medieval era.
 1. Social policies
-   * The ability to spend culture on social policies.
-   * The Tradition policy tree.
    * The Liberty policy tree.
    * The Honor policy tree.
 1. General
@@ -52,7 +46,6 @@
    * Turn-changing sounds.
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
-   * Golden ages.
    * The existence of barbarians, which wander around the map and attack things.
 1. Map Editor and Development
    * Better response to the changing shape of the terrain mesh.
