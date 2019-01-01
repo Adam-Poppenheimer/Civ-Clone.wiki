@@ -51,6 +51,7 @@
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
    * The existence of barbarians, which wander around the map and attack things.
+   * Documentation describing all the important algorithms the game uses, particularly for map generation.
 1. Map Editor and Development
    * Better response to the changing shape of the terrain mesh.
 
