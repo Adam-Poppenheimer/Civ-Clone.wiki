@@ -31,6 +31,7 @@
    * Walking, attacking, working, and dying animations.
    * Walking attacking, working, and dying audio.
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
+   * The ability to spend gold to upgrade units into their more modern equivalents.
 1. Civilizations
    * 
 1. Technologies
