@@ -1,5 +1,9 @@
 # Likely next steps
-   * 
+   * The existence of barbarians, which wander around the map and attack things.
+   * Some sensible way of displaying farms.
+   * All wonders up to the Medieval era.
+   * The Liberty policy tree.
+   * The Honor policy tree.
 
 # What I Expect in a Finished Product
 1. The Map
@@ -10,7 +14,6 @@
    * Less obtrusive city summary panels.
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
-   * The notion of a city being connected to its owner's capital, which can affect civics.
 1. Resources
    * Models for various specialty resources.
    * Icons for various specialty resources.
