@@ -32,11 +32,21 @@
      bugs or need a bit of a break from that grind, but will otherwise leave it on the backburner.
 
 # Review
+I spent pretty much the entire time either improving the UI, adding some QOL improvements to map editing, or fixing bugs. I managed to do two of the above-mentioned cycles and ended up resolving 36 separate issues, most of them relatively small bugs.
 
+I did not build the current implementation, and not for any particular reason. It simply didn't cross my mind. Therefore I don't have a good sense of how well the final product functions. It could be that there are tons of issues I haven't figured out yet.
+
+My will to work petered out early Wednesday of the second week as I was almost done with the second hunt-fix cycle. It turns out my plan wasn't sufficient to maintain my focus, especially in the face of Christmas break. 
 
 # Retrospective
 
 ## What went well?
-
+1. I managed to address a ton of small issues in a fairly timely and efficient manner.
+1. The UI in both the map editor and play mode is now much better. It updates more intelligently and has fewer bugs and bad affordances.
+1. I managed to add city editing to the map editor by repurposing my existing city display in a way that avoided redundant UI elements and ended up working fairly smoothly.
 
 ## What could be improved?
+1. Normally I end my 27-minute units of work early if I finish a task before the timer is up. I excuse it as a sort of reward to myself for working efficiently. Typically this isn't a big issue, since tasks usually take many pomodoros to complete. But during this sprint there were a lot of issues that took a very short amount of time to resolve. I was frequently ending pomodoros with half of their duration or more left on the clock, which was causing me to end my workday a lot earlier. That small organizational quirk cost me at least an hour a day during this sprint. I think I need to stop ending pomodoros prematurely, particularly when I anticipate a bunch of small tasks. Instead I should pause the timer, wrap up the task, and immediately find and start on a new issue.
+1. While my ad-hoc bug searching did reveal a bunch of problems, it's not at all clear that it revealed the right problems. Moreover, the process became untenable towards the end of the sprint because I didn't have specific goals in front of me. I need to find or develop a new technique for finding bugs. My current hypothesis is to develop user stories to describe what a player should be able to do with the program without encountering any problems. I might also add specific standards of quality that my codebase must meet to focus pursuit of things like performance.
+1. I have not been building my project, which means I have no idea how closely my experiences in the editor relate to the final product. I need to commit myself to weekly builds so I actually know what the hell the final product is shaping up.
+1. I would be very surprised if there was no memory leak in the current program. I need to find some tools to detect memory leak in Unity applications and add that to the list of problems to be solved.
