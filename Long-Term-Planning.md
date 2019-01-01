@@ -1,13 +1,14 @@
 # Likely next steps
    * The existence of barbarians, which wander around the map and attack things.
    * Some sensible way of displaying farms.
+   * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
    * All wonders up to the Medieval era.
    * The Liberty policy tree.
    * The Honor policy tree.
 
 # What I Expect in a Finished Product
 1. The Map
-   * Cultural borders that run along the edges of rivers when present, rather than meeting in the middle of the river.
+   
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
