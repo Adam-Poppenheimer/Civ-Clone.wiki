@@ -14,7 +14,8 @@
 ## Important elements
 1. Two-tiered unit AI: higher-level goal setting and lower-level execution of goals.
 1. Use utility theory to select between the higher-level goals, which are then executed by lower-level managers.
-1. Use influence maps to flag valuable pillage targets, civilian capture targets, military attack targets, barbarian concentration, danger, and safety.
+1. Use influence maps to flag valuable pillage targets, civilian capture targets, danger, safety, and defensiveness
+
 
 ## High-level unit goals
 ### Guard encampment
@@ -23,11 +24,13 @@
 
 ### Wander
 * Fairly static weight, perhaps reduced by the presence of a nearby city, or perhaps just set low so other strategies can easily take precedence.
+* moves to a spot within movement range that has the lowest safety (i.e. a low-density region)
 
 ### Capture civilian unit
 * Almost overriding priority if there's an unguarded civilian unit within movement range.
 * High priority if there's an unguarded civilian unit within personal vision range.
 * No priority if no civilian exists, or if the civilian is guarded.
+* Moves to the nearest civilian unit.
 
 ### Pillage improvement
 * Moderate priority for roads.
@@ -35,15 +38,32 @@
 * Priority proportional to the yield of the improvement.
 * Very high priority if the improvement is an extractor.
 * Priority negated if the improvement is guarded by some unit.
+* Moves to and then pillages the most valuable improvement (mitigated by distance).
+* Might seek out improvements from longer than visual range.
 
 ### Attack units
+* No priority if no visible enemies.
+* priority unaffected by distance (as long as the enemies are visible to the unit).
+* Priority increased from safety and decreased from danger (as defined by influence maps).
+* Takes into account defensive terrain and cities.
+* Increased if unit is ranged.
+* Attacks the weakest unit within range if ranged, and weakest nearby unit if melee.
 
-1. Flee
-1. Wait until healed
-1. Sack city (low priority)
+### Flee
+* Priority increased from danger and decreased from safety (as defined by influence maps).
+* Ranged units much more likely to flee if adjacent to enemy melee units (might be baked into the influence map).
+* Priority increased if at low health.
+* Moves to the safest cell in movement range, modified by defensiveness (might be baked into the influence map).
+
+### Wait until healed
+* Priority increased if at low health, zero if health is full
+* Moves to the safest cell in movement range and waits until healed (or priority chooses other tasks).
+* Probably a higher priority than wandering if damaged at all.
+
+### Sack city (low priority)
 
 ## Low-level unit actions
-1. Move
-1. Attack
-1. Ranged attack
-1. Fortify
+### Move
+### Attack
+### Ranged attack
+### Fortify
