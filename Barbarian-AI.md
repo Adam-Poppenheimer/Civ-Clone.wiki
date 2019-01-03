@@ -15,7 +15,8 @@
 1. Two-tiered unit AI: higher-level goal setting and lower-level execution of goals.
 1. Use utility theory to select between the higher-level goals, which are then executed by lower-level managers.
 1. Use influence maps to flag valuable pillage targets, civilian capture targets, danger, safety, and defensiveness
-
+1. Should attempt to make generalized AI architecture whenever possible, for possible future use.
+1. Data-driven design is preferable to hard-coded solutions.
 
 ## High-level unit goals
 ### Guard encampment
