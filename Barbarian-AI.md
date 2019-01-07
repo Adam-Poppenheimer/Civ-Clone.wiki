@@ -61,7 +61,7 @@
 * Moves to the safest cell in movement range and waits until healed (or priority chooses other tasks).
 * Probably a higher priority than wandering if damaged at all.
 
-## Be Prisoners
+### Be Prisoners
 * Reserved for civilian units, and the only goal they will perform.
 * Civilian units will head towards the nearest encampment without a civilian unit if one is within a certain range. Otherwise it'll head to the nearest encampment.
 
