@@ -1,6 +1,6 @@
 # Design Goals
 * Barbarian encampments should have a chance of spawning in cells that are not currently visible to any non-barbarian civilization.
-* The game should proactively generate some minimum number of encampments, and then let a more random generation create encampments up to some maximum number.
+* The game should aggressively generate some minimum number of encampments, and then will more slowly and sporadically generate encampments up to some maximum, after which it will stop.
 * Nearby encampments should decrease the chances of of a cell being chosen for an encampment.
 * When an encampment spawns, it should immediately create the most sophisticated melee unit available to the barbarian civ.
 * Barbarian encampments should periodically spawn barbarians until they're destroyed.
