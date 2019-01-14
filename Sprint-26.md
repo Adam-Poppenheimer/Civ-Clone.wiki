@@ -43,7 +43,11 @@
      configuration.
 
 # Review
+I began with the creation of the Player, a sort of intermediary that stands between GameCore's turn progression and Civilizations. The main goal was to have something that could either call into some AI code or enable/listen to the UI, thereby allowing a distinction between computer-controlled and human-controlled players. That ended up forcing a large number of relatively small changes in the codebase, given how central turn exchange is to the game. I did that ultimately to create the incredibly simple Player class, which is little more than a wrapper for its brain. The architecture is functional but it's not clear how efficient it is.
 
+Next I moved into barbarians, starting with an implementation of Barbarian civilizations, which the simulation treats differently than its traditional counterparts. That involved a considerable number of small changes to the simulation code, but this time for a clearly-valuable reason. Extending the simulation and the UI to handle the differences in city capturing, diplomacy availability, war, great people generation, and map editor options like adding cities or civ destruction. The architecture seemed fairly supportive of these changes, though in retrospect there are several things I forgot like resource requirements and happiness that I should probably incorporate at some point.
+
+After building the barbarian civilization, I moved into completely new territory and started building out the barbarian's AI.
 
 # Retrospective
 
