@@ -33,7 +33,9 @@
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
    * The ability to spend gold to upgrade units into their more modern equivalents.
 1. Civilizations
-   * Making sure that barbarians ignore resources, happiness, and golden ages, and anything else that doesn't apply to them.
+   * Making sure that barbarians ignore resources, happiness, and golden ages, and anything else that doesn't apply to 
+     them.
+   * A full implementation of the barbarian AI.
 1. Technologies
    * 
 1. Wonders
@@ -51,8 +53,6 @@
    * Turn-changing sounds.
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
-   * The existence of barbarians, which wander around the map and attack things.
-   * Documentation describing all the important algorithms the game uses, particularly for map generation.
 1. Documentation
    * Documentation for map generation's goals and high-level design.
    * Documentation explaining the goals and architecture of triangulation.
