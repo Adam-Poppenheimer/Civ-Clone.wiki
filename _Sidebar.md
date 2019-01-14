@@ -1,7 +1,9 @@
 ### Documentation
+* [Barbarian AI] (https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Barbarian-AI)
+* [Barbarian Spawning] (https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Barbarian-Spawning)
 
-### Sprints
-
+### Organization and Sprints
+* [Long-Term Planning] (https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Long-Term-Planning)
 * [Sprint 1](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-1)
 * [Sprint 2](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-2)
 * [Sprint 3](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-3)
