@@ -65,10 +65,22 @@ After the barbarian encampment problem I started working through the Guard Encam
 
 I wrapped up the sprint by implementing the Be Prisoners goal. This goal was much easier to address both because I had a better architecture to work with and also because the goal itself was simpler. I ended up resolving it about as quickly as I'd anticipated.
 
+While performing the review, I also finally added a custom sidebar that organizes the ever-expanding Civ Clone Wiki a bit better.
+
 # Retrospective
 
 ## What went well?
-* 
+* I managed to get any amount of AI working, and learned a lot in the process.
+* I successfully analyzed and documented the design goals, difficulties, and high-level architecture necessary to make the barbarian AI work. Through careful planning and study I took a complex problem I had no idea how to solve and turned it into a collection of manageable subtasks.
+* I'm well on my way to an effective implementation of barbarians, and in fact already know exactly what I need to do to finish it.
+* I figured out how to cleanly exchange turns between human-controlled and computer-controlled players. I even managed the execution of an AI's turn across multiple frames without it causing any problems at all for turn exchange (thought it might still cause issues with player input).
+* My feature managing code, though still ambiguously named, seems robust to changes. I was able to add barbarian encampments to the game's visuals almost as an afterthought.
+* Working through and documenting both barbarian spawning and barbarian AI was a very good decision. I should've been doing that from the beginning for pretty much all the complex requirements of my codebase.
+* I finally created an interface for randomization that made unit testing randomly-driven classes much easier. Not only did that allow me to unit test barbarian AI, but that should help me unit test other randomly-driven things (like map generation) in the future.
 
 ## What could be improved?
-* 
+* While the idea of a Player as distinct from a Civilization seems important, I'm not sure my current implementation of Player provides much utility. I should think more carefully about what purpose Player serves in the codebase and whether its existence is worth it.
+* I really need to start documenting the high-level of my implementation. Unit tests (for the most part) cover the individual scale, but I have very little record of how big things like map generation or terrain triangulation are supposed to work. I need to add documents for these subsystems so I know what they are and how to reason about them, and also to detect any problems they might have.
+* While I think it's useful to overbudget sprints as a way of maintaining discipline, this sprint was laughably over-ambitious. I should never have scheduled this many tasks across so many sections of the codebase. While I don't think I could've anticipated how complex the AI task was going to be (since I've never built an AI before) I probably should've added tasks more conservatively in case the AI's complexity started to balloon.
+* The more I think about it, the more I realize the lack of unit tests in the MapGeneration namespace is a serious flaw. I I should probably add that as a long-term goal and work to rectify that issue, perhaps once I've completed my AI.
+* My struggles with unit tests this sprint make me think one of two things is true: either I've just recently discovered that my original unit testing strategies are bad, or that the barbarian AI architecture is particularly hard to test. The latter is a fine result, but if the former is true I might need to completely rethink the way I've been doing unit tests up to this point, or possibly rethink how I've been programming.
