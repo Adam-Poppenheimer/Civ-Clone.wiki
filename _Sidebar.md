@@ -1,4 +1,6 @@
-# Sprint Documents
+### Documentation
+
+### Sprints
 
 * [Sprint 1](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-1)
 * [Sprint 2](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-2)
