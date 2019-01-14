@@ -1,5 +1,9 @@
 # Likely next steps
-   * 
+   * A full implementation of the barbarian AI.
+   * Some sensible way of displaying farms.
+   * All wonders up to the Medieval era.
+   * The Liberty policy tree.
+   * The Honor policy tree.
 
 # What I Expect in a Finished Product
 1. The Map
