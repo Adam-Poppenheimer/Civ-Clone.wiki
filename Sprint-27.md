@@ -66,6 +66,11 @@ I ended the sprint tackling (though not completing) what's ended up a gargantuan
 * While I don't like my solution, I finally have a functional method for displaying farms, which was a major graphical feature missing from the game until now.
 * Though there is much more I can do to generalize my AI code, I think I've taken a few important steps to creating generalized tools. I suspect that, if I ever implement a full competitor AI, I'll be helped considerably by some of the architectural decisions I made during this sprint.
 * The way in which I did unit strength estimation is, I think, intelligent. It's both non-repetitive and thorough, which should help improve AI behavior.
+* I successfully suppressed the desire to separate small tasks into mostly-empty pomodoros and fixed two small bugs in the space of a single pomodoro, thereby preserving the length of my workday.
 
 ## What could be improved?
-   * 
+* It is now clear that my terrain triangulation code is very poorly designed. It's case-heavy, poorly-organized, highly sensitive to any change in the simulation, and is difficult to understand and extend. While I don't know if I can or should fix this glaring inadequacy in my codebase, I definitely need a better pattern for any future triangulation tasks. And if I ever come back to this project, the first thing I ought to do is rip out the map rendering code and start over from scratch.
+* I ignored both of the weekly builds of this project during this sprint, perpetuating a longstanding flaw in my design process. I need to keep pushing myself to build this project frequently so that I know what it'll actually look like to the end user. I might consider switching the weekly build to either the beginning or the middle of the week, so that I'm more likely to have the energy to force myself to build the project.
+* I definitely felt my energy flagging towards the end of the week, especially during the triangulation tasks. I think I need to take a day or two off to recuperate and refocus.
+* I feel like my long-term task prioritization has lost focus. I need to determine, on a larger scale, what is and is not important to the completion of the game and more carefully choose tasks.
+* My barbarian AI has now moved from an engineering task to a design task, which means I need to very carefully consider what to do with it. Even if I don't create a well-playtested barbarian, I should at least come up with a more specific list of requirements so I know what to design and when to stop.
