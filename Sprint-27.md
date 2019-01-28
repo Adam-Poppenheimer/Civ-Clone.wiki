@@ -60,7 +60,12 @@ I ended the sprint tackling (though not completing) what's ended up a gargantuan
 # Retrospective
 
 ## What went well?
-   *
+* I managed a fully-functioning first pass of my barbarian AI. There's still a lot of tweaking and configuration to do, but its core is now finished.
+* Dealing with CombatExecuter and a number of other poorly-designed classes has helped me better understand how to build testable code, which should help me develop better architectures in the future.
+* Unit manipulation is now in a much better place. It's a lot easier to order units to perform melee attacks, and users can finally select units that are stacked on top of each-other with relative ease.
+* While I don't like my solution, I finally have a functional method for displaying farms, which was a major graphical feature missing from the game until now.
+* Though there is much more I can do to generalize my AI code, I think I've taken a few important steps to creating generalized tools. I suspect that, if I ever implement a full competitor AI, I'll be helped considerably by some of the architectural decisions I made during this sprint.
+* The way in which I did unit strength estimation is, I think, intelligent. It's both non-repetitive and thorough, which should help improve AI behavior.
 
 ## What could be improved?
    * 
