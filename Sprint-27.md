@@ -35,6 +35,15 @@
      coverage at least a little bit.
 
 # Review
+I began by returning to the barbarian unit goals, beginning the sprint with an implementation of Pillage. I took this task as an opportunity to start generalizing my AI code a bit, which led to a barbarian-agnostic influence map system. Working through the Pillage goal also revealed a bunch of problems in my move unit goal, improvements, and my pillage handler that took a fair while to resolve. Particularly, I opted to remove the Animator from Improvement, as using it to select between states was enormous overkill.
+
+After that, I decided to resolve an old problem that I hadn't elevated to importance until very recently: melee combat. It was always frustrating that you couldn't give a move and attack order at the same time, so I decided to provide that functionality to both the player and the AI. But this revealed a bunch of problems with how CombatExecuter was implemented and unit tested that I could not abide by. Thus I ended up spending an entire day refactoring CombatExecuter to make its unit tests simpler and more thorough. Mostly I separated a lot of its logic into more focused classes, which were must easier to test and understand. But it ended up making that section of the codebase much cleaner and easier to extend, so I think it was worth it.
+
+I then returned to the barbarian AI, implementing the Capture Civilian goal. This required me to add an AttackUnitGoal, which revealed some small issues with combat that needed resolution. I needed to add success and fail actions to PerformMeleeAttack to properly handle success and failure declarations on AttackUnitGoal. I also added a class that determines the order in which units get attacked, which should help ensure that military units are attacked before civilian ones. After finishing that goal I added civilian capturing, a fairly simple task given the existence of the PostCombatResponder class.
+
+Next was the Flee goal. I ended up using a logistic curve to prioritize the goal based on ally and enemy presence. It took a bit of time to configure the slope to make sure it acted reasonably, but overall the issue wasn't as challenging as other AI tasks and was resolved in a timely manner.
+
+I rounded out the AI tasks by implementing the last significant barbarian goal: the generalized Attack. This induced a bit of reorganization (particularly the breaking up of a budding God Object), but I managed a basic implementation without much difficulty. I do believe, however, that the current implementation needs tweaking before it can be considered. I would've attended to the tweaking this sprint, but I wasn't sure what, exactly, needed to be done, so I opted to defer it until I've got a better grasp on the problem at hand.
 
 # Retrospective
 
