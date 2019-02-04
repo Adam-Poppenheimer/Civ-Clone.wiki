@@ -50,7 +50,11 @@
      conform meshes to the terrain without hovering over or clipping through it by copying its height. It's also possible 
      that some meshes (like roads) can be implemented as terrain and can just be painted onto the Terrain object directly.
 1. This task is so large that doing it all at once will just overwhelm me. But it's also not entirely clear what its component subproblems look like.
-   * There's a few basic things I'll need to address as a high priority. I'll definitely need to figure out chunking. I'll need to resize the terrain I've got. I'll need to paint basic textures on it and figure out how to blend them. I'll need to figure out how to read from and mix various heightmaps and apply their height to the terrain mesh.
+   * There's a few basic things I'll need to address as a high priority. I'll definitely need to figure out chunking. I'll 
+     need to resize the terrain I've got. I'll need to paint basic textures on it and figure out how to blend them. I'll 
+     need to figure out how to read from and mix various heightmaps and apply their height to the terrain mesh. There's a 
+     whole bunch of other, more sophisticated tasks, but that should be enough for now. Once I've got a better idea of my 
+     architecture, I'll have a much better idea of what my subtasks are.
 
 # Review
 
