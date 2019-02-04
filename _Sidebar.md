@@ -31,3 +31,4 @@
 * [Sprint 25](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-25)
 * [Sprint 26](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-26)
 * [Sprint 27](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-27)
+* [Sprint 28](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-28)
