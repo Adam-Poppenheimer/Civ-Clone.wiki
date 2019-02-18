@@ -92,5 +92,14 @@ Overall, I think this sprint has gone very well. It represents a much better sol
 1. I've figured out a fairly good way of doing terrain mixing, and one which can be more easily extended in the future.
 1. I've managed to establish at least some test coverage over my map rendering code.
 1. My feature placement subsystem turned out to have an excellent architecture, since I was able to rip it out of my old solution and throw it in my new solution with almost no changes.
+1. I build a somewhat better solution for water, one that makes use of Unity's built-in tools and visually differentiates between different types of water.
+1. I've established a reasonable architecture upon which I should be able to build a fairly good rendering solution.
+1. I've learned a lot about Unity's Terrain system, and a bit about its Water solutions, both of which are important subsystems of the engine that I've not made use of before.
 
 ## What could be improved?
+1. I need to come up with a completely different way of doing rivers. The current solution simply won't cut it.
+1. It's not clear to me how I'll manage things like flood plains and cultural boundaries. I need to come up with a plan for features that lie on the edges of cells (which might also include coastlines at some point).
+1. The quality of my farmlands solution is no longer tolerable. It needs to be rebuilt from the ground up.
+1. While test coverage in my terrain rendering is a lot better, it's still not stellar. I need to develop a better testing discipline for my graphics code, including a solution for triangulation
+1. Given that MapRendering has nothing to do with the simulation, I should probably move it out of the Simulation namespace and into a new Rendering namespace.
+1. I need to be more diligent about switching away from tasks when I'm overwhelmed so that I don't lose precious hours staring blankly at a bunch of math on a screen.
