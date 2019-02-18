@@ -57,6 +57,17 @@
      architecture, I'll have a much better idea of what my subtasks are.
 
 # Review
+The sprint started out fairly slowly and imprecisely, as one might expect. The first 19 or so pomodoros were dedicated to figuring out how Unity's Terrain system works and building a foundation for future work. There were a number of problems I didn't anticipate. Aligning my terrain meshes so that they properly surrounded the entire map without any dead space turned out to take some doing. And chunk boundaries ended up having to run between cells. But eventually I resolved these core issues and got a very basic start for alphamaps and heightmaps. I established some of the architecture of the whole solution but couldn't work through it all because I didn't understand the parameters of the problem well enough to do so.
+
+After getting the basics down, I moved onto elevation setting, since better elevation was a big motivator for this sprint in the first place. I ended up spending ~41 pomodoros on this open-ended task. Several important things happened during this task. 
+
+First, I ended up reinforcing and elaborating on the architecture I'd established earlier. I opted to calculate heightmaps on a point-by-point basis rather than on a cell-by-cell basis so that I could have individual points operate independently of each-other. While I do think I should add per-cell refresh for performance reasons, I think the per-point solution is sufficient for basic height and alphamap tasks.
+
+Second, I ended up with a pretty damn good solution for the basic tasks. Hills in particular look natural and flow across the terrain neatly. Mountains have ridges, and flatlands shallow undulations. The various shapes flow into each-other smoothly. While I didn't end up with a river solution and I'm sure there's much more to be done, I'm quite happy with how the heightmaps are looking. And since that was one of the main motivations for this sprint, I'm quite happy with how my graphical redesign went in general.
+
+Third, I finally managed to add some test coverage to my rendering code. Exhaustion and a lack of focus has left it a bit spotty in some places, and I still don't have unit tests for HexGrid, but it's much better than what I had before. There are some places where unit tests seem either unhelpful or extremely unpleasant to build (particularly some of the triangulation code I ended up adding), but overall I feel better about my architecture and more confident about the correctness of my solution overall.
+
+After heightmaps I moved on to alphamaps. This is a task I had already partially resolved during the more generic work at the start of the sprint, so it didn't take nearly as long as heightmaps. But I did manage to establish my special cases for mountains and farms, and came up with a reasonable solution for blending different terrain types that looks somewhat natural. Unfortunately the higher-quality heightmaps and alphamap blending has left my farmland solution looking absolutely hideous. I'll definitely need to rip that solution out and start from scratch, though I suspect that'll be easier now that I've got a smooth terrain mesh. As with all of these tasks there is more to be done, but I feel good about what I've managed so far.
 
 # Retrospective
 
