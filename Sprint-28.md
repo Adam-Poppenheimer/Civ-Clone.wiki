@@ -69,8 +69,28 @@ Third, I finally managed to add some test coverage to my rendering code. Exhaust
 
 After heightmaps I moved on to alphamaps. This is a task I had already partially resolved during the more generic work at the start of the sprint, so it didn't take nearly as long as heightmaps. But I did manage to establish my special cases for mountains and farms, and came up with a reasonable solution for blending different terrain types that looks somewhat natural. Unfortunately the higher-quality heightmaps and alphamap blending has left my farmland solution looking absolutely hideous. I'll definitely need to rip that solution out and start from scratch, though I suspect that'll be easier now that I've got a smooth terrain mesh. As with all of these tasks there is more to be done, but I feel good about what I've managed so far.
 
+Next I moved on to a solution for standing water. This ended up being more difficult than I'd anticipated but took less time than my heightmap solution. I decided to set aside the water solution I inherited from the Hex Map Guide and make use of one of Unity's more complete solutions. So I spent a fair amount of time trying to repurpose Unity's water, fiddling with config variables and trying to get it to chunk. I ended up taking Water4 and tweaking it a bit to add per-vertex color instead of per-mesh color, so that I could distinguish between shallow, deep, and fresh water. I also went back to the old triangulation pattern in order to create my plane of water and make proper use of chunking.
+
+Water went reasonably well. I think my current solution is better than what I had before, even though it lacks waves. I have ideas about how I can resolve that lack of waves, though it's not particularly important at the moment. At the very least having different water colors is an important improvement. Unfortunately I opted to drop unit testing, partially because it wasn't clear what unit testing would accomplish and partially because the task seemed onerous and I did not want to do it. I don't know how I feel about returning to the old triangulation strategy. If I decide to keep this paradigm, there's probably things I can do to make it easier to manage. But for now I've got a reasonable water solution going.
+
+After handling water, I attended to a few smaller tasks. First, I went back and filled in some missing unit tests. After that, I added features back into the game. This turned out to be incredibly easy. I got features fully functional by changing almost nothing about the codebase. To my great satisfaction, it looks like I successfully decoupled feature management from terrain triangulation. Thus features became one of those magical engineering tasks that just suddenly worked perfectly on the first try.
+
+I spent the last two days of the sprint trying to figure out rivers, both their troughs and their surfaces. These two days were by far the rockiest of the entire sprint. I had some morale issues on Thursday and was generally not at my best while trying to work through this problem. And as with the original implementation, rivers turn out to be a very challenging special case. The fact that I wasted several hours impotently changing code that wasn't being called into didn't help, either.
+
+Working with rivers simultaneously created new problems and led to the resurgence of old problems. Troughs, especially corner troughs, remain hard. I've managed a partial corner trough solution, but it doesn't work properly right in the middle of the trough. I think the paradigm I'm using is too complex to manage properly. It's certainly difficult to reason about, which is not a good result.
+
+For river surfaces, I managed to convert the Water4 implementation to give it a bit of flow and got water flowing down river edges fairly well. But that solution ran head-long into an old problem for river corners. Namely, how do you get a smooth curve (or a smooth confluence) on a single triangle?
+
+The whole river problem makes me want to throw away my old solution and come up with something completely different. It's not like my old river solution looked particularly good, anyways. It's very likely that I'll throw away the work I did for rivers and try something more ambitious, more like how Civ 5 does rivers. If I'm going to struggle with them, I might as well create rivers with smooth curves and variable width. Might as well get something good out of the struggle.
+
+Overall, I think this sprint has gone very well. It represents a much better solution to the problem of map rendering than what I had before, both from a visual and an organizational standpoint. There's still much work to be done, but I will commit more sprints to do it. If I can reapply my old solutions well and get improvements for farmlands and rivers as substantial as those for heightmaps, then my project will be in a very good place.
+
 # Retrospective
 
 ## What went well?
+1. I've figured out a much better way to do terrain heights.
+1. I've figured out a fairly good way of doing terrain mixing, and one which can be more easily extended in the future.
+1. I've managed to establish at least some test coverage over my map rendering code.
+1. My feature placement subsystem turned out to have an excellent architecture, since I was able to rip it out of my old solution and throw it in my new solution with almost no changes.
 
 ## What could be improved?
