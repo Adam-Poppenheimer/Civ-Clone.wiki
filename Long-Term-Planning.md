@@ -1,19 +1,24 @@
 # Likely next steps
-   * A full implementation of the barbarian AI.
-   * Some sensible way of displaying farms.
-   * All wonders up to the Medieval era.
-   * The Liberty policy tree.
-   * The Honor policy tree.
+   * 
 
 # What I Expect in a Finished Product
-1. The Map
+1. Graphics
+   * Culture boundaries that interact with water, rivers, and the terrain mesh properly
+   * Natural and curving rivers that interface with standing water properly
+   * Marshes
+   * Flood plains
+   * Exploration
+   * Visibility
+   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
+     area.
+   * Oases
+   * A better way of displaying farmland
+   * Coastlines
    
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
      calculated.
    * Less obtrusive city summary panels.
-   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
-     area.
 1. Resources
    * Models for various specialty resources.
    * Icons for various specialty resources.
