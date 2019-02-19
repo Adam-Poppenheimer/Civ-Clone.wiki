@@ -1,5 +1,9 @@
 # Likely next steps
-   * 
+   * Natural and curving rivers that interface with standing water properly
+   * Exploration
+   * Visibility
+   * Culture boundaries that interact with water, rivers, and the terrain mesh properly
+   * A better way of displaying farmland
 
 # What I Expect in a Finished Product
 1. Graphics
