@@ -66,8 +66,12 @@ This sprint ended up having more abandoned or unproductive pomodoros than most. 
 
 ## What went well?
 1. I've learned how to generate smooth Bezier splines in a real-world process, which I'm sure will prove useful in the future.
-1. I've managed to achieve a pretty good basis for rivers that look much, much better than what I had before. Once this has been finished, I'm going to have a solution leaps and bounds ahead of the old Hex Map Guide's solution (which was very informative but not ambitious enough for my purposes).
+1. I've managed to achieve a pretty good basis for rivers that look much, much better than what I had before. Once all's said and done, I'm going to have a solution leaps and bounds ahead of the old Hex Map Guide's solution (which was very informative but not ambitious enough for my purposes).
 1. It turns out preventing self-overlapping transparent meshes is way easier than I thought. I suspect that'll come up again in the future, and when it does I'll have an effective solution for it.
-1. 
+1. Despite the difficulties I was having maintaining focus, I did manage to get my brain back on track two or three times during periods of severe confusion. This implies that I'm making at least modest progress at managing my cognitive faculties.
 
 ## What could be improved?
+1. I should've more carefully divided river creation into subtasks as soon as I realized it was going to be such a large undertaking. That would've helped me focus on individual components.
+1. I should probably take another pass at the organization for the solution I've come up with. Given how much I was struggling while building it, I'm not confident that I built what I built in a comprehensible or maintainable manner.
+1. I should take another pass at height and alphamap calculations, aligning them more closely with the new realities of the codebase.
+1. It be useful to generalize the RiverSection code I built to handle more than just rivers. My understanding is that Civ 5 uses Bezier splines to handle coastlines as well. That might be a useful play, though it's definitely not a high-priority task.
