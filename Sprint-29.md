@@ -44,10 +44,30 @@
      river render over the terrain.
 
 # Review
+This was an unusual sprint in a lot of ways. I spent the entire time trying to figure out rivers and didn't manage a solution. And yet I feel like I learned a lot and made a ton of progress, but also that didn't make a lot of progress.
 
+I opened the sprint by studying Civ 5's mechanisms for building rivers. This revealed a number of important pieces of information. Rivers did, in fact, involve troughs that perturbed the terrain mesh. The troughs were fairly shallow, but they did exist. There was a considerable amount of perturbation in Civ 5's solution, but they seemed to make use of either quadratic or cubic Bezier splines. I also unintentionally learned things about how they managed water that I'll have to incorporate at some point.
+
+After some brief study, I broke the problem down into pieces and started to slowly, arduously make my way through them. I found an online solution for Bezier splines, but before I could meaningfully test that solution I had to figure out how to assemble rivers at the simulation level. This led to a complicated and messy series of maneuvers as I tried to reason about the edges between my cells. I opted not to add edges to my data structure, mostly because I had no idea how to. Building the simulation side of the rivers revealed all sorts of complexities and difficulties, particularly regarding intersecting rivers. How does one detect a looping river, for instance? I haven't produced adequate answers to that question, but I at least managed to get the normal, non-insane cases working. The current implementation sometimes produces orphans, but those cases are also map generation errors so I'm not focusing on them right now. I'll come back to them later.
+
+Once I had my river assembled, I needed to turn it into a Bezier spline, upon which I could base the river's visual profile. That took some time and involved some confusion, but eventually I managed to get a handle on creating smooth Bezier splines. After that, I spent some time organizing what I had built and adding unit tests to what I had.
+
+After that, I started trying to tackle the river surface. Triangulation turned out to be surprisingly easy once I had a reasonable spline going in the correct direction. I even managed variable width without much difficulty. Overlapping turned out to be a more considerable problem for the implementation as a whole, but I found a solution for mesh overlapping using the stencil buffer that at least addressed the problem for the mesh itself.
+
+After getting the triangulation in a good place, I spent a bunch of time slamming my head into a brick wall trying to get flow working. I tried to make use of what seems like the standard flow solution, a technique developed by Valve using flow maps, but I could not wrap my head around it. Given, my construction used per-vertex flows instead of a texture map, but that should've made the problem even easier. Yet it did not. Frustrating.
+
+I set aside river flow and moved onto heightmaps. That revealed an interesting problem I hadn't considered before, namely that the borders between cells have just become a lot more complex. I began working through the logic for determining cell contours in the face of rivers, which proved to be a complicated and fiddly endeavor. I managed to get an implementation I think works, but it's not currently covered by unit tests so it's hard to say for sure.
+
+Following the contours, I started trying to perturb the terrain mesh. While it took some time, I ended up making very good progress. By the end of the week, I was creating rivers that clearly looked like rivers, though they had lots of issues. But the more progress I made the more I realized I needed to completely change the way in which inner and outer cell boundaries are considered, and possibly the way in which heightmaps and alphamaps are determined. Whether a cell is in a solid section, an edge boundary, or a corner is now a very complicated question that I haven't provided a thorough answer to.
+
+This sprint ended up having more abandoned or unproductive pomodoros than most. I spent a decent chunk of time staring semi-consciously at the screen, or just getting overwhelmed by the complexity of the task before me. Rivers have proven so difficult that they've compromised my development discipline a bit.
 
 # Retrospective
 
 ## What went well?
+1. I've learned how to generate smooth Bezier splines in a real-world process, which I'm sure will prove useful in the future.
+1. I've managed to achieve a pretty good basis for rivers that look much, much better than what I had before. Once this has been finished, I'm going to have a solution leaps and bounds ahead of the old Hex Map Guide's solution (which was very informative but not ambitious enough for my purposes).
+1. It turns out preventing self-overlapping transparent meshes is way easier than I thought. I suspect that'll come up again in the future, and when it does I'll have an effective solution for it.
+1. 
 
 ## What could be improved?
