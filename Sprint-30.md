@@ -5,12 +5,45 @@
    * Visibility
 
 # Risks and Mitigation
-1. A lot of my river code has strange organizational habits and lacks proper unit testing. Leaving that as it is could make the code incredibly hard to change and maintain in the future.
+1. A lot of my river code has strange organizational decisions and lacks proper unit testing. Leaving that as it is could make the code incredibly hard to change and maintain in the future.
+   * I'm going to need to take apart and rebuild my heightmap and alphamap code anyways. I can extend this into a more 
+     general refactoring of the rendering code. Mostly I just need to add unit tests, which'll be difficult and tedious 
+     for some of the classes but far from impossible. The important thing here is to maintain discipline and not take 
+     shortcuts.
 1. The requirements rivers impose on the program are heavy enough that performance has become a perennial problem. It's entirely possible that even a good-looking solution will have such poor performance that it's unusable, which'll make this whole problem a lot more complex.
+   * I already know that the resolution of the heightmap has an enormous influence on performance, since increasing it 
+     vastly increases the number of triangles being rendered in the scene. There's some things I can do to make this 
+     better. Using a simpler shader or disabling certain Terrain operations might help deal with the costs of individual 
+     triangles. Making use of my chunking to devisualize out-of-view regions of the map can reduce the number of rendered 
+     triangles. I can also fiddle with the camera, bringing it closer to the terrain and keeping it from getting very far 
+     away. If my current tree solution turns out to be too expensive I can switch to billboards like Civ 5 uses. If map 
+     generation and change refreshing becomes an issue, I can probably cache a bunch of important data on a point-by-point 
+     basis. For instance, the relative weights a point takes from neighboring cells and rivers shouldn't change unless the 
+     size of the map changes, so I can cache that if it becomes a performance bottleneck. That'll help deal with the 
+     complexity of cell contours and the like. I'll have to see what happens to performance when I start generating full- 
+     sized maps.
 1. It's still not clear how I'll add visibility or exploration to the terrain mesh, which remains a critical part of the final product. If I can't figure out how to push custom data into the terrain system, then a central component of my program will be unusable.
+   * I think the same observations from Sprint 29 continue to apply here: exploration and visibility mixing in the CPU, or 
+     else repurposing a pair of alphamaps to paint exploration and visibility. And at this point, cracking open Unity's 
+     Terrain system doesn't seem like that far-fetched of an idea. As long as I can get access to the source code I can 
+     probably make it work. Assuming that Terrain shaders don't make full use of all of their per-vertex data, that is. 
+     That would make things a lot harder. I'll have to see.
 1. The relationship of cells to one-other for the purposes of rendering is now a lot more complex than the old solid-edge-corner divide. If I can't swing that in a way that's both comprehensible and efficient, it could make my heightmap and alphamap strategy unworkable.
+   * I'll need to rebuild point orientation, and probably also the way that heightmaps and alphamaps weight contributions. 
+     As said before, caching might be a good way of improving performance. That becomes more complicated when contour- 
+     based information is changing, however. I'll need to build my refreshing apparatus carefully so that it can refresh 
+     individual collections of cells around an edge.
 1. I was struggling immensely to wrap my head around flowing water. It's not clear to me what I'll do if that struggle persists, given that the strategy I've found seems to be an industry standard.
+   * The rivers not flowing isn't a catastrophic result. It'll look a lot better if they flow, mind you, but the flow is 
+     subtle enough that an acceptable final product might lack it. So the worst case scenario is that the rivers look a 
+     bit weird. But I suspect there's some very important fact that I was missing while trying to develop the rivers. It 
+     must be some odd little detail. Maybe I need to procedurally generate flow maps. I know the basics of the problem I 
+     was running into. Surely I can figure it out given enough time.
 1. Civ 5 handles rivers by warping the whole terrain around them. Hills are lowered and cut off around rivers so that they can lie on a flat plane. My codebase and the heightmap paradigm it's using doesn't have a way to resolve that.
+   * I might need to add a new point orientation (which I'll need to do anyway to handle rivers). I could establish 
+     something like an InnerSolid and an OuterSolid. The InnerSolid only takes heightmap contributions from its cell. The 
+     OuterSolid does the same unless there's a river, at which point it'll ramp down towards a level plain. That should be 
+     simple enough to resolve.
 
 # Review
 
