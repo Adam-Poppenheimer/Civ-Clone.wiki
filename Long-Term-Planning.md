@@ -18,6 +18,9 @@
    * Oases
    * A better way of displaying farmland
    * Coastlines
+   * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
+   * Rivers that flow properly.
+   * River estuaries into standing water that handle a river's flow gracefully.
    
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
@@ -64,10 +67,8 @@
 1. Documentation
    * Documentation for map generation's goals and high-level design.
    * Documentation explaining the goals and architecture of triangulation.
-   * Unit tests to the MapGeneration namespace.
+   * Unit tests covering the MapGeneration namespace.
    * A thorough analysis of the sorts of documentation and unit testing the codebase still needs.
-1. Map Editor and Development
-   * Better response to the changing shape of the terrain mesh.
 
 
 
