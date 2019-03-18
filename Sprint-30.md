@@ -46,5 +46,20 @@
      simple enough to resolve.
 
 # Review
+This sprint deviated considerably from the more organized development process I've been using for most of the project. Rather than breaking the work I had to do into separate issues, I ended up performing a lot of different tasks in the amorphous and ambiguous "Build Rivers" supertask.
+
+I began by switching most of my terrain generation code from Vector3's to Vector2's, since heightmaps, alphamaps, contours, and the like are determined only by XZ positions. While this has led to some minor inconveniences it's for the most part clarified how these classes are supposed to function.
+
+After that minor change I started trying to figure out point orientations in my new contours system. This led to a bunch of fiddling and experimentation regarding what, exactly, I needed PointOrientationLogic to figure out and how it should do so. This revealed all sorts of unexpected complexities involving contours. IsPointBetweenContours turned out to be more complex than expected. And somewhere along the way I made an incorrect assumption about the order in which contour points were defined. I'd assumed they were always clockwise and built point orientation around that, but that turned out not to be the case. It took several days to discover that fact, during which I struggled much with enigmatic bugs.
+
+During all of this, I also started addressing the hills and mountains problem. Hills turned out to be fairly straightforward, and ducking them down went easily. Mountains, on the other hand, became an ordeal that I haven't resolved to my satisfaction yet. For some reason, pushing mountains back from the edge of a river leads to unusual ridges. I tore down and rebuilt MountainHeightmapLogic at least twice but only made minor progress in mitigating that effect. My current solution doesn't have ridges anymore, which is sub-optimal but also not particularly important. I ultimately stopped working on the mountains because I admitted to myself that it was a relatively low-priority task, given all the critical things in the game that have no visual representation whatsoever right now.
+
+Alphamaps turned out to be quite easy. While I needed to modify my alphamap resolution to get a non-blurry result, the logic for setting the alphamap (even in the presence of rivers) is pretty straightforward. I still need to find a reasonable texture for riverbeds, but other than that things seem fine.
+
+Throughout the whole process, I was filling out missing unit tests and covering the code I'd written. That came with some mixed results. I'm beginning to think I should have a professional geometry library in my project so that I don't have to unit test things like GetBarycentric2D or my BezierSpline class. But a cursory search didn't reveal any good results. I still haven't covered RiverTriangulator, which is a large and ornery class where tests seem (though might not be) both tedious and unhelpful.
 
 # Retrospective
+
+## What went well?
+
+## What could be improved?
