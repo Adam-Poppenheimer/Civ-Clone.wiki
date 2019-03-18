@@ -61,5 +61,9 @@ Throughout the whole process, I was filling out missing unit tests and covering 
 # Retrospective
 
 ## What went well?
+1. I've settled on a reasonable and probably permanent solution to hills that does everything I need it to.
+1. I've substantially increased the test coverage of my rendering code, which has given me a lot more confidence that it's working as intended.
+1. I managed to dig myself most of the way out of the struggles I was dealing with during the last sprint. Even though mountains aren't going great, I've got a reasonable implementation strategy for the map that should hopefully be sufficient.
 
 ## What could be improved?
+1. 
