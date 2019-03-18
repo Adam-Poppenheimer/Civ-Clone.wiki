@@ -64,6 +64,10 @@ Throughout the whole process, I was filling out missing unit tests and covering 
 1. I've settled on a reasonable and probably permanent solution to hills that does everything I need it to.
 1. I've substantially increased the test coverage of my rendering code, which has given me a lot more confidence that it's working as intended.
 1. I managed to dig myself most of the way out of the struggles I was dealing with during the last sprint. Even though mountains aren't going great, I've got a reasonable implementation strategy for the map that should hopefully be sufficient.
+1. Once I got point orientations and contours worked out, alphamaps were quite straightforward to implement and have given me very little trouble.
+1. I've made enough progress that the end of river development is finally in sight. I just need to resolve mountains and figure out river surface elevation and I should be done.
 
 ## What could be improved?
-1. 
+1. I haven't been organizing my work very well for the past few sprints. Tasks are no longer separated into concise, self-contained issues, which makes development a lot more difficult. I need to return to my original development process, carefully defining the issues I need to resolve and separating them into manageable chunks.
+1. I think I've really messed up task prioritization for the past sprint or two. I spent a lot of time worrying about small problems in mountains while ignoring the much larger problems of cultural boundaries, visibility, exploration, and poor performance. I need to return to work prioritization, to iterative development of various elements of the codebase. Particularly, I should only flesh out a particular problem until it's a good enough state that it's no longer a top priority, and then immediately switch over to something else. That should be much easier now that the architecture of map rendering is in a better place.
+1. I ended up losing a large chunk of work to morale issues. This was caused largely by external factors, but also by slow progress on rivers and a lack of scheduled tasks that were important but relatively easy. I should consider slotting in a bit of easier work so I've got something easier to fall back on when I'm not feeling particularly great. That way I can stay productive even when I don't have the will to grapple with the hardest problems left in the project.
