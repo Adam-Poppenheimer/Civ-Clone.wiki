@@ -71,3 +71,5 @@ The last thing I did was to ensure that my Terrain chunks all have the correct n
 1. I figured out (to a reasonable degree of accuracy) how to conform meshes to my terrain, which will prove very useful for a number of future graphics tasks.
 
 ## What could be improved?
+1. It's becoming clear that I can't resolve things like culture with triangulation. By far the most efficient solution will be to burn culture into the terrain mesh itself, thereby shedding triangles. The same can probably be said of visibility, exploration, roads, and perhaps marshes and flood plains, though probably not of farmlands.
+1. I should figure out how to assign data textures to individual meshes so I can use them to render important data onto the mesh, since they're a far more efficient way of visualizing things that need to conform to the mesh.
