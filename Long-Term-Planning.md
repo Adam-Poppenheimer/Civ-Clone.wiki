@@ -1,23 +1,21 @@
 # Likely next steps
-   * Natural and curving rivers that interface with standing water properly
-   * Exploration
-   * Visibility
-   * Culture boundaries that interact with water, rivers, and the terrain mesh properly
+   * Roads
    * A better way of displaying farmland
+   * Marshes
+   * Flood plains
+   * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
 
 # What I Expect in a Finished Product
 1. Graphics
-   * Culture boundaries that interact with water, rivers, and the terrain mesh properly
-   * Natural and curving rivers that interface with standing water properly
+   * Roads
    * Marshes
    * Flood plains
-   * Exploration
-   * Visibility
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
    * Oases
    * A better way of displaying farmland
    * Coastlines
+   * Borders that respond more sensibly to standing water.
    * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
    * Rivers that flow properly.
    * River estuaries into standing water that handle a river's flow gracefully.
@@ -32,7 +30,6 @@
    * Modified appearance when a resource is being extracted by an improvement.
 1. Improvements
    * Models for improvements that look like what they are.
-   * Some sensible way of displaying farms.
    * Icons for various improvement types.
 1. Diplomacy
    * 
@@ -44,8 +41,6 @@
    * Numeric indicators for the number of turns it'll take for a unit to move to a particular cell.
    * The ability to spend gold to upgrade units into their more modern equivalents.
 1. Civilizations
-   * Making sure that barbarians ignore resources, happiness, and golden ages, and anything else that doesn't apply to 
-     them.
    * A full implementation of the barbarian AI.
 1. Technologies
    * 
@@ -67,7 +62,7 @@
 1. Documentation
    * Documentation for map generation's goals and high-level design.
    * Documentation explaining the goals and architecture of triangulation.
-   * Unit tests covering the MapGeneration namespace.
+   * Unit tests covering map rendering.
    * A thorough analysis of the sorts of documentation and unit testing the codebase still needs.
 
 
