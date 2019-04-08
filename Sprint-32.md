@@ -11,13 +11,40 @@
      a texture and then sampling that texture in the fragment program of my terrain shader. I'm imagining the following 
      process. Place a camera over a chunk and align it so that its frustrum hugs the boundaries of the chunk tightly. Then 
      render the basic triangulation for that culture (the one that only conforms to contours) and just the culture, 
-     ignoring everything else, and place that render into a fairly high-resolution texture. That effectively bakes the 
-     Then figure out how to hand a particular MapChunk its corresponding culture texture so that its fragment program can 
-     override the terrain if there's something rendered to the culture texture.
+     ignoring everything else, and place that render into a fairly high-resolution texture. Then figure out how to hand a 
+     particular MapChunk its corresponding culture texture so that its fragment program can override the terrain if 
+     there's something rendered to the culture texture. There are a few problems with this construction that'll need to be      
+     addressed. First is the large number of textures this will force me to load, since every chunk will need to have 
+     several textures, and those textures will need to have a fairly large resolution. The second is the need for material 
+     instancing, since each terrain object will need its own reference textures and thus each material will require 
+     different inputs. The standard terrain shader disables material instancing by default, possibly for a very important 
+     reason. There might also be something fancy I can do with stencils. I could do a dead-simple render pass for culture, 
+     roads, etc that sets a specific value in the stencil buffer, which I can then interpret to decide how to overwrite 
+     the texture in a particular fragment. I have no idea how I'd communicate alpha or color that way, though.
 1. Coming up with a reasonable triangulation for farmland is a perennially difficult task and can't be deferred any longer. Past attempts have been difficult and unproductive. If I can't come up with something new and useful, farms will continue to look very poor, which will be a huge problem for the game's visual aesthetics.
+   * I don't think there's a clever resolution to this problem. I'll just have to try a lot of things. One thing I've 
+     fixated on the past is the idea that farms need to be handled on a per-cell basis. It's possible that resolving farms 
+     on a per-cluster basis will be more useful. I'm imagining an algorithm where I divide all cells with farmland into 
+     contiguous blocks of farmland, then attempt to seed those blocks with a grid of points, from which I can create the 
+     quads of the farm proper. That's something I can try, at least.
 1. My original marsh solution made use of my old water solution. This was fine when my water calculations were straightforward, but might not well with the more complex water I'm now using.
+   * The use of water with waves was probably unnecessary. I bet I can get away with splotches of a shiny texture that 
+     looks like water. Applying splatmaps to my terrain shader seems like a weak play, though if I'm planning on creating 
+     the mesh as its own texture that might not be necessary.
 1. If I build roads in a naive, case-based fashion, I'll end up having a completely unwieldy number of cases, given the sheer number of possibilities a roaded cell might exhibit. That'll make things hard to unit test and unpleasant to maintain.
+   * I might be able to resolve roads by selecting pairs of edges that require roads (so where both cells have roads) and 
+     then using that to draw out my Bezier spline. If we're rendering the roads for the whole map all at once, I can 
+     imagine building a data structure that contains all of the cell edges that should have roads but don't. I can then 
+     take a random cell with unfinished edges, start a spline there, and drive that spline through valid edges until I 
+     reach a reasonable endpoint, removing unfinished edges from my data structure along the way. I can give preferential 
+     treatment to edges farther away from the last edge the spline passed through, to make straight roads more common. 
+     This seems like a reasonable construction, and one without a lot of cases. Though I suspect it'll end up being a lot 
+     more complicated than I'm making it out to be.
 1. While it would be reasonable to represent roads as splines, if I use the same pattern as rivers I'll end up with a large mesh that crosses chunk boundaries, which could be a problem for refreshing and chunk disabling. Given the likelihood of high triangle count (especially if I use conforming meshes for roads) that could lead to performance issues.
+   * Rivers have the same potential problems, though they haven't manifested these issues yet. This shouldn't be much of a 
+     problem if I bake roads into textures. And even if I conform them to the mesh, there are probably ways of disabling 
+     individual meshes within a single HexMesh that'll serve my chunking needs acceptably. At the very least this seems 
+     like a minor problem compared to other issues that might not be relevant in a few weeks. I'll defer my worry.
 
 # Review
 
