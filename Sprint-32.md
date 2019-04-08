@@ -45,6 +45,11 @@
      problem if I bake roads into textures. And even if I conform them to the mesh, there are probably ways of disabling 
      individual meshes within a single HexMesh that'll serve my chunking needs acceptably. At the very least this seems 
      like a minor problem compared to other issues that might not be relevant in a few weeks. I'll defer my worry.
+1. A whole bunch of mountain constructions have produced mediocre results. It's likely that mountains will continue to eat up lots of time, and I might burn away a decent chunk of the sprint if I'm not careful.
+   * Mountains should already be deprioritized since I have a functional solution at the moment. And I've got a few ideas 
+     for improving the appearance of mountains near rivers. Namely, I'm thinking about using the incircle to inform 
+     mountain peak/ridge weights in the face of complex contours. I've got a slightly better idea of what was going wrong 
+     now that I've given it some thought.
 
 # Review
 
