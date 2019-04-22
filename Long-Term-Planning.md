@@ -1,5 +1,14 @@
 # Likely next steps
-   * 
+   * A startup time for a Tiny map at max player count of no more than 45 seconds.
+   * A startup time for a Small map at max player count of no more than 45 seconds.
+   * A startup time for a Standard map at max player count of no more than 45 seconds.
+   * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
+   * A better distribution of trees in forests and jungles.
+   * Features for farms.
+   * Features for oases.
+   * Better riverbank textures that have smooth contours but don't require an excessive alphamap resolution.
+   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
+     area.
 
 # What I Expect in a Finished Product
 1. Graphics
@@ -10,6 +19,10 @@
    * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
    * Rivers that flow properly.
    * River estuaries into standing water that handle a river's flow gracefully.
+   * A better distribution of trees in forests and jungles.
+   * Features for farms.
+   * Features for oases.
+   * Better riverbank textures that have smooth contours but don't require an excessive alphamap resolution.
    
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
@@ -50,6 +63,12 @@
    * Turn-changing sounds.
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
+1. Performance
+   * A startup time for a Tiny map at max player count of no more than 45 seconds.
+   * A startup time for a Small map at max player count of no more than 45 seconds.
+   * A startup time for a Standard map at max player count of no more than 45 seconds.
+   * A startup time for a Large map at max player count of no more than 45 seconds.
+   * A startup time for a Huge map at max player count of no more than 45 seconds.
 1. Documentation
    * Documentation for map generation's goals and high-level design.
    * Documentation explaining the goals and architecture of triangulation.
