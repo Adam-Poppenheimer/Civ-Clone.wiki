@@ -52,6 +52,17 @@
      now that I've given it some thought.
 
 # Review
+I began the sprint by fixing some major bugs I'd introduced in the last sprint. The first was preventing culture from displaying, the second destroying rivers through LOD changes that simplified the triangulation of rivers too quickly. I spent several hours working through these before moving onto the new.
+
+After resolving these bugs I started on the biggest result of the sprint, something I've been calling Terrain Baking. I ended up following the strategy presented in risk mitigation to pre-calculate the results of my culture triangulation, store the data in a texture, and then use that texture to alter my terrain. This turned out to be a very complex but very effective technique.
+
+I ended up creating a TerrainBaker class to satisfy this purpose not just for Culture but later for roads, marshes, oases, and farmland. This class uses an orthographic camera to render bake targets from above and then stores the frame in a pair of RenderTextures: one for land and one for water. That process turned out to be fairly complex because I needed to prevent certain textures (like Farmland) from rendering on top of water and also needed to prevent them from rendering on the land beneath the water. The current design uses several render passes to handle this.
+
+Assigning individual textures to my materials turned out to be fairly simple. My worries about material instancing turned out to be unfounded because my Terrains are already incapable of using them. Material instancing only works on sets of identical meshes that differ only by transforms and per-vertex data like UVs or color. Since my meshes will never follow that, they can never make use of material instancing. So I opted to simply create new runtime instances of my Terrain and Water materials for each chunk and manually attach new RenderTextures to them. I don't yet know if that's an inefficient play since I haven't gotten to explore this system in a production environment, but it seems like it's not causing problems at the moment.
+
+The shaders for my various objects simultaneously became simpler and more complex. I was able to resolve visibility and exploration from all of the meshes I baked into the Terrain, since visibility is already being handled by the Terrain shader. That reduced the per-fragment math burden considerably. But the strange nature of my render also required me to venture into spaces I hadn't explored much before. Z testing, blending behavior, and the stencil buffer all became important aspects of these shaders, especially once I started baking all of my terrain-conforming meshes to a single texture. The blending behavior in particular has proven troubling and is remains unfinished.
+
+
 
 # Retrospective
 
