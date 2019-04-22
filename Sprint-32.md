@@ -74,10 +74,27 @@ Textures and colors proved to be somewhat troublesome for my farm solution, and 
 
 After declaring my farmland solution acceptable for now, I moved onto another issue that'd been causing me problems for a while: MapChunk refreshing. My original solution was incredibly inefficient since it forced unnecessary recalculations whenever anything changed. It also revealed details of map rendering to other parts of the codebase that ended up causing undesirable coupling. So I completely revamped how refreshing works. I removed all refresh methods from IHexCell and created a single Refresh method on MapChunk that accepts a TerrainRefreshType flag and creates separate coroutines for each type of refresh. I then created a TerrainRefreshResponder class that listens to the simulation and requests only the necessary refresh operations.
 
-This process has vastly increased the efficiency of a lot of different operations. Changing terrain and shape is still fairly inefficient, and rivers remain painfully slow. But creating cities, expanding culture, adding roads, improvements, refreshing visibility and exploration, rendering farms, and adding marshes and oases are now much faster, mostly because they don't force an update of the underlying Terrain object any longer.
+This process has vastly increased the efficiency of a lot of different operations. Changing terrain and shape is still fairly inefficient, and rivers remain painfully slow. But creating cities, expanding culture, adding roads, improvements, refreshing visibility and exploration, rendering farms, and adding marshes and oases are now much faster, mostly because they don't force an update of the underlying Terrain object anymore. More work'll need to be done to improve the efficiency of alphamap and heightmap calculations.
+
+After dealing with the refreshing problem I attended to the last major game elements that haven't been rendered yet: flood plains, marshes, and oases.
+
+I ended up using my riverbank solution to trivially create a fairly mediocre solution for flood plains. It's become clear that I should be baking riverbanks into the terrain the same way I bake Farmland, so that I can get a reasonable resolution without having a gigantic and expensive alphamap. But that's being deferred for the future.
+
+Marshes were somewhat more complex but still fairly simple. The triangulation hearkened back to the Hex Map Guide, and the shader I used followed a similar logic to what I had before. However, working through marshes revealed some errors in how I'm blending the various contributions to my bake texture. Using the alpha channel as both a weight for my Terrain shader and a method for blending fragments with each-other seems to have led to problems. I had encountered problems with roads, as well, but the semi-transparent nature of marshes exacerbated this issue considerably. I'm still trying to figure out how to blend the alpha and colors of Culture and marshes, and that will likely be a task of some priority in the next sprint.
+
+Oases turned out to be fairly simple. I created a triangulated circle for the water, a larger one for the verdant land around it, and then perturbed the vertices to get something more natural-looking. I'll almost certainly continue to tweak it, particularly to add trees and specularity, but I got it to an acceptable state in less than two hours.
  
 # Retrospective
 
 ## What went well?
+1. I once again have some visual representation for every significant aspect of the simulation. While not all of them are stellar, my graphics overhaul is now content complete, though it's not finished yet.
+1. My terrain baking process, while presenting some vexing challenges, has proven incredibly useful. It's vastly decreased the render and triangle-count burden of adding new elements to the map and has allowed me to simplify lots of shaders and triangulation strategies.
+1. I've finally managed to resolve the bulk of the farmland issue which has been vexing me for months. Everything else is either a matter of refinement on the basic system.
+1. Though I've a long way to go, I've made a lot of substantial performance improvements just by performing more intelligent refresh operations. I've confidence that I can continue to improve refreshing speed to make map editing and map generation more responsive.
 
 ## What could be improved?
+1. Now that the new graphics system is content-complete, I need to start attending to performance much more carefully. I need to start rendering maps, testing memory and GPU requirements, and figuring out how long my load times are and how to get them to a more reasonable place.
+1. I need to come up with a better way of blending textures in the bake textures. The current method is spotty to say the least. Probably I need to go check out blending of multiple transparent objects and see what folks have to say.
+1. It has been a long time since I've checked my map generation. I need to start leading development with the results of my map generation, ensuring that my graphics system loads maps in a reasonable amount of time, has a reasonable framerate, and handles exits and restarts properly on all of the map sizes I've flagged.
+1. I can't solve the requirements of riverbeds and flood plains by increasing the resolution of my alphamap. Instead, I need to render riverbeds in the bake texture so that I can get a higher resolution and more control.
+1. My improvements to the graphics engine have largely ignored features, which are now in a fairly mediocre state. I should spend some time changing the distribution and rendering strategy of my features to better account for the needs of the game.
