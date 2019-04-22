@@ -1,19 +1,10 @@
 # Likely next steps
-   * Roads
-   * A better way of displaying farmland
-   * Marshes
-   * Flood plains
-   * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
+   * 
 
 # What I Expect in a Finished Product
 1. Graphics
-   * Roads
-   * Marshes
-   * Flood plains
    * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
      area.
-   * Oases
-   * A better way of displaying farmland
    * Coastlines
    * Borders that respond more sensibly to standing water.
    * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
