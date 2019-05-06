@@ -71,10 +71,30 @@ As the new point orientation subsystem was coming online, I also did what I coul
 
 The end result of this was a vast increase in performance and reduction in memory allocations. I managed to get Tiny maps generated and rendered in a much more reasonable amount of time and cut huge amounts of unnecessary memory allocations out of the codebase. But it wasn't nearly enough. There was still much to be done.
 
-I also attended to
+From there, I started working on smaller, more specific performance improvements.
+
+I spent a bit of time improving the terrain baking process by using a single TerrainBaker object for all of my MapChunks rather than a baker per chunk. This ended up saving me the cost of a bunch of cameras and RenderTextures and generally made the codebase a bit cleaner.
+
+After that, I spent some more time profiling to get a better idea of where my expenses came from. I made a few small improvements before trying to make map generation (rather than map rendering) run faster. Particularly I was looking to reduce heap allocations, since those are quite expensive. I made some progress by reducing the incidence of Linq queries and making relatively small changes to things like HexGrid.GetNeighbor().
+
+At some point I realized that there was no reason for me to store orientation and weight textures for each MapChunk. I saved a fair amount of memory by changing orientation and weight refreshing to make use of two textures for the entire map. I did the same for the meshes, which are now cleared and rebuilt repeatedly so that only two meshes are ever in use.
+
+The final issue I addressed was a combination between performance and appearance. Mountains haven't looked good for quite a while now, and at some point I realized that mountain heightmap generation was a slow and allocation-heavy section of the codebase. I decided to improve the efficiency and appearance of mountains at the same time. This required me to redo how I was triangulating my orientation and weight meshes so that I was properly taking rivers into account.
+
+At some point I completely rebuilt the refresh system of MapChunk, creating a much cleaner architecture that prevents redundant terrain bakes and doesn't resort to WaitForEndOfFrame yields to sequence various refresh types. It also hides implementation details from the rest of the codebase, which has helped with the architecture of map rendering.
+
+I also added something I've been somewhat humorously calling a Duck Texture, which is a relatively simple gradient I've created around rivers. The intent is to interpolate between hill or mountain textures and flatland textures, going from full mountains to full flatland as the heightmap samples get closer to rivers. While the construction of the Duck Texture was fairly involved, it ended up producing very good results. Hills and mountains are now much simpler and transition into rivers in a fairly smooth and natural-looking way. I'm also thinking I can use the Duck Texture to smooth the transition between hills/mountains and water, though that's a task for another day.
+
+The end result of this sprint was some major performance improvements and a lot of learning. All forms of painting are much more responsive. Things like roads can be added with almost no delay, and even large heightmap changes happen much faster. However, there's still much to do and much to improve. I'm a long ways away from building a Huge map in under a minute. I still have severe memory requirements, expensive calculations, lots of memory allocations, and all sorts of things that need to be made better.
 
 # Retrospective
 
 ## What went well?
+1. I have vastly increased the efficiency of my codebase, cutting out tons of unnecessary slack and inefficient calculations.
+1. I managed to fix the weird refresh paradigm I was using, replacing it with something much cleaner, much more correct, and much easier to understand.
+1. I've learned a ton about heap allocation in C#, particularly about common pitfalls and how to avoid them. Those lesson will be of great importance in the future.
+1. I think I've finally got a reasonable, low-case solution for mountains, hills, and rivers. In fact, the whole process of performing calculations through rendering seems to be helping if-then-else overuse more generally.
+1. The Duck texture ended up being a really smart solution to the hill/mountain-to-river transition problem and will probably be useful for solving the hill/mountain-to-ocean problem, as well.
+1. I've improved the implementation and use of alphamaps so much that they're now no longer a performance bottleneck of any kind. I brought it from a huge expense to a performance footnote over about two weeks.
 
 ## What could be improved?
