@@ -55,6 +55,23 @@
 1. My texture baking currently has very large memory requirements that'll expand enormously with the size of the map. It's entirely possible that my computer won't have enough RAM to run the game on its largest map setting, which cannot stand in a final product.
 
 # Review
+I began the sprint by getting map generation up and running again. There were several crashing bugs I encountered, but I managed to resolve them within a few hours and get to performance profiling. As soon as I started generating maps, I immediately became aware of the enormity of my performance issues. At first I could not generate Tiny maps with my profiler attached. The memory requirements were so huge that my computer ran out of RAM and crashed. I had to create another, smaller size just to profile map generation at all.
+
+Once I did that I learned some important things. As expected, alphamap and heightmap calculations represented the overwhelming majority of the processing burden for map rendering. The vast majority of that came from point orientation calculations, which were incredibly inefficient. Memory use was largely being dominated by bake textures. But I was also experiencing huge heap allocations on the order of several gigabytes for my scripts, an unusual discovery indeed.
+
+After profiling, I started trying to improve PointOrientationLogic's performance, as well as the performance of its helper classes. I spent a few hours trying to improve the design I currently had before realizing I needed to throw it away and come up with something completely new. This led me to a very curious idea. Instead of generating PointOrientationData through geometry in the CPU, I decided instead to represent cell indices, sextants, and weights visually through colored meshes, render those meshes to textures, and then sample those textures to produce orientation data. That way I can use the graphics card to perform my triangle-heavy orientation calculations and reserve the CPU for other things.
+
+This turned into a multi-day ordeal that caused extensive changes to my map rendering system. It turns out trying to solve geometry problems with rendering is quite difficult. But I very slowly started building point orientation up again from scratch, first handling non-river cases, then trying to incorporate rivers, then handling weights properly.
+
+As I was dealing with the new render-based orientation subsystem, I was also searching for more mundane ways of reducing CPU costs and memory allocations. This led me to a couple of places. I saved a lot of memory by avoiding additional instantiations of PointOrientationData. Instead of creating a new object for every sample of the heightmap, I opted to reuse the same object over and over again. That saved a lot of memory. I did a similar thing for alphamaps, reusing the same small set of float[] arrays instead of instantiating new ones, and that dropped allocation significantly.
+
+I also learned a lot about major sources of heap allocation. Boxing and unboxing is apparently a real source of problems, as are Linq queries. Most unusual however was a relatively innocuous error that ended up costing me over two gigs of allocations. It turns out the way in which I was accessing certain collections (particularly ReadOnlyCollections) was creating millions of unnecessary ReadOnlyCollection objects.
+
+As the new point orientation subsystem was coming online, I also did what I could do address the texture memory issue. This mostly involved fiddling with configuration variables to change the resolution of my textures and my alphamaps so that I wasn't using excessively large textures. This, too, helped a lot, though I could only push that so far before it started to degrade visual quality. I did manage to halve the resolution of my alphamap, however, particularly once I started using my bake texture to render riverbeds.
+
+The end result of this was a vast increase in performance and reduction in memory allocations. I managed to get Tiny maps generated and rendered in a much more reasonable amount of time and cut huge amounts of unnecessary memory allocations out of the codebase. But it wasn't nearly enough. There was still much to be done.
+
+I also attended to
 
 # Retrospective
 
