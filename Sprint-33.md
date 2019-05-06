@@ -92,9 +92,15 @@ The end result of this sprint was some major performance improvements and a lot 
 ## What went well?
 1. I have vastly increased the efficiency of my codebase, cutting out tons of unnecessary slack and inefficient calculations.
 1. I managed to fix the weird refresh paradigm I was using, replacing it with something much cleaner, much more correct, and much easier to understand.
-1. I've learned a ton about heap allocation in C#, particularly about common pitfalls and how to avoid them. Those lesson will be of great importance in the future.
+1. I've learned a ton about heap allocation in C#, particularly about common pitfalls and how to avoid them. Those lessons will be of great importance in the future.
 1. I think I've finally got a reasonable, low-case solution for mountains, hills, and rivers. In fact, the whole process of performing calculations through rendering seems to be helping if-then-else overuse more generally.
 1. The Duck texture ended up being a really smart solution to the hill/mountain-to-river transition problem and will probably be useful for solving the hill/mountain-to-ocean problem, as well.
 1. I've improved the implementation and use of alphamaps so much that they're now no longer a performance bottleneck of any kind. I brought it from a huge expense to a performance footnote over about two weeks.
 
 ## What could be improved?
+1. My terrain bake textures are currently taking up a huge amount of memory. If I'm ever to get this solution working for large map sizes, I need to reduce the memory footprint of these textures enormously. Probably some combination of compression and the freeing-up of textures when their chunks aren't visible will be paramount.
+1. The way in which I'm blending my bake textures is in need of improvements. I need to find better ways of dealing with multiple transparent meshes and of blending together their contributions.
+1. My codebase is now spending a lot of effort performing culling on meshes that are outside of the bounds of various cameras. Culling is now a significant chunk of the performance costs of map rendering, particularly for texture baking. I need to figure out how to enable and disable my chunks so I don't waste resources on chunks that could not possibly contribute to a render or to the final scene itself.
+1. HexGrid is still too entangled with the MapRendering namespace. I need to separate out some of its components into a GameMap class or something of that nature to maintain separation of concerns.
+1. The diminishing returns on performance improvements could make it very difficult to get all the way to huge maps with my current implementation. I should be on the lookout for more drastic re-implementations that might improve performance.
+1. The nature of my heightmap and alphamap calculations might make limited multithreading possible, since heightmap samples can be calculated independently of each-other and of the game object hierarchy. I should look into multithreading to make more efficient use CPU resources.
