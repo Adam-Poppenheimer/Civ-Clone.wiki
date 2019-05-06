@@ -23,8 +23,23 @@
      do some more research on semitransparent blending. The fact that I'm blending over a clear background might 
      complicate things, but surely that's been done before.
 1. Multi-threading seems like a very good way of using CPU resources more efficiently and decreasing load times. But I've only engaged in the most trivial multi-threading tasks before. Given Unity's lack of support for the operation, adding parallelism to the codebase could open up a whole can of worms that I'm not equipped to deal with.
+   * Apparently, Unity does have a job system for doing somewhat safe multithreading tasks. That was introduced in the 
+     2018 version, so I don't think I have it in my current version, but I could always try updating. I can also make use 
+     of standard .Net threads, though that incurs some extra difficulties. Regardless of the difficulty, multithreading is 
+     a very important aspect of programming and I really ought to know how to do it. I can use this performance bottleneck 
+     as a learning experience, perhaps.
 1. Optimization is a game of diminishing returns, especially if I'm hacking away at the same basic plans the entire time. It's entirely possible that my current implementation cannot be optimized to get it where I want to go. And if that happens, I'm not sure what I'll do.
+   * Even at this stage, with my current architecture, I have a bunch of ideas for reducing memory usage and processing 
+     time. Compression, null bake textures, and multithreading alone are major potential sources of improved performance. 
+     I highly doubt I'm about to run out of things to improve. If I do start running out of avenues of improvement, I can 
+     always try reducing visual quality or trying completely new approaches. I'm sure there are others who've put lots of 
+     thought into large, procedurally-generated terrains at runtime. Most of those focus on generating natural-looking 
+     maps, but maybe I can take some lessons from their approaches.
 1. Processing bake textures takes a lot of time, since I have to use ReadPixels() to pull data into the CPU. While switching to a compressed format might save memory, it'll probably also increase the burden on the CPU, which will increase the time it takes to load the game. That'll increase the need for multi-threading, which'll increase the complexity of the codebase. Compression could end up being so expensive as to not be worth the memory savings, especially if the level of compression is fairly modest.
+   * Right now memory is the big bottleneck. Slow load times are not as big of a problem as the game crashing the whole 
+     system. I feel like I have more room at the moment to change CPU performance than I do with memory performance. I can 
+     imagine multithreading making the game run faster, but I cannot imagine how I'd make terrain baking work without lots 
+     of textures. Taking burdens from main memory and placing them on the CPU is probably an acceptable tradeoff.
 
 # Review
 
