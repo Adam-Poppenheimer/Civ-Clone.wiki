@@ -2,13 +2,6 @@
    * A startup time for a Tiny map at max player count of no more than 45 seconds.
    * A startup time for a Small map at max player count of no more than 45 seconds.
    * A startup time for a Standard map at max player count of no more than 45 seconds.
-   * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
-   * A better distribution of trees in forests and jungles.
-   * Features for farms.
-   * Features for oases.
-   * Better riverbank textures that have smooth contours but don't require an excessive alphamap resolution.
-   * A visual indication of how big a city is, with higher-population cities having more buildings spread across a larger 
-     area.
 
 # What I Expect in a Finished Product
 1. Graphics
@@ -16,13 +9,12 @@
      area.
    * Coastlines
    * Borders that respond more sensibly to standing water.
-   * Mountains with ridges and rough surfaces that back away from rivers in a natural-looking manner.
+   * Mountains with ridges and rough surfaces.
    * Rivers that flow properly.
    * River estuaries into standing water that handle a river's flow gracefully.
    * A better distribution of trees in forests and jungles.
    * Features for farms.
    * Features for oases.
-   * Better riverbank textures that have smooth contours but don't require an excessive alphamap resolution.
    
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
