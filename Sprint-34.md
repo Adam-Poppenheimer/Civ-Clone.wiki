@@ -42,6 +42,21 @@
      of textures. Taking burdens from main memory and placing them on the CPU is probably an acceptable tradeoff.
 
 # Review
+This sprint got off to a fairly good start. Using texture compression turned out to be very easy and very effective. It immediately shaved off about 2 gigs worth of memory usage on relatively small map sizes, and will likely save even more for larger ones.
+
+Immediately after that, I made another major improvement to memory usage by permitting variable bake texture sizes. I ended up creating several size categories, though I think most of them were not very important. Using 0x0 textures for chunks that had no need for baking, however, saved another large chunk of memory.
+
+With these two changes, memory became a much smaller bottleneck. It's not clear if I'll need to implement additional memory-saving measures at the moment, since I don't know how my implementation will work for large and busy maps. But memory stopped being the main concern within the first few days of the sprint.
+
+After resolving these memory problems, I turned my attention to multi-threading my heightmap calculations. My original plan was to upgrade to Unity 2019 and make use of the Jobs system. So I began to upgrade my project to the newest version of Unity. What followed was a week and a half of frustration. At first I was simply making changes to my code to facilitate multi-threading, like reusing PointOrientationData on a per-chunk basis rather than using the same object for the whole map. But that relatively productive work quickly disappeared into a morass of compatibility issues, plugin conflicts, assembly reference errors, and tool-fighting. Most of my time was spent trying to get the program to compile or getting my tests to work or getting various things to talk to each-other. This culminated in a problem with Visual Studio that forced me to download a utility designed to uninstall intransigent VS installs. I lost a full day to the VS uninstall process.
+
+But I was making progress in between fighting my tools. At first I tried to apply my heightmap calculations to Unity's Jobs system. But it turns out the restrictions Jobs have made using it for heightmaps very difficult. Even if I could've managed it, it would've created a horrible and messy architecture, and one that requires a ton of data duplication. Unless the Burst compiler is pure magic, it's not even clear to me that using Jobs would've been that efficient.
+
+Instead, I opted to use my new access to .Net 4.X and tried implementing heightmaps through Tasks. I ended up building a fairly simple multi-threading plan that still takes chunks one at a time but processes columns of samples in parallel. Even this simple change was enough to drastically improve the performance of my heightmap calculations to the point where they're not the major bottleneck any longer. And working in that space (plus the research I did concomitant with the sprint) has given me ideas as to how I could improve performance even further. Working more carefully to let the render thread and the CPU work at the same time, for instance, will likely improve performance substantially.
+
+Preliminary results suggest that the changes I've made have finally dropped my Tiny load times below the target of 45 seconds, as well. I'm not fully convinced that this is true at the moment, but performance has definitely increased so much that I'm ready to move on to larger map sizes.
+
+There was a lot of wasted time in this sprint, some of it wasted by tools, others of it wasted by exasperation. It was far from an efficient use of time. But it also produced fairly substantial results. So overall I'm not sure what to think about it.
 
 # Retrospective
 
