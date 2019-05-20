@@ -61,5 +61,14 @@ There was a lot of wasted time in this sprint, some of it wasted by tools, other
 # Retrospective
 
 ## What went well?
+1. I've vastly increased the memory efficiency of my game, that it now looks like I'll be able to handle fairly large map sizes without crashing my computer.
+1. I've successfully upgraded my project to the latest version of Unity, which gives me access to all sorts of fancy tools that I didn't have before. That should make development (in the long run) a lot smoother.
+1. My architecture for heightmap and alphamap calculations has proven very tolerant to the requirements of multi-threading. It didn't take many changes to get basic multi-threading of heightmap calculations in place (at least using .Net solutions), which implies that I was onto something when I made all of my heightmap calculations independent of each-other.
+1. I have managed to get any amount of multi-threaded code working. While not a major accomplishment in and of itself, it's an important first step. And I learned a lot while writing those handful of lines.
+1. Heightmaps are now running much more quickly, and I still have ideas for making them run even faster.
+1. I think I've managed to improve the directory structure of the project. There are a lot fewer redundant folders and the structure I have seems cleaner and easier to navigate.
 
 ## What could be improved?
+1. I need to be a lot more careful when doing big version switches like this in the future. I have no doubt that there are still a ton of bugs in my codebase related to the version change, and I have little way of knowing what they are.
+1. I spent a lot of time flailing about with my tools because I wasn't thinking carefully about what exactly was broken and what I needed to do. The VS uninstall debacle came about because I was convinced I needed to manually compile the source of Moq when in fact all I needed was the latest DLL. I burned a day and a half doing something more easily done by downloading a NuGet package and moving a DLL from one folder to another.
+1. With the heightmap code more under control, rendering and map generation are now becoming the main bottlenecks to performance. Rendering is most likely slow because the CPU and GPU are waiting on each-other, which is sub-optimal. That'll need to be fixed. More worrisome is map generation, which was not made with multithreading in mind at all. I'll have to take another look at that section of the codebase and see if I can make improvements to its architecture.
