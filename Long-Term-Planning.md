@@ -2,6 +2,8 @@
    * A startup time for a Tiny map at max player count of no more than 45 seconds.
    * A startup time for a Small map at max player count of no more than 45 seconds.
    * A startup time for a Standard map at max player count of no more than 45 seconds.
+   * A startup time for a Large map at max player count of no more than 45 seconds.
+   * A startup time for a Huge map at max player count of no more than 45 seconds.
 
 # What I Expect in a Finished Product
 1. Graphics
