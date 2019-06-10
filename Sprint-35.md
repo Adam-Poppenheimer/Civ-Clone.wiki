@@ -35,6 +35,15 @@
      careful about land and water.
 
 # Review
+Unfortunately I waited a week between the end of this sprint and the beginning of its review process, that its events are not fresh in my mind.
+
+This sprint ended up being somewhat unfocused, though I did make some meaningful progress. Partway through the sprint it occurred to me that framerate is probably a bigger issue than map loading time, especially given how poor the framerate is currently. And so I started drifting into performance more generally.
+
+Before I did this, however, I continued to attend to setup times. I noticed that HexGrid.AttachChunksToCells was running incredibly slowly, taking 9-10 seconds on a small map and causing a huge amount of heap allocations. This turned out to be a dominant factor in the cost of map generation. This arose from a the naive method by which I checked for chunk/cell overlap. In an hour or two I managed to come up with a solution that much more carefully and intelligently paired chunks with cells. This ended up completely removing AttachChunksToCells as a performance bottleneck and substantially reduced the burden of map generation in general.
+
+After that, I spent 2 1/2 days working on better chunk refreshing. I noticed that my program was spending a tremendous amount of time waiting. Semaphore.WaitForSignal and other locking methods were a consistently large contribution to the cost of loading chunks. I figured this was caused by CPU/GPU locking and looked for ways to prevent it.
+
+This turned out to be quite a task. 
 
 # Retrospective
 
