@@ -45,8 +45,26 @@ After that, I spent 2 1/2 days working on better chunk refreshing. I noticed tha
 
 This turned out to be quite a task. I started out by modifying OrientationBaker so that multiple chunks could be refreshed at the same time. This required creating OrientationSubBakers that served the needs of individual chunks, and also required chunks to wait for their assigned SubBaker to finish before attempting to create their heightmap tasks. I also made use of AsyncGPUReadback to avoid hangs from things like ReadPixels().
 
+I then spent some time applying the new OrientationBaker paradigm to TerrainBaker so that multiple bake textures could be processed at once. That required a little bit more complexity because I needed to support multiple texture sizes, but ended up being fairly straightforward.
+
+After that, I noticed that TerrainBaker had a ton of unnecessary culling tasks to perform because it was trying to render all of the bake contributions from all of the chunks on the map. So I used a simple layering technique to reduce the cost of culling considerably.
+
+I ended the multithreading improvements by adding multithreaded alphamap calculations. This didn't take long, and it's not clear how useful it'll be given the relative ease of alphamap calculations. But hopefully it helps.
+
+By the time I'd done all this, my maps were loading much faster. It's hard to say yet if I've achieved my performance goals, since things are still changing often, but I definitely got Small maps loading in under 45 seconds and Standard maps around that time.
+
+After that, I started turning to the framerate problem, which had become the dominant problem with the codebase. I quite quickly discovered that culling was a huge expense, probably because I was trying to render every single terrain on the map all at once. With a bit of math I created an system that efficiently figures out which chunks are in the camera's frustum and which aren't. It enables everything visible and disables everything invisible. This helped considerably with culling.
+
+During this time, I started to realize that updating terrain materials was a huge per-frame expense. I spent a bunch of time trying to figure out why that is and came to a number of conclusions. First of all, the number of textures painted onto a given terrain have a huge impact on draw calls. Every 4 textures demands an additional draw call for every single vertex on the terrain. I already knew this, but I didn't know that was inducing material updates. So I reduced the number of textures in my terrains to 8 and improved performance a bit. I'd imagine I can reduce this cost even further by handing terrains only the textures they need for the structures they have, but that's future work.
+
+I also learned that there's a significant material-configuring overhead tied to the number of terrains. Apparently every new terrain needs to update all its splat materials, plus probably a bunch of other things, and that takes a lot of time. So I decided to double the dimensions of my terrain (and its supporting assets). That considerably improved per-frame performance, though I don't have a good grasp on how it might've affected other parts of the codebase.
+
+After the above work, I ended up with a much more performant codebase that's starting to narrow in on my performance targets. Unfortunately, map creation is now so complex and spread across so many frames that it's very difficult to figure out what's going on. I'll need to make major organizational changes if I want to get Huge maps under control. And towards the end of the sprint I was finding myself at a loss as to what I should be doing. The sprint often lacked focus and discipline, and while I made a lot of progress, I also wasted a lot of time by being confused and without guidance.
+
 # Retrospective
 
 ## What went well?
 
 ## What could be improved?
+1. I bet I can reduce the number of draw calls by handing Terrains only the textures they need. Doing so will complexify alphamap calculations considerably, but I think it'll be worth it if I can get some chunks (especially water-heavy ones) rendering in half the draw count.
+1. It occurs to me that I can probably change the heightmap resolution of different chunks based on the complexity of their features. Chunks that have only flatland and water don't need as much heightmap resolution as those with hills and mountains, which probably don't need as much as those with rivers. Reducing heightmap resolution will substantially reduce the cost of calculating heightmaps and rendering the resulting terrain, which would be a major win.
