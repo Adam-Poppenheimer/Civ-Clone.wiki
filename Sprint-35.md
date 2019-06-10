@@ -43,7 +43,7 @@ Before I did this, however, I continued to attend to setup times. I noticed that
 
 After that, I spent 2 1/2 days working on better chunk refreshing. I noticed that my program was spending a tremendous amount of time waiting. Semaphore.WaitForSignal and other locking methods were a consistently large contribution to the cost of loading chunks. I figured this was caused by CPU/GPU locking and looked for ways to prevent it.
 
-This turned out to be quite a task. 
+This turned out to be quite a task. I started out by modifying OrientationBaker so that multiple chunks could be refreshed at the same time. This required creating OrientationSubBakers that served the needs of individual chunks, and also required chunks to wait for their assigned SubBaker to finish before attempting to create their heightmap tasks. I also made use of AsyncGPUReadback to avoid hangs from things like ReadPixels().
 
 # Retrospective
 
