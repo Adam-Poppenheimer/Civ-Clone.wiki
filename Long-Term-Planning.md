@@ -1,9 +1,5 @@
 # Likely next steps
-   * A startup time for a Tiny map at max player count of no more than 45 seconds.
-   * A startup time for a Small map at max player count of no more than 45 seconds.
-   * A startup time for a Standard map at max player count of no more than 45 seconds.
-   * A startup time for a Large map at max player count of no more than 45 seconds.
-   * A startup time for a Huge map at max player count of no more than 45 seconds.
+   * Bugfixing for standard use cases.
 
 # What I Expect in a Finished Product
 1. Graphics
@@ -17,6 +13,7 @@
    * A better distribution of trees in forests and jungles.
    * Features for farms.
    * Features for oases.
+   * Proper riverbank textures.
    
 1. Cities
    * The ability to hover over values in the UI (like yield, happiness, etc) and get a breakdown of how they were 
@@ -58,8 +55,6 @@
    * Version tolerance for saved games and maps, so that old versions of saved games don't throw exceptions and are not
      immediately invalidated when small changes are made.
 1. Performance
-   * A startup time for a Tiny map at max player count of no more than 45 seconds.
-   * A startup time for a Small map at max player count of no more than 45 seconds.
    * A startup time for a Standard map at max player count of no more than 45 seconds.
    * A startup time for a Large map at max player count of no more than 45 seconds.
    * A startup time for a Huge map at max player count of no more than 45 seconds.
