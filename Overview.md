@@ -1,6 +1,7 @@
 # Implementation Decisions
 ## "Logic" classes
 ## "Canon" classes
+## "Responder" classes
 ## Configuration via ScriptableObjects
 ## Pointer Events For Game Elements
 ## Interfaces for dependencies used by a single class
@@ -50,12 +51,22 @@ Cities are constructed via the Factory pattern. The process is quite involved, s
 
 City makes use of something akin to the Template Method design pattern. It performs a number of operations by calling into more complex helper classes like IYieldGenerationLogic or IWorkerDistributionLogic to deal with the more detailed aspects of all that a city needs to do. This was done both to prevent City from falling into the God Object anti-pattern and to facilitate unit testing. Many of the interfaces in the City subsystem are helpers of this nature and possess a single implementation. 
 
-Cities also make use of a generic interface called ICityModifier<T> (and its corresponding CityModifier<T> implementation). There exist a number of game elements which can modify some of the many tasks a city performs. A connection to the capital city, social policies, buildings within the city and in other parts of its owning civ can all change things like growth rate or production. CityModifiers<T> are contained within the CityModifiers data structure. Determining the modifier for a particular city requires passing its interface into the modifier via the GetValueForCity() method. This separation was made to reduce the number of responsibilities the City class had, as the total number of modifiers is both high and subject to change (especially if the design were to be iterated upon).
+Cities also make use of a generic interface called ICityModifier<T> (and its corresponding CityModifier<T> implementation). There exist a number of game elements which can modify some of the many tasks a city performs. A connection to the capital city, social policies, buildings within the city and in other parts of its owning civ can all change things like growth rate or production. CityModifiers<T> are contained within the CityModifiers data structure. Determining the modifier for a particular city requires passing its interface into the modifier via the GetValueForCity() method. This separation was made to reduce the number of responsibilities the City class had, as the total number of modifiers is both high and subject to change (especially if the design were to be iterated upon). Not to mention that these modifiers were not core to the functionality of City. I'm not particularly satisfied with that modifier structure, however. It might be better modifiers to be data-driven rather than code-defined, so that hypothetical designers could add and make use of modifiers without changing the codebase. It was left as-is because there were higher priority things to work on.
 
 The larger subsystems of City are given dedicated namespaces and are described in more detail below. City also handles a number of smaller tasks less core to the subsystem: Determining whether a city is connected to its capital, determining its net happiness, figuring out line-of-sight, providing local promotions to newly-constructed units, and handling combat. Some of the things assigned to the City subsystem, particularly how combat is handled, might've belonged to the Unit subsystem, or to another subsystem altogether.
 
 ### Buildings
+Buildings are objects that exist entirely within cities. They're constructed using the city's production process and can provide bonuses to the city, the units produced from it, and the civilization as a whole. They can also provide specialist slots that citizens can work for yield.
 
+From a programmatic standpoint, Buildings are implemented as generic objects and constructed using the Factory pattern. IBuildingFactory defines a somewhat misleading Destroy method, as well, that sends BuildingDestroyed events that other classes can drop their references to them. The actual memory associated with the building, of course, is not deallocated until garbage collection.
+
+The Building class is actually a bit of a stub, acting as little more than a POD wrapping important information from the much larger IBuildingTemplate, plus a collection for WorkerSlots assigned by BuildingFactory. Buildings are particular instances based around their BuildingTemplates, who then describe the behavior that building exhibits. BuildingTemplate is implemented as a ScriptableObject whose interface exposes read-only fields to ensure the template is not changed during runtime. That structure ends up making it both longer and harder to read, since get-only interfaces have to be declared next to private fields with the [SerializeField] attribute. It's not clear if this pattern is a design flaw or simply an appropriate tradeoff for Unity's workflow.
+
+Programmatically, buildings can technically be moved from city to city via BuildingPossessionCanon, though the mechanics of the game itself don't support this.
+
+Buildings have lots of complex bonuses and placement restrictions, most of which are handled by various Logic classes within the subsystem. These Logic classes connect to many different parts of the codebase to check for things like world-uniqueness (for wonders), map resource requirements, certain types of terrain, technology prerequisites, adjacent rivers, and the like. These are handled through IBuildingRestriction, an interface that has several implementations to check if an IBuildingTemplate is valid on a given city with a given owner. These are used by the BuildingProductionValidityLogic class to decide if it is game-logically appropriate for a building to exist in a particular city.
+
+The notion of a Specialist, a slot from which a citizen can work, are also defined in buildings since only buildings have specialist slots.
 
 ### Distribution
 ### Growth
