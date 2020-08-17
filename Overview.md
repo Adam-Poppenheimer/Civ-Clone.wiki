@@ -21,7 +21,9 @@ There are currently 3 influence maps: AllyPresence, EnemyPresence, and Pillaging
 
 Ideally IInfluenceSource implementations should be order-independent to avoid bugs, though they are run in the order they're configured. Both UnitInfluenceSource and ImprovementInfluenceSource follow this pattern.
 
-Serving the influence maps, the AI subsystem also has a number of estimation tools, most notably UnitStrengthEstimator and UnitComparativeStrengthEstimator. 
+Serving the influence maps, the AI subsystem also has a number of estimation tools, most notably UnitStrengthEstimator and UnitComparativeStrengthEstimator. The former determines a unit's strength by comparing it to the current cutting-edge of units discovered by all civilizations, simulating combat between the real unit and the cutting edge. The latter does do through combat alone.
+
+The AI subsystem as a whole was designed to be as decoupled and extensible as possible, since major changes and additions to it were expected. Thus there are a sizable number of relatively small classes with dedicated interfaces that are used by only a single dependent.
 
 ## Barbarians
 Barbarians are treated as a civilization for in-game purposes but have special rules that make them impossible to defeat. Barbarians are controlled by a dedicated Barbarian player which currently runs last in the turn order.
