@@ -103,6 +103,14 @@ Yield generation is complicated by two things: modifiers to a city's yield (of w
 City centers suppress the WorkerSlot of the HexCell beneath them and instead generate income on their own. The base value is configured at design time. During runtime, it's modified by city and civilization yield modifiers, by whether the city is garrisoned, and also by the population of the city (every person provides a configurable amount of science per turn by default).
 
 ## Civilizations
+Civilizations are, as the name might suggest, another large and important subsystem in the game. The namespace isn't subdivided and consists largely of classes that implement specific gameplay features that don't have any particular relation to each-other besides happening at a civilization-wide scale.
+
+Civilizations have gold and culture stockpiles, as well as a queue of techs they're trying to discover. They own cities and units, whose ownership can be changed, and are based on a template that contains their name, color, and city names, as well as a flag to indicate whether it's the barbarian civ (which needs to be handled separately in certain cases). Civilizations have happiness, global promotions, free buildings it adds to its new cities, Great People points, territory, and yield, all of which are set or calculated through a number of Canon and Logic classes. They also possess social policies and technologies, which have dedicated subsystems. Finally, they have Strategic and Luxury resources, which can be used to maintain special units and buildings, or can be traded away to other civs (handled by the Diplomacy subsystem).
+
+For how important and complex they are the core interface/class pair of this Subsystem, ICivilization/Civilization, is actually fairly simple. It's constructed via the Factory pattern, keeps track of a few simple fields on itself, and then largely uses the Template Method design pattern to delegate calculations to other classes.
+
+#####################################
+
 ## Core
 ## Diplomacy
 ## Hex Map
