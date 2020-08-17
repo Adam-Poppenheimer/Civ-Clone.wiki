@@ -4,6 +4,8 @@
 ## Configuration via ScriptableObjects
 ## Pointer Events For Game Elements
 ## Interfaces for dependencies used by a single class
+## Dependency injection conventions
+## Animator as UI State Machine
 
 # Simulation Subsystems
 ## AI
@@ -26,17 +28,25 @@ Serving the influence maps, the AI subsystem also has a number of estimation too
 The AI subsystem as a whole was designed to be as decoupled and extensible as possible, since major changes and additions to it were expected. Thus there are a sizable number of relatively small classes with dedicated interfaces that are used by only a single dependent.
 
 ## Barbarians
-Barbarians are treated as a civilization for in-game purposes but have special rules that make them impossible to defeat. Barbarians are controlled by a dedicated Barbarian player which currently runs last in the turn order.
-
-Barbarians periodically spawn on the map through Encampments. These objects can be placed on and removed from HexCells and accrue spawn progress over time. When the progress reaches a certain level, the system attempts to spawn either a naval or a land unit on or around the encampment. Those land and naval units are currently a configurable list in BarbarianConfig from which a unit is randomly chosen. A more complete implementation would instead build from the most modern units available to the non-barbarian civilizations. The best place to make that change would probably be BarbarianAvailableUnitsLogic, which might need per-round updates for some BarbariansToSpawn list it maintains internally.
+Barbarians are treated as a civilization for in-game purposes but have special rules to make sure they stick around even when they lack cities and all their units have been destroyed. Barbarians are controlled by a dedicated Barbarian player which currently runs last in the turn order.
 
 Barbarians are designed to spread across the map, harassing civilizations at their weak points and avoiding points of strength. They'll aggressively attempt to capture workers and settlers, which they'll send back to a nearby encampment if one exists, and will also pillage nearby improvements. If there are non-barbarian military units nearby, they're supposed to attack them if they think they're stronger, and either fortify or run away if they think they aren't.
+
+Barbarians periodically spawn on the map through Encampments. These objects can be placed on and removed from HexCells and accrue spawn progress over time. When the progress reaches a certain level, the system attempts to spawn either a naval or a land unit on or around the encampment. Those land and naval units are currently a configurable list in BarbarianConfig from which a unit is randomly chosen. A more complete implementation would instead build from the most modern units available to the non-barbarian civilizations. The best place to make that change would probably be BarbarianAvailableUnitsLogic, which might need per-round updates for some BarbariansToSpawn list it maintains internally.
 
 Barbarians reason about behavior at a global level and a per-unit level. For the global layer, a set of InfluenceMaps are drawn relative to the Barbarian civilization that get some sense of the strength of nearby enemies, that of nearby allies, and the value of nearby improvements. These influence maps are then passed to BarbarianUnitBrain, which handles the behavior of each barbarian unit independently of all the others. The per-unit AI consists of a number of BarbarianGoalBrains, each of which manages a single type of behavior (attack, flee, wander, guard, pillage, etc). Every goal produces both a series of IUnitCommands necessary to execute that goal and a utility value that determines how strong the brain thinks their course of action is. BarbarianUnitBrain goes through all the available goals, selects the best one, and then returns the list of commands, which BarbarianPlayerBrain executes on the given unit. This is done for every unit the barbarian has.
 
 I chose influence maps based on my study of the inspiring game. Though I could not find detailed specs for Civilization 5's AI, I did find some behind-the-scenes information on Civilization 4. The AI in that game used a sizable number of influence maps to handle not just Barbarian AI, but also the AI for normal civilizations. This seemed like a sensible-enough strategy that I opted to copy it.
 
 ## Cities
+Cities are one of the most complex subsystems in the game. The large set of tasks they perform are divided into a number of nested subsystems, some of which are more useful than others. It's also one of the oldest parts of the codebase, and is the most likely to have certain legacy problems from when the architecture of the program was less robust.
+
+In Civilization 5, cities are the most important elements of the game. Cities are where resources are gathered, units are trained, and buildings are constructed. Cities handle the existence, distribution, growth, and decline of a civilization's population through numerous citizens. Cities determine a civ's cultural boundaries and can bring new territory under their control. Cities can be settled, captured, and razed by the actions of enemy civs. And lastly, a city acts as a special type of unit, capable of defending itself but incapable of dying in combat. 
+
+The Cities subsystem is centered on the core interface ICity and its standard implementation City. City itself is implemented as a MonoBehaviour to make it more convenient to destroy, but I don't think that's necessary since it uses nothing of that class except the OnDestroy() message. An ICity handles its population, its active project, and its yield focus, as well as its food and culture stockpiles. It reveals information about the next cell it wants to add to its boundaries, and also the IUnit that is uses to engage in combat. ICity also contains a number of public methods that correspond to different game actions a city is expected to do either once a turn or when prompted.
+
+
+
 ## Civilizations
 ## Core
 ## Diplomacy
