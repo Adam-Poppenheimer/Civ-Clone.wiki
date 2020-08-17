@@ -69,6 +69,8 @@ Buildings have lots of complex bonuses and placement restrictions, most of which
 The notion of a Specialist, a slot from which a citizen can work, are also defined in buildings since only buildings have specialist slots.
 
 ### Distribution
+Distribution is one of several City subsystems that, while important, perhaps doesn't deserve its own namespace. It was created for organizational purposes very early on in development when it seemed like a more complicated issue and has remained as a legacy decision because it doesn't harm workflow or code cleanliness. Distribution concerns itself with the automatic assignment of citizens to a city's available worker slots. Essentially, a city gains WorkerSlots from the territory it possesses, which can then be worked by the citizens it contains. WorkerDistributionLogic seeks to assign workers to those slots to maximize a particular resource yield without generating too little food and causing starvation, or to maximize the total yield regardless of its type.
+
 ### Growth
 ### Production
 ### Resource Generation
