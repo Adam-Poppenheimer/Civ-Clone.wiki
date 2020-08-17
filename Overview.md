@@ -3,6 +3,7 @@
 ## "Canon" classes
 ## "Responder" classes
 ## Configuration via ScriptableObjects
+## Signals and custom events
 ## Pointer Events For Game Elements
 ## Interfaces for dependencies used by a single class
 ## Dependency injection conventions
@@ -85,12 +86,21 @@ There are two types of production projects: Units and Buildings. They share an I
 
 While it's fairly straightforward to calculate Production yield, figuring out the actual amount of progress added to a given ProductionProject is complex. The producing city possesses generic production modifiers itself. But there are also modifiers that apply only to units or buildings of a specific type, or apply to a specific set of buildings. Defining these modifiers in full and making them configurable without modifying code presented a vexing problem, and the current solution is haphazard. Buildings and Social Policies have a Unity-serializable ProductionModifier member that itself contains a list of Unity-serializable ProductionConditions. To determine whether a modifier applies, its conditions are checked on a given project for a given city. A JoinedTogetherBy field determines whether all the conditions must be true or only one of them must be met. The UI for this is process is, as one might expect, clunky, especially since it lacks a custom editor to make things clearer.
 
-Overall, Cities.Production is a candidate for organizational refactoring.
-
-### Resource Generation
-
+Overall, Cities.Production is a candidate for organizational refactoring, since it's brittle in the face of design changes and is sloppily assembled overall.
 
 ### Territory
+The Territory subsystem handles the acquisition of additional land, both where the next expansion candidate is, how much culture is required to seize it, and which cities control which cells.
+
+When a city is created, it claims, for itself and its controlling civ, the HexCell on which it was placed and the 6 HexCells adjacent to that cell. During play, a city can flag as a target any unowned cell within a certain distance of itself and adjacent to a HexCell it already owns. If that city generates enough Culture in its stockpile, it will spend that stockpile to seize its target, adding it to its own territory and that of its controlling civ. This then gives said city access to the WorkerSlot on that tile, and the civ access to any resources on it.
+
+### Yield Generation
+The somewhat unintuitively named YieldGeneration subsystem handles the produce of citizens working in cities: Food, Production, Gold, Culture, Science, and various Great Person points. It is named Yield rather than something like Resources because the game already has the notion of Strategic, Luxury, and Bonus Resources. "Resources" is also a special folder name in Unity which tells the editor to add to the build every file within every Resources folder. So after several iterations I settled on Yield.
+
+Yield is produced when citizens occupy a City's WorkerSlots. Every WorkerSlot has a particular yield associated with it that is produced whenever it is occupied by some citizen and its parent city's PerformIncome() method is called.
+
+Yield generation is complicated by two things: modifiers to a city's yield (of which there are many) and the special case of the city center. Modifiers are collected from buildings within the city itself and buildings in other cities. It's also modified by happiness and whether the civ is currently in a golden age.
+
+City centers suppress the WorkerSlot of the HexCell beneath them and instead generate income on their own. The base value is configured at design time. During runtime, it's modified by city and civilization yield modifiers, by whether the city is garrisoned, and also by the population of the city (every person provides a configurable amount of science per turn by default).
 
 ## Civilizations
 ## Core
