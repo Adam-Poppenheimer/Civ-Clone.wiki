@@ -145,7 +145,11 @@ The heart of the Diplomacy subsystem is the DiplomaticProposal class. It represe
 
 A DiplomaticProposal checks to make sure that all of its IDiplomaticExchanges make sense: That they can all be performed, and that none of them overlap with each-other (you can't both give and receive gold, for instance). Exchanges can be added and removed, and the whole proposal can also be executed. Proposals also distinguish between offers, demands, and bilateral exchanges. The codebase doesn't distinguish between these types of exchanges in any other way, however. The distinction exists mostly to assist the UI and is handled there.
 
-When an IDiplomaticExchange is executed, it might return an IOngoingDiplomaticExchange if the exchange involves something provided over multiple turns. DiplomaticProposal creates a new OngoingDeal with all the IOngoingDiplomaticExchanges returned by its various IDiplomaticExchanges.
+When an IDiplomaticExchange is executed, it might return an IOngoingDiplomaticExchange if the exchange involves something provided over multiple turns. DiplomaticProposal returns a new OngoingDeal with all the IOngoingDiplomaticExchanges returned by its various IDiplomaticExchanges.
+
+IDiplomaticProposals are supposed to be created by the UI (or possibly AI in future versions) and then sent to a class called DiplomacyCore to be managed. DiplomacyCore allows civs to send proposals to each-other, can accept and reject proposals, and keeps track of all OngoingDeals. It permits the cancellation of ongoing deals or the manual addition of them. It contains a method called UpdateOngoingDeals(), which in the current construction is called at the end of every round. This decrements the turns remaining for all ongoing deals, removing them if their turns remaining hits zero.
+
+Diplomacy also contains IWarCanon and WarCanon, which keep track of which handles martial conflict between civs. Civs can declare war and establish peace with this canon, and can check to see whether they're at war with a particular civ. It also contains a special case for barbarians, who are permanently at war with all over civs. Peace is intended to be established through the EstablishPeaceDiplomaticExchange.
 
 ## Hex Map
 ## Improvements
