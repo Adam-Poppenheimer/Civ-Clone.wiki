@@ -167,6 +167,8 @@ HexMap handles the yield of cells through things like CellInherentYieldLogic and
 A lot of effort is made to make sure that cell terrains, shapes, vegetations, and features; as well as the presence of rivers; follow game-design rules not strictly necessary for technical correctness. RiverCornerValidityLogic and RiverCanon make sure rivers flow in the same direction. CellModificationLogic involves a lot of if/then logic to make sure certain nonsensical combinations cannot form (like a hilly flood plain or a forested ocean).
 
 ## Improvements
+
+
 ## Map Generation
 ## Map Management
 ## Map Rendering
