@@ -124,6 +124,14 @@ ResourceTransferCanon has a fair bit of complexity. It keeps an internal list of
 The remainder of the classes in the subsystem handle specific game-mechanical elements that were deemed to fit best in Civilizations. Free buildings and units (free in different ways from free resources, unfortunate though their similar names may be), capital city logic, civ discovery, defeat, happiness, civ-civ connections, and the like are covered here, as are golden ages.
 
 ## Core
+The Core subsystem is perhaps poorly-named. During development it was meant to be analogous to a Main() method: The place from which execution of the simulation began, and where its most central architecture was located. Fundamental to Core is the exchange of turns and rounds, particularly whose turn it is currently. It also contains some game-wide configuration and a handful of utilities.
+
+The core of Core is the GameCore class and its IGameCore interface. This is where turn and round exchange occurs. It calls into a decoupled list of IRoundExecuters to help it perform all of the per-round tasks that units, cities, and civilizations need to take, and in their correct order. It reveals a BeginRound() and EndRound() method in addition to an EndTurn() method, but it's not clear that BeginRound() or EndRound() should ever be used. Closer analysis is most likely required to determine what form GameCore should take.
+
+The various IRoundExecuter implementations perform subsystem-specific beginning- and end-of-round actions. They define the canonical order in which Perform[X]() methods are called. The order of IRoundExecuters is considered important and is defined in CoreInstaller, where the various implementations are instantiated and bound.
+
+There's also a (perhaps misplaced) interface called IPlayModeSensitiveElement which a number of classes outside of Core make use of. This exists to serve the needs of map serialization and deserialization, which is discussed in detail in the Map Management section.
+
 ## Diplomacy
 ## Hex Map
 ## Improvements
