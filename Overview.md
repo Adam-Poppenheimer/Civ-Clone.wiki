@@ -130,9 +130,23 @@ The core of Core is the GameCore class and its IGameCore interface. This is wher
 
 The various IRoundExecuter implementations perform subsystem-specific beginning- and end-of-round actions. They define the canonical order in which Perform[X]() methods are called. The order of IRoundExecuters is considered important and is defined in CoreInstaller, where the various implementations are instantiated and bound.
 
-There's also a (perhaps misplaced) interface called IPlayModeSensitiveElement which a number of classes outside of Core make use of. This exists to serve the needs of map serialization and deserialization, which is discussed in detail in the Map Management section.
+There's a (perhaps misplaced) interface called IPlayModeSensitiveElement which a number of classes outside of Core make use of. This exists to serve the needs of map serialization and deserialization, which is discussed in detail in the Map Management section.
+
+There are also a pair of classes in Core which likely belong in other subsystems, but whose ideal placement is uncertain.
+
+One, AppQuitRuntimeClearer, exists as a way of reducing error message spam when stopping execution of the game in Unity's editor. The precise areas in which those messages occurred is unclear, but it relates to the complex web of relationships that exist between important MonoBehaviour subclasses like City and Unit. To properly destroy an object it needs to be meticulously cleared of all its relationships to other objects. If those other objects are destroyed before the relationship can be cleared, it generates a superfluous error message.
+
+The other, ChunkCullingBrain, might belong in MapRendering, but it's possible there are technical reasons for its placement in Core. Regardless, ChunkCullingBrain exists to disable MapChunks which are outside of the bounds of the camera in order to save memory and improve performance. Every frame it makes a relatively simple check for collision between the frustum of the camera and each MapChunk in the grid, telling it to render or not render depending on whether it overlaps or not. Given the performance issues of the game on my system, more work than this needs to be done to improve efficiency.
 
 ## Diplomacy
+The Diplomacy subsystem handles the process by which civilizations exchange resources, gold, and cities with each-other, and also by which they declare war and sue for peace. Any civ can offer exchanges with any other civ they've discovered, and multiple tradable objects can be offered or requested in a single proposal. Of all the gameplay-mechanical systems it's been tested for correctness the least, though the salient classes are unit tested.
+
+The heart of the Diplomacy subsystem is the DiplomaticProposal class. It represents a collection of offers and demands made from one civ to another, and is intended to be constructed by a player (or an AI, if one existed) in a more or less arbitrary fashion. Each of these offers are represented by the IDiplomaticExchange interface. This interface has a partial implementation (DiplomaticExchangeBase) that handle behaviors common across all types of exchanges, and a set of fully-concrete subclasses (CityDiplomaticExchange, GoldDiplomaticExchange, etc) that know how to execute the exchange itself.
+
+A DiplomaticProposal checks to make sure that all of its IDiplomaticExchanges make sense: That they can all be performed, and that none of them overlap with each-other (you can't both give and receive gold, for instance). Exchanges can be added and removed, and the whole proposal can also be executed. Proposals also distinguish between offers, demands, and bilateral exchanges. The codebase doesn't distinguish between these types of exchanges in any other way, however. The distinction exists mostly to assist the UI and is handled there.
+
+When an IDiplomaticExchange is executed, it might return an IOngoingDiplomaticExchange if the exchange involves something provided over multiple turns. DiplomaticProposal creates a new OngoingDeal with all the IOngoingDiplomaticExchanges returned by its various IDiplomaticExchanges.
+
 ## Hex Map
 ## Improvements
 ## Map Generation
