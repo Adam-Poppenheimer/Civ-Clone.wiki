@@ -269,6 +269,17 @@ For Forests and Jungles (which are handled the same, just with a different veget
 Once enough cells have been flagged for foliage, PaintVegetation() changes all their vegetation to the configured tree type and returns.
 
 
+A similar process to the one described above for Homelands also applies to the oceans. OceanGenerator applies region generation to all archipelago regions to generate topology and paint terrain. However, it doesn't apply rivers or add vegetation because the islands are expected to be small. For the empty ocean regions it simply sets all those to the terrain type Deep Water. Ocean generation in general is underdeveloped and, if development were to continue, would need to be fleshed out, particularly to include vegetation and yield balancing.
+
+The standard implementation of IWaterRationalizer.RationalizeWater() exists to add fresh water to the game. The process of generating continents can often cause regions of water to become landlocked, separated from the rest of the oceans, or else water can be added in Homeland generation. This water is added as Shallow Water, a type of seawater, by default. RationalizeWater() goes through all the water cells, divides them into individual bodies of water, and then checks the size of those bodies. If the number of cells is less than IMapConfiguration.MaxLakeSize, all the water in that body of water is switched to Fresh Water.
+
+The standard implementation of IHomelandGenerator.DistributeYieldAndResources() is a fairly simple class that calls into three helper methods in three different interfaces: ILuxuryDistributor.DistributeLuxuriesAcrossHomeland(), IStrategicDistributor.DistributeStrategicsAcrossHomeland(), and IHomelandBalancer.BalanceHomelandYields(), all called in that order.
+
+
+
+
+OceanGenerator.DistributeYieldAndResources() is a stub left unimplemented because deep-ocean islands and their balance aren't a core part of Civilization 5: something nice to have, but less important than other issues. it exists to ease potential future development.
+
 
 ### Balance Strategies
 
