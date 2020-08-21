@@ -264,6 +264,12 @@ The last step to GenerateTopologyAndEcology() is to paint vegetation, done throu
 
 For marshes, a cell has a certain percentage chance of being turned into a marsh based on the number of adjacent water cells and adjacent rivers it has, with more of both increasing the odds. If the random number says so and the cell's a valid location for a marsh, it's immediately changed to one.
 
+For Forests and Jungles (which are handled the same, just with a different vegetation being placed at the end), PaintVegetation() attempts to create some number of contiguous regions of forest, which crawl across the available cells via the IEnumerator<IHexCell> returned by IGridTraversalLogic.GetCrawlingEnumerator(). The cost function the IEnumerator is built on excludes cells that are marshes, have a terrain feature on them, or which cannot be turned into the given tree type. It prefers cells closer to the "Seed" of the forest (where vegetation painting begins), and also changes costs based on the terrain and shape of the cell, as determined by the IRegionBiomeTemplate being used to paint the cells. Then, PaintVegetation() calculates the number of cells that ought to be trees and creates a for loop with that many iterations. That loop grabs a tree crawler and attempts to move to its next element. If that element exists, it declares that IHexCell a tree, removes it from the openCells set, and carries on. If it fails, the crawler is removed from the list and the loop tries again.
+
+Once enough cells have been flagged for foliage, PaintVegetation() changes all their vegetation to the configured tree type and returns.
+
+
+
 ### Balance Strategies
 
 ## Map Management
