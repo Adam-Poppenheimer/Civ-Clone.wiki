@@ -258,7 +258,11 @@ If it does find an endpoint, however, RiverGenerator uses IHexPathfinder.GetShor
 
 CreateRivers() will run until it's met or exceeded the desired number of river cells, it runs out of candidates, or it goes a certain number of iterations (based on the number of land cells passed to it) without having achieved its target. When it does so it returns gracefully (or should return gracefully), throwing no errors.
 
+Once the rivers have been built out, HomelandGenerator.GenerateTopologyAndEcology() then calls IRegionGenerator.AssignFloodPlains() to switch to Flood Plains are cells that have the terrain type Desert, are adjacent to a river, and can accept the terrain type Flood Plain (so not hills or mountains). This follows the design of Civilization 5, where rivers running through deserts almost always produce flood plains around their banks.
 
+The last step to GenerateTopologyAndEcology() is to paint vegetation, done through IVegetationPainter.PaintVegetation() and its standard implementation. PaintVegetation() begins by adding marshes and flagging "open cells": cells which can accept whatever the standard tree type of their biome is (Forest or Jungle).
+
+For marshes, a cell has a certain percentage chance of being turned into a marsh based on the number of adjacent water cells and adjacent rivers it has, with more of both increasing the odds. If the random number says so and the cell's a valid location for a marsh, it's immediately changed to one.
 
 ### Balance Strategies
 
