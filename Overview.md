@@ -238,7 +238,19 @@ IHomelandGenerator.GenerateTopologyAndEcology() builds out the cell terrain, sha
 
 The standard implementation of IRegionGenerator.GenerateTopology() works as follows. The number of desired hills and mountains is calculated from the number of cells in the region and the topology's MountainsPercentage and HillsPercentage. Once this number's acquired, GenerateTopology() uses weighted random sampling to select "elevated" cells equal to the desired number of mountains and hills. Each of these is turned into a hill, and then another weighted sampling selects some of the elevated cells to be turned into mountains. HillWeight has a starting and a dynamic weight function. The starting weight function decreases the odds of being selected based on whether the cell is bordering water. The dynamic weight function increases the chance of being chosen if there are other hills nearby, improving more if there are a small number of hills and less if there are a large number. Mountains use only a starting weight, determined by the number of non-flat neighbors the cell has.
 
-The standard implementation of IRegionGenerator.PaintTerrain() paints land cells in three passes.
+The standard implementation of IRegionGenerator.PaintTerrain() paints arctic terrain first. Unassigned cells are sorted by their distance to the poles (or pole, depending on the configuration). It then assigns snow cells up to the percentages required by IRegionBiomeTemplate, followed by tundra cells. In each case, it assigns the cells closest to the polar regions first.
+
+After filling in the arctic regions (if any were present), PaintTerrain() fills in the rest with grassland, plains, and desert terrains, in that order. Unassigned cells (that is, cells not already given a territory) are selected one at a time by weighted random sampling. Higher priority is given for a terrain type to cells whose temperature and precipitation are close to that terrain type's ideal. Ideal temperature and precipitation, as well as the weight temperature and precipitation have on selection, is configured via fields in IMapGenerationConfig, along with a base weight at which all terrains begin.
+
+The process described above can occasionally result in incomplete terrain coverage. For any unassigned land cell left after painting arctic and normal terrains, PaintTerrain() assigns it the terrain of some adjacent or nearby non-water cell.
+
+After all land cells have been assigned terrain, each water cell is assigned the Shallow Water terrain type to represent the coastal waters most of these cells will represent. Freshwater lakes are handled in a different part of the codebase.
+
+Back in HomelandGenerator.GenerateTopologyAndEcology(), once all regions have been given topology and painted with appropriate terrain, Homeland generator takes stock of all the land and water cells in all the regions and passes them into IRiverGenerator.CreateRivers(), which creates rivers for the entire homeland.
+
+IRiverGenerator's standard implementation of CreateRivers() is very complex. Its goal is to create rivers that flow from some point inland to either the sea or another river, all in appropriate directions, such that a minimum number of land cells exist that are adjacent to a river. It does this by crawling across the terrain from some starting point, chosen for game design reasons, towards some ending point it's selected (usually a cell whose terrain is Shallow Water), maintaining proper flow and river segments along the way.
+
+To find the starting point, CreateRivers() creates a list of candidates by filtering out any cell whose shape is Flatlands (rivers usually start in high places) and any cell whose neighbor is a water cell (otherwise it'd be a tiny river, not useful for the design). Then, while there are still candidates 
 
 ### Balance Strategies
 
