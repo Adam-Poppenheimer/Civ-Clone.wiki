@@ -12,7 +12,6 @@
 * [Improvements](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Improvements)
 * [MapGeneration](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-MapGeneration)
 * [MapManagement](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-MapManagement)
-
 * [Barbarian AI](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Barbarian-AI)
 * [Barbarian Spawning](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Barbarian-Spawning)
 
