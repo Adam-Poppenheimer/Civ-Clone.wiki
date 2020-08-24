@@ -33,3 +33,7 @@ Here, "Simulation" means all the code that runs the game-mechanical aspects of t
 * [Worker Slots](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-WorkerSlots)
 
 ### UI
+* 
+
+### Rendering
+* 
