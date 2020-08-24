@@ -1,1 +1,3 @@
-Stub
+Players is a fairly small and simple subsystem whose design was strongly influenced by the desire for extensibility. While it doesn't do much itself, it's designed to make adding AI-controlled opponents much easier (a simple matter of switching out the IPlayerBrain).
+
+Players are the agents that control Civilizations. A player controls one and exactly one civilization. When a player is given the opportunity to take its turn, it becomes the only entity that can issue commands or make decisions. When the player is done with their turn, it should relinquish control to the simulation.
