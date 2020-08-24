@@ -20,8 +20,6 @@
 * [Units](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Units)
 * [Visibility](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Visibility)
 * [Worker Slots](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-WorkerSlots)
-* [Barbarian AI](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Barbarian-AI)
-* [Barbarian Spawning](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Barbarian-Spawning)
 
 ### Organization and Sprints
 * [Long-Term Planning](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Long-Term-Planning)
