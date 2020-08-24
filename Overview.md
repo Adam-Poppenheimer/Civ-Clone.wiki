@@ -1,7 +1,7 @@
 # What is this project?
 
 
-# How am I supposed to use it?
+# How is it supposed to be used?
 
 
 # How was it built?
