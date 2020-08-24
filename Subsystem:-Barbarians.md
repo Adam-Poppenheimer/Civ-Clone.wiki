@@ -21,7 +21,7 @@ I chose influence maps based on my study of the inspiring game. Though I could n
 1. Barbarians might attack cities, but only when the odds are well in their favor (a much lower priority than pillaging and capturing).
 1. Barbarians should attempt to heal themselves, but only if there are not more tempting things to do.
 
-# Spawning
+## Spawning
 1. Barbarian encampments should have a chance of spawning in cells that are not currently visible to any non-barbarian civilization.
 1. The game should aggressively generate some minimum number of encampments, and then will more slowly and sporadically generate encampments up to some maximum, after which it will stop.
 1. Nearby encampments should decrease the chances of of a cell being chosen for an encampment.
