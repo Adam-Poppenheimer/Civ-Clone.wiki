@@ -24,7 +24,7 @@
 
 ### UI
 * 
-## Graphics and Rendering
+## Rendering
 * 
 
 # Development Process
