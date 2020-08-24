@@ -1,7 +1,8 @@
-## Documentation
+# Documentation
 * [Overview](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Overview)
 * [Implementation Decisions](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Implementation-Decisions)
-### Subsystems
+## Subsystems
+### Simulation
 * [AI](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-AI)
 * [Barbarians](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Barbarians)
 * [Cities](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Cities)
@@ -21,8 +22,15 @@
 * [Visibility](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Visibility)
 * [Worker Slots](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-WorkerSlots)
 
-### Organization and Sprints
-* [Long-Term Planning](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Long-Term-Planning)
+### UI
+* 
+## Graphics and Rendering
+* 
+
+# Development Process
+[Long-Term Planning](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Long-Term-Planning)
+
+## Sprints
 * [Sprint 1](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-1)
 * [Sprint 2](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-2)
 * [Sprint 3](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Sprint-3)
