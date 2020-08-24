@@ -1,9 +1,16 @@
 # What is this project?
 
-[Implementation Decisions](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Implementation-Decisions)
 
-# Important Subsystems
-## Simulation
+# How am I supposed to use it?
+
+
+# How was it built?
+For some information on codebase-wide architectural decisions (both what they are and why they were made) there is a document regarding the [implementation decisions](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Implementation-Decisions) made while developing Civ Clone.
+
+## Important Subsystems
+Below are links to the pages for specific subsystems through which Civ Clone is implemented. They provide high-level overview of the design goals, the implementation decisions, algorithms, and areas for improvement in the project's various components.
+
+### Simulation
 * [AI](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-AI)
 * [Barbarians](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Barbarians)
 * [Cities](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Cities)
@@ -23,4 +30,4 @@
 * [Visibility](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Visibility)
 * [Worker Slots](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-WorkerSlots)
 
-## UI
+### UI
