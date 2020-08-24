@@ -18,7 +18,7 @@ From there we move into MapGenerator.GenerateOceansAndContinents(), which exists
 
 The standard implementation of IGridPartitionLogic (GridPartitionLogic) creates something a bit like a Voronoi Diagram out of IHexGrid's cells. It takes a set of random 2D points on the grid, creates a MapSection around those points, and then assigns each cell in the grid to the MapSection of its nearest point. Once every cell's been assigned to a MapSection, the centroid of each MapSection is calculated and a new round of MapSections are created, with the random points being substituted for the centroids of last cycle's sections. This process is repeated a configurable number of times as determined by the map template itself, after which a GridPartition with the last round of generated MapSections is returned.
 
-### HomelandData creation
+# HomelandData creation
 Once a partition of the grid has been constructed, MapGenerator.GenerateOceansAndContinents() creates lists of MapSections for each homeland via ISectionSubdivisionLogic.DivideSectionsIntoChunks(). Each of these chunks is then assigned to a homeland for one and exactly one civilization. Added to that homeland are the coastal sections, i.e: all sections adjacent to the currently-assigned homeland but not currently assigned to anyone. A homeland template is pulled via ITemplateSelectionLogic.GetHomelandTemplateForCiv(), and then a HomelandData is created for the civ via IHomelandGenerator.GetHomelandData(), which constructs the homeland out of the land and water sections calculated above, plus the civ itself, the homeland template, and the map template.
 
 ISectionSubdivisionLogic.DivideSectionsIntoChunks() takes a set of MapSections along with a number of configuration arguments and creates contiguous chunks of sections, returned as a List<List<MapSection>>, all of which connect to each-other.
@@ -47,7 +47,7 @@ Finally, once all that's been done, HomelandGenerator.GetHomelandData() creates 
 
 Once every chunk and its coastline has been assigned to appropriate homelands, GenerateOceansAndContinents() takes the remaining sections assigned to no homeland and turns them into OceanData via IOceanGenerator.GetOceanData() on some random IOceanTemplate provided by the IMapTemplate. The homelands and the oceans are then wrapped into an OceanAndContinentData object and returned.
 
-### Painting the Map
+# Painting the Map
 Once the oceans, homelands, regions, and biomes have been determined, MapGenerator can proceed to paint the map with appropriate terrain features. This is handled by the private method PaintMap(), which accepts the OceanAndContinentData generated above and the IMapTemplate passed to GenerateMap(). It calls into a number of helper classes to give the broad outline of generating the first pass of the map proper. For each civilization, it grabs that civ's homeland, and passes it to IHomelandGenerator.GenerateTopologyAndEcology() (cell terrain, shape, and vegetation, as well as rivers). Afterwards, it takes the MapRegion's OceanData and passes that to IOceanGenerator.GenerateTopologyAndEcology(). Next it calls IWaterRationalizer.RationalizeWater() on every IHexCell in the game to make sure sufficiently small patches of ocean are turned into lakes. Then IHomelandGenerator.DistributeYieldAndResources() is called on each civ's homeland to add luxury and strategic resources to their territory and ensure it has a proper amount of yield across its terrain. A similar call is made to IOceanGenerator, but that method is currently a stub and doesn't do anything.
 
 IHomelandGenerator.GenerateTopologyAndEcology() builds out the cell terrain, shape, vegetation, and rivers of a homeland in three stages. First, it takes each region (including the starting region) and the topologies and terrains via IRegionGenerator.GenerateTopology() and IRegionGenerator.PaintTerrain(). Then it determines how many cells should have access to rivers based on the biome's river percentage and passes that number into IRiverGenerator.CreateRivers() to create rivers for the entire homeland. After rivers are created, IRegionGenerator.AssignFloodPlains() is called to turn deserts adjacent to rivers into flood plains, per the design of Civilization 5. Lastly, each region is taken once again and given vegetation, this time by IVegetationPainter.PaintVegetation().
@@ -95,3 +95,5 @@ The standard implementation of IHomelandGenerator.DistributeYieldAndResources() 
 
 
 OceanGenerator.DistributeYieldAndResources() is a stub left unimplemented because deep-ocean islands and their balance aren't a core part of Civilization 5: something nice to have, but less important than other issues. it exists to ease potential future development.
+
+# Balance Strategies
