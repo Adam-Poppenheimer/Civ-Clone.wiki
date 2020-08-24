@@ -1,7 +1,7 @@
-### Documentation
+## Documentation
 * [Overview](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Overview)
 * [Implementation Decisions](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Implementation-Decisions)
-#### Subsystems
+### Subsystems
 * [AI](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-AI)
 * [Barbarians](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Barbarians)
 * [Cities](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Cities)
