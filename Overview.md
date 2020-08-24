@@ -11,6 +11,8 @@ For some information on codebase-wide architectural decisions (both what they ar
 Below are links to the pages for specific subsystems through which Civ Clone is implemented. They provide high-level overview of the design goals, the implementation decisions, algorithms, and areas for improvement in the project's various components.
 
 ### Simulation
+Here, "Simulation" means all the code that runs the game-mechanical aspects of the program. It does not the UI/UX or graphical components of the game but does handle things like how units move about the grid, how buildings are constructed, or how maps are created.
+
 * [AI](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-AI)
 * [Barbarians](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Barbarians)
 * [Cities](https://github.com/Adam-Poppenheimer/Civ-Clone/wiki/Subsystem:-Cities)
