@@ -1,1 +1,22 @@
-Stub
+The Units subsystem handles a class of object that is controlled by Civilizations, produced by Cities, and can move about the game map, possibly making changes to that map and possibly fighting other units and capturing cities. Because of the complexity of units themselves, the subsystem that manages them is also very complex, certainly one of the largest in the codebase. It's also undergone a tremendous amount of refactoring over development, and it's not clear if its current architecture is ideal.
+
+# Design
+Units are entities, owned by Civilizations, that are capable of moving around the map. Units are constructed at cities from various different types (archers, workers, horsemen, etc). Units can be created and destroyed, and it's expected that this will happen many times over the course of a game.
+
+Units move about the map by spending movement points (often just called Movement in the project). Every unit has a Current Movement that represents how much farther it can go on this turn, and a Maximum Movement, which its Current Movement refreshes to at the beginning of every round. By default, a unit can spend 1 movement to move into an adjacent hex, but there are a lot of factors that modify this. Forests, jungles, and hills hinder movement, consuming more movement points when entered. Rivers consume all of a unit's movement when they're crossed. Roads reduce the movement cost for units and overwrite terrain penalties, but only if the roads aren't in hostile territory. There are also aquatic and non-aquatic units, which can only operate in water cells or on land cells, respectively.
+
+A unit can be ordered to move to a hex it doesn't have enough movement points to reach. When this happens, the unit sets up a path and goes as far down it as it can manage. At the end of each round, that unit will continue to spend movement points and advance across the map until it reaches its destination, is given new orders, the destination becomes unreachable, or it is destroyed.
+
+Most units are capable of attacking other units, assuming their respective owners are at war. Every unit has hitpoints, both a current and maximum value, which are reduced in combat. Units have combat strength and ranged attack strength, and also an attack range. If a unit's hitpoints are reduced to zero, it is destroyed.
+
+There are two types of combat: melee combat and ranged combat.
+
+Melee combat requires an appropriate melee unit to move onto a cell occupied by a valid combatant. They then use their Combat Strength, modified by numerous factors, to determine an attacking strength and defending strength, and both units will end up taking damage. The comparison of those values determines how much damage each unit receives. If a unit has more strength than its opponent, it'll take less damage. If it has less strength, it'll take more damage. How much damage is inflicted is standardized across all units, with a certain amount of damage dealt to all units whose combat strengths are identical, and then the same damage progression for favorable and unfavorable contests. If a unit attacking into melee destroys the defending unit, the attacking unit moves into the cell the defending unit occupied. Regardless of the result, the attacker loses all its movement points.
+
+Ranged combat requires a unit with a positive ranged attack strength to be within attack range of a valid combatant. Whether a unit is in range is based on the Attack Range of the attacker (measured in hexes). Ranged attacks can also be blocked by intervening terrain: hills, mountains, forests, and jungles will block line-of-attack, preventing a ranged unit from choosing targets behind these features. Climbing hills can negate some of these factors.
+
+Ranged combat compares the Ranged Attack Strength of the attacker to the Combat Strength of the defender. A variety of factors modify these base values, which then determine how much damage the ranged attacker does to the defender: more damage if the comparison is favorable, less if it isn't. Regardless of the result, the ranged unit takes no damage. If a ranged unit manages to kill its target, it remains in place. Regardless of the outcome, the attacker loses all its movement points.
+
+All units also have certain abilities, actions they can take (most of which consume movement points) that have some effect other than moving and attacking. 
+
+# Implementation
