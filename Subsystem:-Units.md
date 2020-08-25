@@ -59,7 +59,7 @@ GameUnit is definitely a candidate for organizational refactoring. It most likel
 
 There are two classes that manage/contain signals for units: UnitSignals and CompositeUnitSignals. The former is by far the larger and contains numerous signals for unit behavioral change and UI events relative to units. The latter should, in theory, maintain signals which make use of more basic unit signals to inform its own. At the moment the class contains only a single signal, ActiveCivUnitClickedSignal, and should most likely be wrapped up into UnitSignals.
 
-The Units core makes use of an IUnitModifier<T>/UnitModifier<T> interface/class pair to make it easier for IUnits to be affected by things like Social Policies. 
+The Units core makes use of an IUnitModifier<T>/UnitModifier<T> interface/class pair to make it easier for IUnits to be affected by things like Social Policies. These are very similar to ICityModifier<T>/CityModifier<T> and are implemented in analogous ways. Currently only a single IUnitModifier<T> exists: ExperienceGain, but it seems likely that the modifiers encapsulated in IUnitMovementSummary and IUnitCombatSummary should be converted into this format. This would allow GameUnit to remain decoupled from promotions and the concrete -Summary classes, and would make it easier to extend these modifiers in the future, since they're being calculated in a single place.
 
 ## Combat
 
