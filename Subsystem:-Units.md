@@ -1,4 +1,4 @@
-The Units subsystem handles a class of object that is controlled by Civilizations, produced by Cities, and can move about the game map, possibly making changes to that map and possibly fighting other units and capturing cities. Because of the complexity of units themselves, the subsystem that manages them is also very complex, certainly one of the largest in the codebase. It's also undergone a tremendous amount of refactoring over development, and it's not clear if its current architecture is ideal.
+The Units subsystem handles a class of object that is controlled by Civilizations, produced by Cities, and can move about the game map, possibly making changes to that map and possibly fighting other units and capturing cities. Because of the complexity of units themselves, the subsystem that manages them is also very complex, certainly one of the largest in the codebase. It's also undergone a tremendous amount of refactoring over development, and its current architecture is not ideal.
 
 # Design
 Units are entities, owned by Civilizations, that are capable of moving around the map. Units are constructed at cities from various different types (archers, workers, horsemen, etc). Units can be created and destroyed, and it's expected that this will happen many times over the course of a game.
@@ -93,5 +93,10 @@ MovementPostCombatResponder sets the movement of the attacker after attacking, r
 There's also a GoldRaidingResponder which handles the situation where the attacker can steal gold by damaging the defender. This occurs only when cities are attacked, and is based on the GoldRaidingPercentage of the attacker's IUnitCombatSummary.
 
 ## Abilities
+Abilities are defined through the (I)AbilityDefinition class. The standard implementation is a ScriptableObject that reveals read-only fields accessible at design time through the [SerializeField] attribute. Abilities contain information about what happens to the unit when it triggers this ability, and a set of AbilityCommandRequests the ability wants executed. Command requests consist of an AbilityCommandType (an Enum of everything an ability might achieve) and a list of strings to be passed as args.
+
+Ability execution is performed by the aptly-named (I)AbilityExecuter class with a pattern similar to Chain of Responsibility, except AbilityExecuter keeps a list of the handlers to isolate them from each-other. Each AbilityCommandRequest is passed down the chain until one of the IAbilityHandlers can handle it, at which point execution is delegated to that handler.
+
+The rest of the Abilities section contains a large number of IAbilityHandler implementations for each different type of action an ability can perform, most of which implement the game logic of Civilization 5 for various tasks. The exceptions are ClearVegetationAbilityHandler and BuildRoadAbilityHandler, both of which perform their tasks instantly rather than over time. The various classes in Abilities are instantiated and injected via a dedicated AbilityInstaller.
 
 ## Promotions
