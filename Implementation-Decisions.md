@@ -26,8 +26,15 @@ That decision has a number of consequences. For starters, states in Unity's Anim
 
 This meant that, in order to pass a specific set of dependencies (like a set of panels to activate when the state was entered) I had to have custom dependency signatures, which required creating an entirely new class. So even though many of the UI states differ only slightly in their behavior, every single one of them has its own class. This ended up creating a bit of namespace pollution that I mitigated in part by placing the states in their own UI.StateMachine namespace. But it undoubtedly violates DRY by repeating many of the same actions over and over. Thankfully most of those actions were fairly simple.
 
+The convention for switching between states was not ideal, either. The main way to pass data into an Animator at runtime is to use a group of Set_() methods (SetTrigger(), SetFloat(), SetBool(), SetInteger()). Strings cannot be passed in. How, then, does one turn user input into state changes within the Animator?
+
+The solution I used was to create a number of Trigger parameters (booleans then set themselves after they're consumed, so they can't cause multiple state changes) with names like "_____ Requested" (Play Mode Requested, Return Requested, Save Cell Editing Requested). When I wanted to flag a state change, I used Animator.SetTrigger(), passing in the parameter's name, and then created simple transitions between the various states that looked for these triggers.
+
+This plan worked fairly well except for one issue: the number of triggers. The Animator Controller I use has 41 triggers, many of which are only used for a single transition between a specific panel and one of its sub-panels. And the names of those triggers have to be synchronized both inside and outside the Animator, another potential source of bugs.
+
+Overall, I think the FSM-based UI I used was acceptable for the project at hand. But its construction was tedious and the potential for bugs was higher than I would've liked. The better solution, I think, would be to use a more rigorous UI tool than the one Unity offers internally, possibly something like WPF. Or I could find/build something that permits the construction of a GUI-based FSM within the scene hierarchy with a more general transition system so I can pass requests into it more cleanly.
+
+# Unit tests over inline-comments
 
 
 # Design priorities (functionality, clarity, and performance, in that order)
-
-# Unit tests over inline-comments
