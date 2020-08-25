@@ -5,6 +5,15 @@
 # "Responder" classes
 
 # Configuration via ScriptableObjects
+Games typically involve a lot of data, not just models and textures and audio files, but also tons of configuration information, especially for system-heavy ones. Games like Civilization 5 define their important game-mechanical entities through non-coding files, sometimes with hundreds of entries, that describe everything from their name and icon to the backswing point of their animations. Which is ideal: data-driven design is a good practice in data-heavy applications.
+
+The de-facto standard for such data in the gaming industry is to use XML files: They're easy, every engine can parse them, you can define arbitrary data structures, and you can even build schema files to check for correctness and detect errors in the data.
+
+Unity presents its own internal solution to data-driven design: The ScriptableObject. These are persistent chunks of data, implemented as classes, that can store information outside of scenes and the normal game object hierarchy yet still be referenced from them and accessed as regular objects and classes. Plus they work with Unity's inspector system, which allows drag-and-drop interfaces, data validation, and custom containers for more complex data. This makes them convenient to use in many contexts, but the fact that they're internal means they can't be modified (at least not easily) after the game has been built. That lack of post-build access would be very troublesome for adding mods to the game, which rely on visible data and non-engine scripts to add new behaviors and mechanics to the game.
+
+Despite the fact that Civ 5 uses XML files, I opted to stick with ScriptableObjects for the sake of simplicity. They're easier to connect to code, they have built-in GUIs, don't require custom schema files for validation, and ultimately did what I needed them to do. The use of ScriptableObjects for data storage and configuration means that the game is essentially unmoddable, but I considered that an acceptable loss given the design goals of the project.
+
+I did make a small modification to the standard workflow for ScriptableObjects, though. By default, Unity allows serialization (and thus design-time modification) only of public fields and properties. This seemed dangerous to me for things like unit definitions, because it meant my code could modify properties that should never be changed during runtime. So instead of passing concrete ScriptableObjects into my codebase, I passed interfaces with read-only properties into the codebase which I then bound to concrete ScriptableObject implementations. To allow this data to be manipulable at design time but not at runtime, I had to manually back these properties with private fields that I flagged with the [SerializeField] attribute to force Unity to keep track of them and add them to the inspector. New versions of Unity and .Net might allow easier serialization of "public get; private set" properties like this, but the versions I began with did not, so this pattern established itself and became the standard.
 
 # Signals and custom events
 
