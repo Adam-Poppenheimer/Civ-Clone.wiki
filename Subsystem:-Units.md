@@ -80,7 +80,17 @@ Going back to CombatExecuter: After the appropriate CombatInfo has been obtained
 
 CombatExecutionLogic begins by getting the combat calculations from ICombatCalculator (separated out for the purposes of estimation elsewhere). It then reduces attacker and defender hitpoints by an appropriate amount and calls into a number of PostCombatResponders, defined in UnitInstaller, who check the combat that's just occurred and see if they can apply their special behaviors to it. After all responders have been called, the attacker's CanAttack property is set appropriately.
 
-(I)CombatCalculator figures out what combat would do given a particular attacker, defender, and CombatInfo, reporting a Tuple<int, int> containing the damage done to the attacker and defender, respectively. Defenders with no strength 
+(I)CombatCalculator figures out what combat would do given a particular attacker, defender, and CombatInfo, reporting a Tuple<int, int> containing the damage done to the attacker and defender, respectively. Defenders with no strength are assigned their current health in damage. Attackers with zero strength lead to no damage at all. Otherwise ratios are formed from the comparative strength, and damage is inflicted based on that and the configured CombatBaseDamage of the program. Ranged attackers never receive damage.
+
+There are four IPostCombatResponders: CityConquestResponder, CitySackResponder, DestructionPostCombatResponder, and MovementPostCombatResponder. They're instantiated in UnitInstaller and their order is considered important.
+
+CityConquestResponder checks to see if a city's defense unit has just been reduced to zero hitpoints by a melee attack. If it has, the city corresponding to that unit is transferred from the defending civ to the attacking civ, and the attacker is moved into the city. CitySackResponder is the barbarian equivalent, which causes some amount of gold to be stolen from the defending civilization's stockpile.
+
+DestructionPostCombatResponder checks to see if either the attacker or the defender have 0 or fewer hitpoints. It destroys military units with no hitpoints, captures civilian units (defined by UnitConfig.CapturableTemplates), and reduces cities to 1 hitpoint without destroying them. If the defender was destroyed in melee combat and the attacker remains, the attacker is then moved onto the defender's location.
+
+MovementPostCombatResponder sets the movement of the attacker after attacking, reducing it to zero if the unit can't move after attacking. If it can, its movement is reduced by the traversal cost of moving from the attacker's location to the defender's (if the attack was melee) or by 1 if the attack was ranged.
+
+There's also a GoldRaidingResponder which handles the situation where the attacker can steal gold by damaging the defender. This occurs only when cities are attacked, and is based on the GoldRaidingPercentage of the attacker's IUnitCombatSummary.
 
 ## Abilities
 
