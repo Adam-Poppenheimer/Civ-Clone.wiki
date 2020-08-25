@@ -61,6 +61,10 @@ There are two classes that manage/contain signals for units: UnitSignals and Com
 
 The Units core makes use of an IUnitModifier<T>/UnitModifier<T> interface/class pair to make it easier for IUnits to be affected by things like Social Policies. These are very similar to ICityModifier<T>/CityModifier<T> and are implemented in analogous ways. Currently only a single IUnitModifier<T> exists: ExperienceGain, but it seems likely that the modifiers encapsulated in IUnitMovementSummary and IUnitCombatSummary should be converted into this format. This would allow GameUnit to remain decoupled from promotions and the concrete -Summary classes, and would make it easier to extend these modifiers in the future, since they're being calculated in a single place.
 
+From there, Core is largely filled out with PODs and auxiliary -Logic classes. There's logic to determine whether a unit is garrisoned in a city, how much it should heal, what cells are visible to the unit, whether it's valid for a city to construct a unit of a certain template, and IUnitConfig/UnitConfig which contains a ton of configuration variables set at design time. There's a FreeUnitsResponder that constructs new units when certain buildings are constructed or policies unlocked.
+
+The Units core also handles the creation and management of Great People, a task that seemed too simple to justify its own subsystem. It presents a special IGreatPersonFactory whose standard implementation creates a great person of the chosen type and attempts to place it nearby the owning civilization's capital. Since free Great People are a common reward for wonders and tech discovery, a IFreeGreatPeopleCanon/FreeGreatPeopleCanon interface/class pair exists to keep track of how many free Great People civilizations have left (through public methods and responses to various signals).
+
 ## Combat
 
 ## Abilities
