@@ -66,6 +66,9 @@ From there, Core is largely filled out with PODs and auxiliary -Logic classes. T
 The Units core also handles the creation and management of Great People, a task that seemed too simple to justify its own subsystem. It presents a special IGreatPersonFactory whose standard implementation creates a great person of the chosen type and attempts to place it nearby the owning civilization's capital. Since free Great People are a common reward for wonders and tech discovery, a IFreeGreatPeopleCanon/FreeGreatPeopleCanon interface/class pair exists to keep track of how many free Great People civilizations have left (through public methods and responses to various signals).
 
 ## Combat
+The majority of the Combat section of Units is constructed around ICombatExecuter/CombatExecuter. CombatExecuter sets out the high-level procedure for ranged and melee attacks and then calls into a network of helper classes to figure out the rests. It also fires MeleeCombatWithUnit and RangedCombatWithUnit signals that are consumed by a number of -Responder classes. It implements melee attacks by calling into IUnit.PerformMovement() with a callback that executes combat proper. This is done because a melee unit needs to walk up to another unit in order to fight it, and since movement takes multiple frames, so, too, must melee combat. Ranged combat is performed immediately and neither moves nor rotates a unit, which is most likely a bug.
+
+
 
 ## Abilities
 
