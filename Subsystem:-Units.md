@@ -68,7 +68,19 @@ The Units core also handles the creation and management of Great People, a task 
 ## Combat
 The majority of the Combat section of Units is constructed around ICombatExecuter/CombatExecuter. CombatExecuter sets out the high-level procedure for ranged and melee attacks and then calls into a network of helper classes to figure out the rests. It also fires MeleeCombatWithUnit and RangedCombatWithUnit signals that are consumed by a number of -Responder classes. It implements melee attacks by calling into IUnit.PerformMovement() with a callback that executes combat proper. This is done because a melee unit needs to walk up to another unit in order to fight it, and since movement takes multiple frames, so, too, must melee combat. Ranged combat is performed immediately and neither moves nor rotates a unit, which is most likely a visual bug.
 
-One of the most important Combat helper classes is (I)CombatInfoLogic. This class goes through all the many 
+One of the most important Combat helper classes to CombatExecuter is (I)CombatInfoLogic. This class goes through all the many factors that could modify combat modifiers for attackers and defenders: The presence of rivers; terrain, shape, and vegetation defensive bonuses; improvement defensive bonuses; fortification bonuses; nearby unit auras; modifiers from garrisoned cities; and the possible effects of unhappiness. It also adds all the appropriate modifiers from the attacker's and defender's IUnitCombatSummaries.
+
+A number of helper classes are made use of to aid CombatInfoLogic and provide for code more easy to unit test: (I)UnitFortificationLogic, (I)CombatAuraLogic, and (I)CityCombatModifierLogic. The first checks to see if a unit is fortified and how long it has been, giving more defensive bonus if it's been there longer. The second checks all nearby allies to see if they have auras that might affect the given unit. The third increases damage done by ranged attacks from garrisoned cities based on their GarrisonedRangedCombatStrength.
+
+The various ICombatModifiers within an IUnitCombatSummary determine for themselves whether they apply based on the two units in contest, the location of the fight, and the type of combat engaged. There are two implementations: PermanentCombatModifier and ConditionalCombatModifier. The former's DoesModifierApply() method always returns true. The second contains a list of CombatConditions joined together by either AND or OR operations in a somewhat user-unfriendly way.
+
+ICombatInfoLogic isn't just used by CombatExecuter. It's also used by (I)CombatEstimator to predict the results of combat without applying them, and (I)UnitComparativeStrengthEstimator to determine how strong one unit is compared to another. This need for estimation informs the architecture of combat substantially, not just in how CombatInfo is generated, but how combat is executed.
+
+Going back to CombatExecuter: After the appropriate CombatInfo has been obtained, CombatExecuter calls ICommonCombatExecutionLogic.PerformCommonCombatTasks() to handle the consequences of combat, and sends the results of the combat into either UnitSignals.MeleeCombatWithUnit or UnitSignals.RangedCombatWithUnit.
+
+CombatExecutionLogic begins by getting the combat calculations from ICombatCalculator (separated out for the purposes of estimation elsewhere). It then reduces attacker and defender hitpoints by an appropriate amount and calls into a number of PostCombatResponders, defined in UnitInstaller, who check the combat that's just occurred and see if they can apply their special behaviors to it. After all responders have been called, the attacker's CanAttack property is set appropriately.
+
+(I)CombatCalculator figures out what combat would do given a particular attacker, defender, and CombatInfo, reporting a Tuple<int, int> containing the damage done to the attacker and defender, respectively. Defenders with no strength 
 
 ## Abilities
 
