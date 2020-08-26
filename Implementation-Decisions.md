@@ -37,6 +37,11 @@ I did make a small modification to the standard workflow for ScriptableObjects, 
 # Pointer events for game entities
 
 # Interfaces for dependencies used by a single class
+During development, I frequently found myself performing incredibly complex operations within a single class. For reasons of organization and to prevent God Objects, I ended up splitting the components of certain problems into sub-pieces that were handled by dedicated helper classes (MapGeneration is the most conspicuous case, where almost every class is a helper class of MapGenerator). This ended up generating a large number of Helper classes in use by only a single concrete implementation.
+
+Despite this fact, I ended up hiding almost every single Helper class behind an interface, even if the class was relatively straightforward and was in use nowhere else. I did this to assist with unit testing, that I could test algorithms at a higher level to make sure the helper classes were being called correctly, and also in the line-by-line details of those classes.
+
+I also used this basic pattern for helper classes in subsystems largely uncovered by unit tests (again, see MapGenerator). I did this partly to keep a consistent convention for dependency injection and nomenclature, partially out of habit, and partially to facilitate unit testing in the future. Ultimately the architecture of the untested sections of the codebase should've been reworked to facilitate unit testing, at which point this pattern might be applied more purposefully.
 
 # Dependency injection conventions
 I'm making very heavy use of a plugin called Zenject to do dependency injection. One of the conventions it has is the notion of an Installer: A place where classes are instantiated and bindings made within particular Containers. Then, any class in that Container can pull in one of the bound dependencies by declaring it as an argument to its constructor or to some sort of Inject() method with the [Inject] attribute on it.
