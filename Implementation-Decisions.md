@@ -1,8 +1,21 @@
-# "Logic" classes
-
 # "Canon" classes
+From the outset, it was clear that the design would involve numerous relationships between various objects: Cities owning cells, civs owning cities, units owned by civilizations and occupying cells, and so on. Having struggled with state synchronization in the past, I wanted to make sure that, for every relationship between objects, there was exactly one class and exactly one object that keeps track of it. That way there would be no strange bugs where two objects disagreed about the world around them. This was especially important because I needed to make a variety of queries. For instance, I might need to know what Units a HexCell had, but I also might need to know the HexCell a Unit occupies. Delegating the relationship to either one of those classes would make life more difficult for the other.
+
+Since there were many classes of this type, and they'd be defining important relationships between objects, I wanted to develop a naming convention that immediately identified these classes as maintaining relational information, and also as entities whose methods had important side effects. The convention I used was to suffix all classes of this type with the word "Canon." Thus a class like CityPossessionCanon is the sole authority on which civilizations own which cities. UnitPositionCanon is the only class that determines where units are on the map. SocialPolicyCanon handles all locking/unlocking of social policies by civilizations.
+
+There are some substantial consequences from this decision. It defines important properties of important game entities in places other than their implementing object. This makes it more difficult to determine what sorts of relationships one object might possess with others, since those relationships aren't managed directly by the object itself. It also means Canon classes need to listen for object destruction so they can remove records that no longer apply. Having to reference specific -Canon classes increases the number of dependencies for consuming classes. For instance, if a class wants needs a unit's location and owner, it requires IUnitPositionCanon and IUnitPossessionCanon as dependencies.
+
+Overall I've found the -Canon construction a useful one because it reduces the potential for bugs and makes certain queries much simpler. Whether the naming convention itself is useful isn't clear, and it might need to be changed if the nomenclature proves confusing to others. "Canon" isn't exactly a word that passes through normal conversation frequently.
+
+# "Logic" classes
+During development, I found myself creating a large number of classes whose primary function was to compute some useful or important value for which the calculation was complex (most of the time, at least). Since the -Canon construction was already in place, I thought it useful to distinguish between classes that managed important state and those that did not. I figured such a convention would make it easier to track down bugs related to inconsistent state: if a unit was in the wrong place, one would know immediately it wasn't a calculation class that put it there.
+
+I decided to adopt a naming convention to distinguish these calculation classes from the rest of the codebase. I decided to suffix the class names with the word "Logic" (UnitFortificationLogic, YieldGenerationLogic, GridPartitionLogic) to indicate they were performing calculations rather than maintaining state.
+
+Months after the decision had been made and dozens of -Logic classes had been created, I realized that "Logic" is an incredibly generic term that applies to essentially all computational operations. Calling something a -Logic class doesn't inherently provide any information. But by the time I realized that the convention was already stuck in my head and it seemed unhelpful to change it. So while I like the general idea behind this naming convention, a much better suffix should've been chosen.
 
 # "Responder" classes
+
 
 # Configuration via ScriptableObjects
 Games typically involve a lot of data, not just models and textures and audio files, but also tons of configuration information, especially for system-heavy ones. Games like Civilization 5 define their important game-mechanical entities through non-coding files, sometimes with hundreds of entries, that describe everything from their name and icon to the backswing point of their animations. Which is ideal: data-driven design is a good practice in data-heavy applications.
