@@ -165,5 +165,23 @@ Cell Scoring, handled by (I)CellScorer, makes heavy use of the previous three co
 The basic assumptions in CellScorer, that equivalent yields gained at different stages in the game are equivalent, is almost certainly false. Since Civilization 5 is a game about spending resources to gain more resources, early yields often have far more impact on the game than later ones. Most likely the weights should decline for later and later eras. But the precise balance of such things isn't relevant to the engineering, so it wasn't given much thought.
 
 #### Balance Strategies
+With yield estimation and scoring systems in place, we've got the tools for detecting yield deficits and score imbalances. But how does actually change them? There are numerous ways of changing a region's score, or the yield of a particular resource: adding or removing vegetation, changing shape, changing terrain, adding new resources, etc. Anticipating many different strategies by which regions could be tweaked, I created IBalanceStrategy. This interface has 3 methods: TryIncreaseYield() (for a specific YieldType), TryIncreaseScore(), and TryDecreaseScore().
+
+This interface has many implementations, all of which are instantiated and installed in MapGenerationInstaller. They each manage a single type of modification that can be made to alter the map. Not all IBalanceStrategy implementations are capable of performing all three tasks, but all fail gracefully without throwing errors. The implementations are as follows:
+
+*ResourceBalanceStrategy*
+
+JungleBalanceStrategy
+
+LakeBalanceStrategy
+
+HillsBalanceStrategy
+
+OasisBalanceStrategy
+
+MountainBalanceStrategy
+
+ExpandOceanBalanceStrategy
+
 
 #### The System in Integration
