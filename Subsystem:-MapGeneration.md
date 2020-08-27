@@ -1,3 +1,11 @@
+1. Overview
+1. Implementation
+   1. Top Level
+   1. Adding Players
+   1. Creating Homelands and Oceans
+      1. Assigning Cells to Homelands
+      1. Building HomelandData
+
 # Overview
 
 The MapGeneration subsystem handles the procedural generation of new, playable maps. It deals with the logical and game-mechanical aspects of this process rather than the rendering of its visual components, which is handled by MapRendering.
