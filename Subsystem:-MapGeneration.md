@@ -131,7 +131,7 @@ StrategicCopiesLogic uses weighted random sampling to select some number of copi
 
 StrategicDistributor, like LuxuryDistributor, is designed to fail gracefully if it cannot add the desired nodes and copies to the homeland. It does not produce error messages when it does so.
 
-### Yield Balancing
+### Homeland Balancing
 The last step in generating a Homeland is to attempt to balance the total amount of yield all of its cells produce. Since each of these Homelands is supposed to support a single Civilization, it would be best if each Homeland was roughly as good for settlement as every other. Some variation is acceptable, but one Homeland shouldn't be several times richer (or poorer) than any of the other ones, or else the game wouldn't be fair.
 
 The process of balancing the yield of Homelands is a very complex process often prone to error. While the current implementation does substantially reduce the variance between homelands, I'm not confident in its ability to normalize yields in all situations, particularly for zones heavy in low-quality cells like Ice, Tundra, and Desert. Even still, the basic architecture for this strategy seems reasonable and would require iteration rather than revamping.
@@ -175,13 +175,23 @@ This interface has many implementations, all of which are instantiated and insta
 
 *LakeBalanceStrategy* can increase yield and score by adding freshwater lakes to the region, which also adds access to fresh water to nearby cells. It is not used to decrease score, if for no other reason than that lakes are rare and their removal makes the map look worse. Since lakes only produce food, they only successfully increase yield or score based on the new food they produce. In both cases they need to consider the yield estimates of all neighboring cells. Cells adjacent to the sea or desert, cells with IResourceNodes, and cells with more than a configured number of nearby lakes are all invalid targets for LakeBalanceStratgy.
 
-*HillsBalanceStrategy* can increase yield and score by turning unvegetated flat land cells into Hills.
+*HillsBalanceStrategy* can increase production yield and score by turning unvegetated flat land cells into Hills, particularly Desert, Snow, and Tundra cells. It does not decrease score because that might flatten hilly regions, making the map less visually interesting.
 
-OasisBalanceStrategy
+*OasisBalanceStrategy* can increase food yield and score by adding the Oasis feature to desert cells. In addition to providing food to themselves, Oases provide fresh water to adjacent cells, which makes them very powerful balancers in desert-heavy regions. This strategy tries to avoid placing Oases near non-deserts and other Oases to improve their efficacy. As with LakeBalanceStrategy, they need to incorporate changes to their adjacent cells into their yield and score improvements, as well.
 
-MountainBalanceStrategy
+*MountainBalanceStrategy* can decrease score by turning cells into unworkable, impassable Mountains. It can do this to hills that have IResourceNodes. Some configurations of MountainBalanceStrategy have overwhelmed hills in rich areas, turning almost all of them into mountains. It's not clear if that's an acceptable result or not.
 
-ExpandOceanBalanceStrategy
+*ExpandOceanBalanceStrategy* can decrease score by turning cells next to the coast into Shallow Water, substantially decreasing their value. This can only happen if there are no adjacent rivers, no IResourceNodes, and no neighboring freshwater lakes, and if the transition is valid.
 
+There are many other possible balance strategies, a handful of which were implemented and deemed to be counterproductive. Future work on MapGeneration would most likely spend more time fleshing out balance strategies to provide more diversity, particularly for arctic regions, which tend to have severe score and yield shortages.
 
 #### The System in Integration
+This is all brought together in HomelandBalancer, which works in the following way:
+
+The total yield of all cells in the homeland, including coastal cells, is estimated. A minimum acceptable Food and Production yield is then calculated based on the number of cells in the Homeland. But it's not the full cell count per se. Homelands with a large percentage of water tended to become oversaturated, since water is generally resource-poor and HomelandBalancer tries to ensure a certain food, production, and score per cell. Thus a weightedCellCount is calculated that allows designers to modify how much land and water cells contribute to the food and score requirements for a Homeland.
+
+Once min Food and Production yields have been calculated, HomelandBalancer checks to see if the current yield satisfies them. If it doesn't, it starts using its IBalanceStrategies to lift the yield up, resolving Food first, Production second. It does this in iterations, taking an IBalanceStrategy via weighted random sampling, with the weights determined by the HomelandData through a somewhat convoluted implementation. It then asks that strategy to attempt to increase the desired yield, keeping track of the yield added if it did. It repeats this cycle until the minimum yield has been achieved or it's undergone a certain number of iterations based on the number of regions in the Homeland.
+
+Once Food and Production minimums have been achieved, HomelandBalancer calculates min and max scores from HomelandData and the same weightedCellCount as before. It then enters a very similar loop, except it continues while the current score is less than the minScore or greater than the maxScore. It asks the sampled IBalanceStrategy to increase its score in the former case, and decrease it in the latter.
+
+This process, while it has merit, turns out to be very imprecise. It's possible for IBalanceStrategies to drop a Homeland below its food and production minimums, for instance, or to run out of iterations before it finishes its process. It might be better to contain these operations in a single, gigantic loop that only breaks when all four conditions have been met, or after some large number of iterations.
