@@ -169,7 +169,7 @@ With yield estimation and scoring systems in place, we've got the tools for dete
 
 This interface has many implementations, all of which are instantiated and installed in MapGenerationInstaller. They each manage a single type of modification that can be made to alter the map. Not all IBalanceStrategy implementations are capable of performing all three tasks, but all fail gracefully without throwing errors. The implementations are as follows:
 
-*ResourceBalanceStrategy*
+**ResourceBalanceStrategy**
 
 JungleBalanceStrategy
 
