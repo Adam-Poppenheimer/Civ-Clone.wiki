@@ -132,3 +132,8 @@ StrategicCopiesLogic uses weighted random sampling to select some number of copi
 StrategicDistributor, like LuxuryDistributor, is designed to fail gracefully if it cannot add the desired nodes and copies to the homeland. It does not produce error messages when it does so.
 
 #### Yield Balancing
+The last step in generating a Homeland is to attempt to balance the total amount of yield all of its cells produce. Since each of these Homelands is supposed to support a single Civilization, it would be best if each Homeland was roughly as good for settlement as every other. Some variation is acceptable, but one Homeland shouldn't be several times richer (or poorer) than any of the other ones, or else the game wouldn't be fair.
+
+The process of balancing the yield of Homelands is a very complex process often prone to error. While the current implementation does substantially reduce the variance between homelands, I'm not confident in its ability to normalize yields in all situations, particularly for zones heavy in low-quality cells like Ice, Tundra, and Desert. Even still, the basic architecture for this strategy seems reasonable and would require iteration rather than revamping.
+
+Before yields can be balanced, they first must be estimated. That task belongs to (I)YieldEstimator, and there are a lot of things that complicate it. Getting the base yield of a particular cell is easy enough: Just sum the cell's inherent yield, add in yield from any IResourceNodes on it, and add a 1 science to represent what the citizen working on it would generate just by existing.
