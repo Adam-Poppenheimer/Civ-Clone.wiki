@@ -169,13 +169,13 @@ With yield estimation and scoring systems in place, we've got the tools for dete
 
 This interface has many implementations, all of which are instantiated and installed in MapGenerationInstaller. They each manage a single type of modification that can be made to alter the map. Not all IBalanceStrategy implementations are capable of performing all three tasks, but all fail gracefully without throwing errors. The implementations are as follows:
 
-**ResourceBalanceStrategy**
+*ResourceBalanceStrategy* can increase yield and score by adding new IResourceNodes to the region. In both cases it uses weighted random sampling to select a valid non-luxury resource and places a node containing it onto the map. This has a much greater effect on score than it does yield, but can improve both. It does not remove IResourceNodes, since this could violate the regular pattern of luxury distribution built out earlier in the process.
 
-JungleBalanceStrategy
+*JungleBalanceStrategy* can increase score by adding new Jungles to the region. It can also decrease score by removing them. It is not used to increase yield because it has the potential to drop available Food below accepted minimums after Food has already been balanced. Jungles are only added by this strategy to cells which have at least three neighboring Jungle cells, and are only removed from those with at least three neighboring cells with no vegetation.
 
-LakeBalanceStrategy
+*LakeBalanceStrategy* can increase yield and score by adding freshwater lakes to the region, which also adds access to fresh water to nearby cells. It is not used to decrease score, if for no other reason than that lakes are rare and their removal makes the map look worse. Since lakes only produce food, they only successfully increase yield or score based on the new food they produce. In both cases they need to consider the yield estimates of all neighboring cells. Cells adjacent to the sea or desert, cells with IResourceNodes, and cells with more than a configured number of nearby lakes are all invalid targets for LakeBalanceStratgy.
 
-HillsBalanceStrategy
+*HillsBalanceStrategy* can increase yield and score by turning unvegetated flat land cells into Hills.
 
 OasisBalanceStrategy
 
