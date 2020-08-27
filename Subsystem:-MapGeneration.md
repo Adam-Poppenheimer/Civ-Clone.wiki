@@ -102,7 +102,7 @@ A similar process to the one described above for Homelands also applies to the o
 ### Water Corrections
 The standard implementation of IWaterRationalizer.RationalizeWater() exists to add fresh water to the game. The process of generating continents can often cause regions of water to become landlocked, separated from the rest of the oceans, or else water can be added in Homeland generation. This water is added as Shallow Water, a type of seawater, by default. RationalizeWater() goes through all the water cells, divides them into individual bodies of water, and then checks the size of those bodies. If the number of cells is less than IMapConfiguration.MaxLakeSize, all the water in that body of water is switched to Fresh Water.
 
-### Resource and Yield Distribution
+### Resource Distribution
 The standard implementation of IHomelandGenerator.DistributeYieldAndResources() is a fairly simple class that calls into three helper methods in three different interfaces: ILuxuryDistributor.DistributeLuxuriesAcrossHomeland(), IStrategicDistributor.DistributeStrategicsAcrossHomeland(), and IHomelandBalancer.BalanceHomelandYields(), all called in that order. OceanGenerator.DistributeYieldAndResources() is a stub left unimplemented because deep-ocean islands and their balance aren't a core part of Civilization 5: something nice to have, but less important than other issues. it exists to ease potential future development.
 
 #### Luxury Distribution
@@ -131,9 +131,39 @@ StrategicCopiesLogic uses weighted random sampling to select some number of copi
 
 StrategicDistributor, like LuxuryDistributor, is designed to fail gracefully if it cannot add the desired nodes and copies to the homeland. It does not produce error messages when it does so.
 
-#### Yield Balancing
+### Yield Balancing
 The last step in generating a Homeland is to attempt to balance the total amount of yield all of its cells produce. Since each of these Homelands is supposed to support a single Civilization, it would be best if each Homeland was roughly as good for settlement as every other. Some variation is acceptable, but one Homeland shouldn't be several times richer (or poorer) than any of the other ones, or else the game wouldn't be fair.
 
 The process of balancing the yield of Homelands is a very complex process often prone to error. While the current implementation does substantially reduce the variance between homelands, I'm not confident in its ability to normalize yields in all situations, particularly for zones heavy in low-quality cells like Ice, Tundra, and Desert. Even still, the basic architecture for this strategy seems reasonable and would require iteration rather than revamping.
 
-Before yields can be balanced, they first must be estimated. That task belongs to (I)YieldEstimator, and there are a lot of things that complicate it. Getting the base yield of a particular cell is easy enough: Just sum the cell's inherent yield, add in yield from any IResourceNodes on it, and add a 1 science to represent what the citizen working on it would generate just by existing.
+Before yields can be balanced, they first must be estimated. That task belongs to (I)YieldEstimator, and there are a lot of things that complicate it. Getting the base yield of a particular cell is easy enough: Just sum the cell's inherent yield, add in yield from any IResourceNodes on it, and add 1 science to represent what the citizen working on it would generate just by existing. But cells can also have improvements on them, each of which provides different yields. And a cell's output, or an improvement's output, can be modified by the presence of buildings, as well, not to mention that an improvement might produce a different yield if it's an extractor for some IResourceNode. Estimating yield, then, requires finding all possible yields for that cell, comparing them, and returning the best yield, which means there also has to be some way of scoring yields to see which composition of factors is the most valuable.
+
+And there's another yield: How do you reason about yields from improvements that aren't available from the start of a game, or on resources that aren't visible? Say the best improvement for a flat Grassland cell is a Mine on top of its Iron deposit, but that Iron won't be available (and that improvement won't be valid) for the first third of the game, since Iron requires the Classical-era tech Iron Working to gather. Most likely a higher yield gained later in the game should be worth less because it generates for fewer turns and produces less overall.
+
+Yield estimation and yield scoring, then, is very complex. And it's also something that involves a lot of judgement on the part of the designer. How does the value of 10 Food compare to 10 Production? How about either of them to 10 Science? Is 3 food from the Ancient era better than 4 food starting in the Classical era? How valuable is a node with 5 Iron? How about 5 Horses? How about Spices? How do these things compare to each-other.
+
+Ultimately this question felt like a matter of game design rather than game development: Something solved not with engineering, but with playtesting and a designer's intuition. Neither of these things were relevant to the goals of the project, since I was trying to prove technical abilities rather than design or artistic ones. Thus I opted to create a system that ideally could be used, by a savvy-enough game designer, to balance Homeland generation in a number of different ways, and could be extended with more complex considerations without much difficulty.
+
+It's worth noting ahead of time that HomelandBalancer and its associated classes perform a pretty sizeable number of duplicate calculations. There is almost certainly a much faster version of this process that makes clever use of dynamic programming to cache calculated values, especially for commonly-occurring cell types (forested cells with no resource nodes, empty shallow water, empty grasslands beside rivers, etc). However, I was prioritizing functionality and clarity over performance, so I opted for a solution that, while inefficient, made clearer what was going on. Further development would likely improve upon the efficiency of this process.
+
+#### Cell Yield Estimation
+Fundamental to this whole effort is calculating a cell's yield estimate for a given set of technologies (and all the improvements/buildings they provide). This is handled by (I)YieldEstimator, which provides an overloaded GetYieldEstimateForCell() accepting an IHexCell and either a set of techs or a CachedTechData that summarizes the various things technologies can do to modify cell yield. The former simply calls into the latter with a newly-instantiated CachedTechData.
+
+GetYieldEstimateForCell() runs through every IImprovementTemplate available given the argued techs, creates a mock IImprovement (called HypotheticalImprovement), and then gets the estimate the yield of that cell with that IImprovement and the relevant factors from the given technology (visible resources, improvement modifications, and available buildings) and calls into IImprovementYieldLogic.GetYieldOfImprovementTemplate(). It adds in the yield from any IResourceNodes on the cell, accounting for the hypothetical improvement (whether it's an extractor or not). It incorporates the inherent yield of the cell, accounting for vegetation clearance if the improvement clears vegetation. And finally it adds the yield change from the building mods available given the argued techs on the cell (excluding the improvement). 1 Science is added to this yield and then the whole thing's returned.
+
+This process happens for every improvement valid on the given cell. Once all yields have been calculated, it scores each yield via IMapScorer.GetScoreOfYield(), takes the yield with the highest score, and returns that as its estimate. If there were no improvements on the cell, the same process is run on a pregenerated NullImprovement that does not affect the cell's yield.
+
+#### Yield Scoring
+Yield scoring, handled by (I)MapScorer, is actually quite simple. There is a configurable property in IMapGenerationConfig called YieldScoringWeights, which is supposed to be an estimate for the relative value of each type of yield against the other. GetScoreOfYield() simply multiples the argued yield by YieldScoringWeights and returns the sum of the resulting YieldSummary's components. It's expected that configuring YieldScoringWeights properly would take an enormous amount of work on the part of the game designer. I set the weights to something that felt intuitively reasonable to me and left them alone.
+
+#### MapResource Scoring
+Luxury and Strategic resources need to be taken into account more thoroughly, since they provide benefits beyond just yield. This is handled by (I)MapScorer.GetScoreofResourceNode(), which like its compatriots accepts a list of techs. If the IResourceDefinition within the argued node is visible and isn't a bonus resource, GetScoreOfResourceNode() returns its score (defined on the IResourceDefinition itself) times the number of copies it possesses.
+
+#### Cell Scoring
+Cell Scoring, handled by (I)CellScorer, makes heavy use of the previous three components. Its one method, GetScoreOfCell() creates three yield estimates for the argued cell, one in each era (Ancient, Classical, and Medieval). It adds to those the scores of any IResourceNodes on that cell at their corresponding tech levels. Then it returns the average of all the estimates across the tree eras.
+
+The basic assumptions in CellScorer, that equivalent yields gained at different stages in the game are equivalent, is almost certainly false. Since Civilization 5 is a game about spending resources to gain more resources, early yields often have far more impact on the game than later ones. Most likely the weights should decline for later and later eras. But the precise balance of such things isn't relevant to the engineering, so it wasn't given much thought.
+
+#### Balance Strategies
+
+#### The System in Integration
