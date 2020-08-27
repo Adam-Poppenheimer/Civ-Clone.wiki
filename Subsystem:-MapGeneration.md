@@ -106,6 +106,9 @@ The standard implementation of IWaterRationalizer.RationalizeWater() exists to a
 The standard implementation of IHomelandGenerator.DistributeYieldAndResources() is a fairly simple class that calls into three helper methods in three different interfaces: ILuxuryDistributor.DistributeLuxuriesAcrossHomeland(), IStrategicDistributor.DistributeStrategicsAcrossHomeland(), and IHomelandBalancer.BalanceHomelandYields(), all called in that order. OceanGenerator.DistributeYieldAndResources() is a stub left unimplemented because deep-ocean islands and their balance aren't a core part of Civilization 5: something nice to have, but less important than other issues. it exists to ease potential future development.
 
 #### Luxury Distribution
+Luxury distribution informs its activities largely through a List of LuxuryResourceData objects attached to the argued HomelandData. It expects the terrain, topology, rivers, and vegetation of a Homeland to have been resolved already.
+
+Distribution differentiates between a Homeland's starting region and its other regions. A LuxuryResourceData specifies a certain number of luxuries that ought to be in the starting region, and a certain number that should exist in other regions. To take the current build as an example: the Standard Homeland template wants some luxury to have 2 copies in the starting region, a second luxury to have 1 copy in the starting region and 3 in other regions, and a third to have 2 copies in the other regions. The specific luxuries to pull are left to LuxuryDistributor to figure out.
 
 #### Strategic Distribution
 
