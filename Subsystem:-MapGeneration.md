@@ -195,3 +195,15 @@ Once min Food and Production yields have been calculated, HomelandBalancer check
 Once Food and Production minimums have been achieved, HomelandBalancer calculates min and max scores from HomelandData and the same weightedCellCount as before. It then enters a very similar loop, except it continues while the current score is less than the minScore or greater than the maxScore. It asks the sampled IBalanceStrategy to increase its score in the former case, and decrease it in the latter.
 
 This process, while it has merit, turns out to be very imprecise. It's possible for IBalanceStrategies to drop a Homeland below its food and production minimums, for instance, or to run out of iterations before it finishes its process. It might be better to contain these operations in a single, gigantic loop that only breaks when all four conditions have been met, or after some large number of iterations.
+
+### Ocean Balancing
+In theory, the islands and archipelagos generated in oceans outside of Homelands should also be balanced according to some principle. However, the current implementation of map generation doesn't produce islands very often, and mid-ocean islands aren't a particularly important part of the design. This feature has been left unimplemented, then, to be addressed if development continues.
+
+## Assigning Homelands and Finishing Up
+Once all the oceans and homelands are done being created, MapGenerator assigns them to civilizations. It does this by calling into (I)StartingUnitPlacementLogic.PlaceStartingUnitsInRegion, with the starting region of the Homeland being passed in.
+
+PlaceStartingUnitsIntoRegion() begins placement of units on the best possible location for a city. The best possible location is determined by calculating cell scores for a particular cell itself and all of the cells within the maximum border range of a city (defined in ICityConfig.MaxBorderRange). Once that cell's been found, StartingUnitPlacementLogic grabs the argued IMapTemplate's StartingUnits property and attempts to build those units, one at a time, in either the ideal cell or some valid cell within 2 hexes of that ideal cell.
+
+Unlike other parts of the MapGeneration subsystem, PlaceStartingUnitsInRegion() doesn't fail gracefully when it fails to place a starting unit, instead throwing an InvalidOperationException. In theory this makes the system brittle, since it can't handle large numbers of starting units, or unusual cases like a homeland consisting entirely of mountains. It does occasionally place units in locations from which they cannot escape: holes in the middle of mountain ranges, for instance. The latter problem is a serious bug that should be addressed if development were to continue, but the former is considered of minor importance. The chances of increasing the starting unit count beyond 4 or 5 are very low, and it's much more likely to remain near the 2 it currently occupies.
+
+With all that done, the map is ready to render. As its last act, MapGenerator tells all the chunks in the IHexGrid to perform a full refresh, at which point the long and complicated process of rendering the map begins.
